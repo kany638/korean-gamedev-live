@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:7efe80ac1df530430b73bec7@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261012T084601Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261014
@@ -36,7 +36,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:a871d791d067eb46a3af410e@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261123T143156Z
 SEQUENCE:5
 DTSTART;VALUE=DATE:20261014
@@ -64,7 +64,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:f6e65ac73c9ef4a25e672aa8@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261123T034228Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261015
@@ -76,8 +76,8 @@ DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고
  거: \n고용: 고용형태 확인 필요\n적합성: C++ / Unreal / 게
  임플레이 우선\n기졸업자: 재학생 전용 제한 미발견 · 
  학위/비자 등은 원문 확인\n근무지: 근무지 확인 필요\n
- 확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-11-29T12
- :42:58.688359+09:00\n첫 발견: 2026-10-13T15:23:15.775544+09:00\n마감 
+ 확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-11-30T13
+ :11:53.480226+09:00\n첫 발견: 2026-10-13T15:23:15.775544+09:00\n마감 
  근거: 마감일 미확인\n공고 시각: 정확한 시각 미확인\; 
  종일표시는 자정 마감이 아님\n출처: https://job.incruit.com/j
  obdb_info/jobpost.asp?job=2609230000090&src=gsw%2Aetc\n자동 규칙 분
@@ -91,7 +91,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:954f2959d5db29585aa1d8dd@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261111T024520Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261015
@@ -118,7 +118,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:2bb50d0dbf9b1a92c94d93d9@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261113T032448Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261015
@@ -132,7 +132,7 @@ DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고
  성: C++ / Unreal / 게임플레이 우선\n기졸업자: 재학생 전용
   제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 근무
  지 확인 필요\n확인 방식: direct_page_parsed\n최근 원문/API 
- 확인: 2026-11-29T12:42:58.688359+09:00\n첫 발견: 2026-10-13T15:23:15.
+ 확인: 2026-11-30T13:11:53.480226+09:00\n첫 발견: 2026-10-13T15:23:15.
  775544+09:00\n마감 근거: 마감일 미확인\n공고 시각: 정확한
   시각 미확인\; 종일표시는 자정 마감이 아님\n출처: https
  ://job.incruit.com/jobdb_info/jobpost.asp?job=2609150000059&src=gsw%2Aetc\
@@ -146,7 +146,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:47360bd8d091a564b56155bd@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261110T044102Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261015
@@ -158,7 +158,7 @@ DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고
  이언트/엔진/프로그래밍 · 스택 확인\n기졸업자: 재학생
   전용 제한 미발견 · 학위/비자 등은 원문 확인\n근무지:
   서울 > 금천구\n확인 방식: direct_page_parsed\n최근 원문/API 
- 확인: 2026-11-29T12:42:58.688359+09:00\n첫 발견: 2026-10-13T15:23:15.
+ 확인: 2026-11-30T13:11:53.480226+09:00\n첫 발견: 2026-10-13T15:23:15.
  775544+09:00\n마감 근거: 마감일 미확인\n공고 시각: 정확한
   시각 미확인\; 종일표시는 자정 마감이 아님\n출처: https
  ://job.incruit.com/jobdb_info/jobpost.asp?job=2610100000203&src=gsw%2Aetc\
@@ -172,7 +172,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:9ad36e45131cd5d81942d607@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261128T185357Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261015
@@ -200,7 +200,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:201830b7fd51118df0ba6aa7@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261102T121843Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261016
@@ -228,7 +228,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:1b2a3242c9d4b8018d76c139@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261030T105026Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261101
@@ -255,7 +255,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:4f76d9f43929acc884986e9e@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261103T035535Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261105
@@ -268,7 +268,7 @@ DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고
  직\n적합성: C++ / Unreal / 게임플레이 우선\n기졸업자: 재
  학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n근
  무지: 서울 > 서초구\n확인 방식: direct_page_parsed\n최근 원
- 문/API 확인: 2026-11-29T12:42:58.688359+09:00\n첫 발견: 2026-11-03T1
+ 문/API 확인: 2026-11-30T13:11:53.480226+09:00\n첫 발견: 2026-11-03T1
  2:55:35.749451+09:00\n마감 근거: 마감일 미확인\n공고 시각: 
  정확한 시각 미확인\; 종일표시는 자정 마감이 아님\n출
  처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286372\n자동 
@@ -281,7 +281,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:92b43110bb5da2f22fe6fcfb@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261111T024520Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261113
@@ -307,7 +307,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:68ac1066ad3b577bf068e21e@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261123T143156Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261125
@@ -334,7 +334,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:a9f477dbcc4484b80837a056@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261123T143156Z
 SEQUENCE:2
 DTSTART;VALUE=DATE:20261130
@@ -362,34 +362,35 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:06d588be581465e3468e8f00@gamedev-live.example
-DTSTAMP:20261129T131722Z
-LAST-MODIFIED:20261102T022822Z
-SEQUENCE:0
+DTSTAMP:20261130T041153Z
+LAST-MODIFIED:20261130T041153Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
-SUMMARY:스마일게이트 · 마감 · [CROSSFIRE] Test Engineer 담당 (
- 계약직) 모집
-DESCRIPTION:실제 공고/API의 마감일\n회사: 스마일게이트\n직
- 무: [CROSSFIRE] Test Engineer 담당 (계약직) 모집\n경력: 신입 /
-  경력 0년 지원 경로\n경력 근거: \n고용: 계약직 (계약기
- 간 : 1년)\n적합성: 게임 클라이언트/엔진/프로그래밍 · 
- 스택 확인\n기졸업자: 재학생 전용 제한 미발견 · 학위/
- 비자 등은 원문 확인\n근무지: 경기 > 성남시 분당구\n확
- 인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-11-29T22:17
- :22.566318+09:00\n첫 발견: 2026-11-02T11:28:22.012740+09:00\n마감 근
- 거: 공고의 명시적 마감일 · 시각 미확인\n공고 시각: 정
- 확한 시각 미확인\; 종일표시는 자정 마감이 아님\n출처:
-  https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286541\n자동 규
- 칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.
- \n모든 사이트/공고의 완전수집 또는 자격 충족을 보장
- 하지 않음. 지원 전 원문 확인.
+SUMMARY:스마일게이트 · 마감됨 · [CROSSFIRE] Test Engineer 담당
+  (계약직) 모집
+DESCRIPTION:모집 종료/지원대상 아님을 확인한 공고입니다.
+ \n실제 공고/API의 마감일\n회사: 스마일게이트\n직무: [CRO
+ SSFIRE] Test Engineer 담당 (계약직) 모집\n경력: 신입 / 경력 0
+ 년 지원 경로\n경력 근거: \n고용: 계약직 (계약기간 : 1년
+ )\n적합성: 게임 클라이언트/엔진/프로그래밍 · 스택 확
+ 인\n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 등
+ 은 원문 확인\n근무지: 경기 > 성남시 분당구\n확인 방식:
+  direct_page_parsed\n최근 원문/API 확인: 2026-11-30T13:11:53.480226+
+ 09:00\n첫 발견: 2026-11-02T11:28:22.012740+09:00\n마감 근거: 공고
+ 의 명시적 마감일 · 시각 미확인\n공고 시각: 정확한 시
+ 각 미확인\; 종일표시는 자정 마감이 아님\n출처: https://w
+ ww.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286541\n자동 규칙 분류. 
+ 학위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사
+ 이트/공고의 완전수집 또는 자격 충족을 보장하지 않음.
+  지원 전 원문 확인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286541
 TRANSP:TRANSPARENT
-STATUS:CONFIRMED
+STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:0e616a4c22abb286e7a80862@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261014T154914Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261214
@@ -427,7 +428,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:a941b6d1bbbb313daef46246@gamedev-live.example
-DTSTAMP:20261129T131722Z
+DTSTAMP:20261130T041153Z
 LAST-MODIFIED:20261020T153907Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261231
@@ -440,7 +441,7 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: 넷마블컴퍼니\n직
  라이언트/엔진/프로그래밍 · 스택 확인\n기졸업자: 재학
  생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n근무
  지: KR 서울특별시 구로구\n확인 방식: direct_page_parsed\n최
- 근 원문/API 확인: 2026-11-29T12:42:58.688359+09:00\n첫 발견: 2026-
+ 근 원문/API 확인: 2026-11-30T13:11:53.480226+09:00\n첫 발견: 2026-
  10-21T00:39:07.619697+09:00\n마감 근거: 공고 지원기간 종료일 
  · 시각 미확인\n공고 시각: 정확한 시각 미확인\; 종일표
  시는 자정 마감이 아님\n출처: https://job.incruit.com/jobdb_info
@@ -462,6 +463,84 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:넷마블컴퍼니 · 마감 · AI 사운드 엔지니어 (계
  약직)
+TRIGGER;VALUE=DATE-TIME:20261230T000000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:6f1a84474f0421707639706d@gamedev-live.example
+DTSTAMP:20261130T041153Z
+LAST-MODIFIED:20261130T041153Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:스마일게이트 · 마감 · [샌드박스] Test Engineer 담당
+  (계약직) 모집
+DESCRIPTION:실제 공고/API의 마감일\n회사: 스마일게이트\n직
+ 무: [샌드박스] Test Engineer 담당 (계약직) 모집\n경력: 신
+ 입 / 경력 0년 지원 경로\n경력 근거: \n고용: 계약직 (계
+ 약기간 : 1년)\n적합성: 게임 클라이언트/엔진/프로그래
+ 밍 · 스택 확인\n기졸업자: 재학생 전용 제한 미발견 · 
+ 학위/비자 등은 원문 확인\n근무지: 경기 > 성남시 분당
+ 구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-11-
+ 30T13:11:53.480226+09:00\n첫 발견: 2026-11-30T13:11:53.480226+09:00\n
+ 마감 근거: 공고의 명시적 마감일 · 시각 미확인\n공고 
+ 시각: 정확한 시각 미확인\; 종일표시는 자정 마감이 아
+ 님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287439\n
+ 자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원
+ 문 검토.\n모든 사이트/공고의 완전수집 또는 자격 충족
+ 을 보장하지 않음. 지원 전 원문 확인.
+URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287439
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:스마일게이트 · 마감 · [샌드박스] Test Engineer 
+ 담당 (계약직) 모집
+TRIGGER;VALUE=DATE-TIME:20261229T000000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:스마일게이트 · 마감 · [샌드박스] Test Engineer 
+ 담당 (계약직) 모집
+TRIGGER;VALUE=DATE-TIME:20261230T000000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:a9c3a36667d1c5945e31031e@gamedev-live.example
+DTSTAMP:20261130T041153Z
+LAST-MODIFIED:20261130T041153Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:스마일게이트 · 마감 · [CROSSFIRE] Test Engineer 담당 (
+ 계약직) 모집
+DESCRIPTION:실제 공고/API의 마감일\n회사: 스마일게이트\n직
+ 무: [CROSSFIRE] Test Engineer 담당 (계약직) 모집\n경력: 신입 /
+  경력 0년 지원 경로\n경력 근거: \n고용: 계약직 (계약기
+ 간 : 1년)\n적합성: 게임 클라이언트/엔진/프로그래밍 · 
+ 스택 확인\n기졸업자: 재학생 전용 제한 미발견 · 학위/
+ 비자 등은 원문 확인\n근무지: 경기 > 성남시 분당구\n확
+ 인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-11-30T13:11
+ :53.480226+09:00\n첫 발견: 2026-11-30T13:11:53.480226+09:00\n마감 근
+ 거: 공고의 명시적 마감일 · 시각 미확인\n공고 시각: 정
+ 확한 시각 미확인\; 종일표시는 자정 마감이 아님\n출처:
+  https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287435\n자동 규
+ 칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.
+ \n모든 사이트/공고의 완전수집 또는 자격 충족을 보장
+ 하지 않음. 지원 전 원문 확인.
+URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287435
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:스마일게이트 · 마감 · [CROSSFIRE] Test Engineer 담
+ 당 (계약직) 모집
+TRIGGER;VALUE=DATE-TIME:20261229T000000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:스마일게이트 · 마감 · [CROSSFIRE] Test Engineer 담
+ 당 (계약직) 모집
 TRIGGER;VALUE=DATE-TIME:20261230T000000Z
 END:VALARM
 END:VEVENT

@@ -9,7 +9,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:302a5280884228c42c8ea8f3@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261012T084601Z
 SEQUENCE:8
 DTSTART;VALUE=DATE:20261209
@@ -40,7 +40,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:9904196fc0676c5999e874cf@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T060419Z
 SEQUENCE:4
 DTSTART;VALUE=DATE:20261015
@@ -74,7 +74,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:7289836c1bfed8fd90cb7508@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261013T114354Z
 SEQUENCE:8
 DTSTART;VALUE=DATE:20261210
@@ -107,7 +107,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:992044f1a64fe20ecae08199@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T060419Z
 SEQUENCE:2
 DTSTART;VALUE=DATE:20261016
@@ -136,7 +136,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:deeac3de96b72d398d68b0f3@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T060419Z
 SEQUENCE:3
 DTSTART;VALUE=DATE:20261017
@@ -166,7 +166,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:36ec35584c6f9d423adf5182@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T060419Z
 SEQUENCE:3
 DTSTART;VALUE=DATE:20261031
@@ -195,7 +195,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:6ca7655c2a0244fb55a2d8e1@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261124T065642Z
 SEQUENCE:6
 DTSTART;VALUE=DATE:20261212
@@ -224,7 +224,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:f67948eebf53d67e8f8bc4c4@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261130T153035Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261130
@@ -245,16 +245,84 @@ DESCRIPTION:모집 종료/지원대상 아님을 확인한 공고입니다.
  님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287018\n
  자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원
  문 검토. 같은 공고의 다른 게시처: https://www.jobkorea.co.kr/
- Recruit/GI_Read/50373423?logpath=21&rPageCode=SL&sc=612&sn=6\n모든 사
- 이트/공고의 완전수집 또는 자격 충족을 보장하지 않음.
-  지원 전 원문 확인.
+ Recruit/GI_Read/50373423\n모든 사이트/공고의 완전수집 또는 
+ 자격 충족을 보장하지 않음. 지원 전 원문 확인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287018
 TRANSP:TRANSPARENT
 STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
-UID:d31a8ea89a126f86c88ebf83@gamedev-live.example
-DTSTAMP:20261209T062715Z
+UID:51dd3e0095ee4bc50dd2805a@gamedev-live.example
+DTSTAMP:20261209T070510Z
+LAST-MODIFIED:20261209T070510Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:(주)크래프톤 · 검토 · AI Companion Team Internship (2년 
+ 이상 / 
+DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
+ 등록일 아님\n회사: (주)크래프톤\n직무: AI Companion Team Int
+ ernship (2년 이상 / 인턴)\n경력: 경력 2년 이상 요구 · 도
+ 전 지원\n경력 근거: 제목 경력 표기\n고용: 인턴직 (3개
+ 월~6개월 미만)\n적합성: 모집 프로그램 · 프로그래밍 직
+ 무 및 졸업자 자격 확인\n기졸업자: 인턴 졸업자 자격 확
+ 인 필요 (졸업예정만으로 기졸업 자격 확정 불가)\n근무
+ 지: 서울 > 강남구\n확인 방식: direct_page_parsed\n최근 원문/
+ API 확인: 2026-12-09T16:05:10.300777+09:00\n첫 발견: 2026-12-09T16:05
+ :10.300777+09:00\n마감 근거: 마감일 미확인\n공고 시각: 정
+ 확한 시각 미확인\; 종일표시는 자정 마감이 아님\n출처:
+  https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=271194\n자동 규
+ 칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.
+ \n모든 사이트/공고의 완전수집 또는 자격 충족을 보장
+ 하지 않음. 지원 전 원문 확인.
+URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=271194
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:(주)크래프톤 · 검토 · AI Companion Team Internship (2
+ 년 이상 / 
+TRIGGER;VALUE=DATE-TIME:20261210T000000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:f75d10f0fdef3e64fe54c157@gamedev-live.example
+DTSTAMP:20261209T070510Z
+LAST-MODIFIED:20261209T062715Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:㈜넥슨 · 검토 · [빈딕투스: 디파잉 페이트] 서버 
+ 프로그래머
+DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
+ 등록일 아님\n회사: ㈜넥슨\n직무: [빈딕투스: 디파잉 페
+ 이트] 서버 프로그래머\n경력: 경력 최소요건 확인 필요\
+ n경력 근거: \n고용: 정규직\n적합성: Unity/C#/서버/툴 · 게
+ 임 프로그래밍\n기졸업자: 재학생 전용 제한 미발견 · 
+ 학위/비자 등은 원문 확인\n근무지: 근무지 확인 필요\n
+ 확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T16
+ :05:10.300777+09:00\n첫 발견: 2026-12-09T14:48:01.473880+09:00\n마감 
+ 근거: 공고 원문: 상시채용/채용시 마감 · JobPosting 날짜
+ 는 자리표시값\n공고 시각: 정확한 시각 미확인\; 종일표
+ 시는 자정 마감이 아님\n출처: https://www.jobkorea.co.kr/Recruit
+ /GI_Read/50280920\n자동 규칙 분류. 학위/비자/졸업연도 등 
+ 최종 자격은 원문 검토. 같은 공고의 다른 게시처: https:/
+ /www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284568\n모든 사이트/공
+ 고의 완전수집 또는 자격 충족을 보장하지 않음. 지원 
+ 전 원문 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50280920
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:㈜넥슨 · 검토 · [빈딕투스: 디파잉 페이트] 서
+ 버 프로그래머
+TRIGGER;VALUE=DATE-TIME:20261210T000000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:0fe8f0869ee816a402b2ca77@gamedev-live.example
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T062715Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
@@ -266,20 +334,14 @@ DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고
  FULL_TIME\n적합성: 테크니컬 아티스트\n기졸업자: 재학생 
  전용 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 
  근무지 확인 필요\n확인 방식: direct_page_parsed\n최근 원문/
- API 확인: 2026-12-09T15:27:15.271155+09:00\n첫 발견: 2026-12-09T15:27
- :15.271155+09:00\n마감 근거: 마감일 미확인\n공고 시각: 정
+ API 확인: 2026-12-09T16:05:10.300777+09:00\n첫 발견: 2026-12-09T15:04
+ :19.595722+09:00\n마감 근거: 마감일 미확인\n공고 시각: 정
  확한 시각 미확인\; 종일표시는 자정 마감이 아님\n출처:
-  https://www.jobkorea.co.kr/Recruit/GI_Read/50391675?Oem_Code=C1&listno=2&
- logpath=1&sc=630&stext=%EC%96%B8%EB%A6%AC%EC%96%BC&traceId=30f710a6e5c38f6
- 727615c70ac28a3ca\n자동 규칙 분류. 학위/비자/졸업연도 등 
- 최종 자격은 원문 검토. 같은 공고의 다른 게시처: https:/
- /www.jobkorea.co.kr/Recruit/GI_Read/50391675?Oem_Code=C1&listno=2&logpath=
- 1&sc=630&stext=%EC%96%B8%EB%A6%AC%EC%96%BC&traceId=4ee25c16b180af87ebe9e8b
- 2c702d28a\n모든 사이트/공고의 완전수집 또는 자격 충족을
-  보장하지 않음. 지원 전 원문 확인.
-URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50391675?Oem_Code=C1&listno=
- 2&logpath=1&sc=630&stext=%EC%96%B8%EB%A6%AC%EC%96%BC&traceId=30f710a6e5c38
- f6727615c70ac28a3ca
+  https://www.jobkorea.co.kr/Recruit/GI_Read/50391675\n자동 규칙 분류
+ . 학위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 
+ 사이트/공고의 완전수집 또는 자격 충족을 보장하지 않
+ 음. 지원 전 원문 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50391675
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -289,39 +351,42 @@ TRIGGER;VALUE=DATE-TIME:20261210T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:430518f64bd7c390e0440e6f@gamedev-live.example
-DTSTAMP:20261209T062715Z
-LAST-MODIFIED:20261209T034915Z
+UID:78e26797b07e8525bdad366b@gamedev-live.example
+DTSTAMP:20261209T070510Z
+LAST-MODIFIED:20261209T070510Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
-SUMMARY:넷마블 · 검토 · 게임 보안 개발자 모집
+SUMMARY:중견 게임사 신규 플젝 시니어 · 검토 · 500여명의 
+ 직원의 게임개발사
 DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 넷마블\n직무: 게임 보안 개발자 모
- 집\n경력: 경력 최소요건 확인 필요\n경력 근거: \n고용: 
- 정규직\n적합성: 인접 기술 분야 · 데이터/웹/플랫폼/보
- 안/QA자동화 등\n기졸업자: 재학생 전용 제한 미발견 · 
- 학위/비자 등은 원문 확인\n근무지: 근무지 확인 필요\n
- 확인 방식: official_list_metadata\n최근 원문/API 확인: 2026-12-0
- 9T14:48:01.473880+09:00\n첫 발견: 2026-12-09T12:49:15.336977+09:00\n마
- 감 근거: 마감일 미확인\n공고 시각: 정확한 시각 미확인
- \; 종일표시는 자정 마감이 아님\n출처: https://career.netmarb
- le.com/announce/view?anno_id=1812\n공식 채용 목록의 제목·경력
- 구분·직무·마감일만 확인. 상세 자격요건은 원문 검토.
- \n모든 사이트/공고의 완전수집 또는 자격 충족을 보장
- 하지 않음. 지원 전 원문 확인.
-URL:https://career.netmarble.com/announce/view?anno_id=1812
+ 등록일 아님\n회사: 중견 게임사 신규 플젝 시니어부터 
+ 리더급까지(00명)\n직무: 500여명의 직원의 게임개발사\n
+ 경력: 신입 표시와 경력 필수요건 충돌 · 확인 필요\n경
+ 력 근거: 10년\n고용: · 정규직\n적합성: 게임 클라이언트
+ /엔진/프로그래밍 · 스택 확인\n기졸업자: 재학생 전용 
+ 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 근무
+ 지 확인 필요\n확인 방식: direct_page_parsed\n최근 원문/API 
+ 확인: 2026-12-09T16:05:10.300777+09:00\n첫 발견: 2026-12-09T16:05:10.
+ 300777+09:00\n마감 근거: 마감일 미확인\n공고 시각: 정확한
+  시각 미확인\; 종일표시는 자정 마감이 아님\n출처: https
+ ://www.jobkorea.co.kr/Recruit/GI_Read/50102122\n자동 규칙 분류. 학
+ 위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이
+ 트/공고의 완전수집 또는 자격 충족을 보장하지 않음. 
+ 지원 전 원문 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50102122
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:넷마블 · 검토 · 게임 보안 개발자 모집
+DESCRIPTION:중견 게임사 신규 플젝 시니어 · 검토 · 500여명
+ 의 직원의 게임개발사
 TRIGGER;VALUE=DATE-TIME:20261210T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:41dc0825b91a32253f38da6d@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
@@ -355,7 +420,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:d2c96e48e9221fdbd19117c6@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
@@ -388,7 +453,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:3045e39e9095e708a8cd30e8@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
@@ -421,7 +486,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:af95972d31615116579f8773@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
@@ -453,7 +518,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:8ee747b3213b13c13896f1a1@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
@@ -488,7 +553,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:518539ad1a161b71cbc3d1ee@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
@@ -522,7 +587,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b2bfa10d4c2bb3f0c15b62a6@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261217
@@ -561,8 +626,8 @@ TRIGGER;VALUE=DATE-TIME:20261216T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:aff05833024e6ab0e951c3da@gamedev-live.example
-DTSTAMP:20261209T062715Z
+UID:8cda2c14db16559db398f58e@gamedev-live.example
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T062715Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261218
@@ -575,29 +640,17 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜펄어비스\n직무
  게임 클라이언트/엔진/프로그래밍 · 스택 확인\n기졸업
  자: 재학생 전용 제한 미발견 · 학위/비자 등은 원문 확
  인\n근무지: 근무지 확인 필요\n확인 방식: direct_page_parsed
- \n최근 원문/API 확인: 2026-12-09T15:27:15.271155+09:00\n첫 발견: 
- 2026-12-09T15:27:15.271155+09:00\n마감 근거: 공고 JobPosting.validTh
+ \n최근 원문/API 확인: 2026-12-09T16:05:10.300777+09:00\n첫 발견: 
+ 2026-12-09T14:48:01.473880+09:00\n마감 근거: 공고 JobPosting.validTh
  rough\n공고 시각: 정확한 시각 미확인\; 종일표시는 자정 
  마감이 아님\n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50201
- 380?Oem_Code=C1&listno=1&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%
- 84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=7f809444b4425a7f39551977c98
- 766fb\n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격
- 은 원문 검토. 같은 공고의 다른 게시처: https://www.jobkorea
- .co.kr/Recruit/GI_Read/50201380?Oem_Code=C1&listno=19&logpath=1&sc=630&ste
- xt=%EA%B2%8C%EC%9E%84+%EA%B0%9C%EB%B0%9C&traceId=9cef6f758464a480e1dac639d
- ba1de7f \, https://www.jobkorea.co.kr/Recruit/GI_Read/50201380?Oem_Code=C1
- &listno=1&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%
- B7%B8%EB%9E%98%EB%A8%B8&traceId=14a5355ad44327aa11b4888a14988eac \, https:
- //www.jobkorea.co.kr/Recruit/GI_Read/50201380?Oem_Code=C1&listno=19&logpat
- h=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%EA%B0%9C%EB%B0%9C&traceId=0e21b4d080b
- 2ea3136d763a32e9a18d9 \, https://www.jobkorea.co.kr/Recruit/GI_Read/502013
- 80?Oem_Code=C1&listno=19&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%EA%B0%
- 9C%EB%B0%9C&traceId=12c0b884d132f19c5be00e6249b51cfa\n모든 사이트/공
- 고의 완전수집 또는 자격 충족을 보장하지 않음. 지원 
- 전 원문 확인.
-URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50201380?Oem_Code=C1&listno=
- 1&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB
- %9E%98%EB%A8%B8&traceId=7f809444b4425a7f39551977c98766fb
+ 380\n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은
+  원문 검토. 같은 공고의 다른 게시처: https://www.gamejob.co.
+ kr/Recruit/GI_Read/View?GI_No=286097 \, https://www.pearlabyss.com/ko-KR/C
+ ompany/Careers/detail?_jobOpeningNo=6\n모든 사이트/공고의 완전
+ 수집 또는 자격 충족을 보장하지 않음. 지원 전 원문 확
+ 인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50201380
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -614,8 +667,8 @@ TRIGGER;VALUE=DATE-TIME:20261217T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2a1c34e6a69b00b09d32e9a1@gamedev-live.example
-DTSTAMP:20261209T062715Z
+UID:c6b01f32d7bf6071e3efd7a2@gamedev-live.example
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T062715Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261218
@@ -628,28 +681,17 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜펄어비스\n직무
  : 정규직\n적합성: C++ / Unreal / 게임플레이 우선\n기졸업
  자: 재학생 전용 제한 미발견 · 학위/비자 등은 원문 확
  인\n근무지: 근무지 확인 필요\n확인 방식: direct_page_parsed
- \n최근 원문/API 확인: 2026-12-09T15:27:15.271155+09:00\n첫 발견: 
- 2026-12-09T15:27:15.271155+09:00\n마감 근거: 공고 JobPosting.validTh
+ \n최근 원문/API 확인: 2026-12-09T16:05:10.300777+09:00\n첫 발견: 
+ 2026-12-09T14:48:01.473880+09:00\n마감 근거: 공고 JobPosting.validTh
  rough\n공고 시각: 정확한 시각 미확인\; 종일표시는 자정 
  마감이 아님\n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50201
- 372?Oem_Code=C1&listno=2&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%
- 84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=7f809444b4425a7f39551977c98
- 766fb\n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격
- 은 원문 검토. 같은 공고의 다른 게시처: https://www.jobkorea
- .co.kr/Recruit/GI_Read/50201372?Oem_Code=C1&listno=18&logpath=1&sc=630&ste
- xt=%EA%B2%8C%EC%9E%84+%EA%B0%9C%EB%B0%9C&traceId=9cef6f758464a480e1dac639d
- ba1de7f \, https://www.jobkorea.co.kr/Recruit/GI_Read/50201372?Oem_Code=C1
- &listno=18&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%EA%B0%9C%EB%B0%9C&tr
- aceId=0e21b4d080b2ea3136d763a32e9a18d9 \, https://www.jobkorea.co.kr/Recru
- it/GI_Read/50201372?Oem_Code=C1&listno=18&logpath=1&sc=630&stext=%EA%B2%8C
- %EC%9E%84+%EA%B0%9C%EB%B0%9C&traceId=12c0b884d132f19c5be00e6249b51cfa \, h
- ttps://www.jobkorea.co.kr/Recruit/GI_Read/50201372?Oem_Code=C1&listno=18&l
- ogpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%EA%B0%9C%EB%B0%9C&traceId=6120b9
- b2ffac68c72565fd1a9360ba2f\n모든 사이트/공고의 완전수집 또는
-  자격 충족을 보장하지 않음. 지원 전 원문 확인.
-URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50201372?Oem_Code=C1&listno=
- 2&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB
- %9E%98%EB%A8%B8&traceId=7f809444b4425a7f39551977c98766fb
+ 372\n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은
+  원문 검토. 같은 공고의 다른 게시처: https://www.gamejob.co.
+ kr/Recruit/GI_Read/View?GI_No=286671 \, https://www.pearlabyss.com/ko-KR/C
+ ompany/Careers/detail?_jobOpeningNo=562\n모든 사이트/공고의 완전
+ 수집 또는 자격 충족을 보장하지 않음. 지원 전 원문 확
+ 인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50201372
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -667,7 +709,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f3bb814637abf16aa230bbbe@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T054801Z
 SEQUENCE:4
 DTSTART;VALUE=DATE:20261220
@@ -707,8 +749,8 @@ TRIGGER;VALUE=DATE-TIME:20261219T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:80fdf89a51abb00fb4570be7@gamedev-live.example
-DTSTAMP:20261209T062715Z
+UID:0033fd44b83fd0f7babcda90@gamedev-live.example
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T062715Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261226
@@ -721,30 +763,14 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: NC\n직무: [NC][리니
  버/툴 · 게임 프로그래밍\n기졸업자: 재학생 전용 제한 
  미발견 · 학위/비자 등은 원문 확인\n근무지: 근무지 확
  인 필요\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 2
- 026-12-09T15:27:15.271155+09:00\n첫 발견: 2026-12-09T15:27:15.271155+09
+ 026-12-09T16:05:10.300777+09:00\n첫 발견: 2026-12-09T14:48:01.473880+09
  :00\n마감 근거: 공고 JobPosting.validThrough\n공고 시각: 정확
  한 시각 미확인\; 종일표시는 자정 마감이 아님\n출처: ht
- tps://www.jobkorea.co.kr/Recruit/GI_Read/50262160?Oem_Code=C1&listno=15&lo
- gpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%
- B8%ED%8A%B8&traceId=25c4b54fea769d7c374eb3c6232a3764\n자동 규칙 분류
- . 학위/비자/졸업연도 등 최종 자격은 원문 검토. 같은 
- 공고의 다른 게시처: https://www.jobkorea.co.kr/Recruit/GI_Read/502
- 62160?Oem_Code=C1&listno=13&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%
- 94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=7f809444b4425a7f39551977
- c98766fb \, https://www.jobkorea.co.kr/Recruit/GI_Read/50262160?Oem_Code=C
- 1&listno=12&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%E
- C%9D%B4%EC%96%B8%ED%8A%B8&traceId=d0d6b73404d384d651975592b56d256f \, http
- s://www.jobkorea.co.kr/Recruit/GI_Read/50262160?Oem_Code=C1&listno=9&logpa
- th=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%EC%84%9C%EB%B2%84+%ED%94%84%EB%A1%9C
- %EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=9ae0e60a7a9d46abcf30a902d6366632 \, ht
- tps://www.jobkorea.co.kr/Recruit/GI_Read/50262160?Oem_Code=C1&listno=12&lo
- gpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%
- B8%ED%8A%B8&traceId=8ce0b10fa6797b975927aeacf987e8ee\n모든 사이트/공
- 고의 완전수집 또는 자격 충족을 보장하지 않음. 지원 
- 전 원문 확인.
-URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50262160?Oem_Code=C1&listno=
- 15&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%E
- C%96%B8%ED%8A%B8&traceId=25c4b54fea769d7c374eb3c6232a3764
+ tps://www.jobkorea.co.kr/Recruit/GI_Read/50262160\n자동 규칙 분류. 
+ 학위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사
+ 이트/공고의 완전수집 또는 자격 충족을 보장하지 않음.
+  지원 전 원문 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50262160
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -762,7 +788,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:174131d10eb9af5544556983@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T054801Z
 SEQUENCE:14
 DTSTART;VALUE=DATE:20261226
@@ -802,7 +828,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:0a865174015121d9a0ba84fa@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261231
@@ -841,7 +867,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fc450e67bbb25f0e519396b3@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261231
@@ -880,7 +906,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:c7a7dc169351d72aa46364bd@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261231
@@ -919,7 +945,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:07a451e0058de592c74f9325@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261231
@@ -958,7 +984,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:0fba26a9d3dd0b1555762104@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261231
@@ -997,7 +1023,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:500b6f6a083148095efaa5e7@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261231
@@ -1036,7 +1062,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:b01a434bdb84e61dda76a35d@gamedev-live.example
-DTSTAMP:20261209T062715Z
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T060419Z
 SEQUENCE:2
 DTSTART:20270103T145900Z
@@ -1080,8 +1106,8 @@ TRIGGER;VALUE=DATE-TIME:20270102T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:cbdb3b42e57b702b65038c60@gamedev-live.example
-DTSTAMP:20261209T062715Z
+UID:4c780bf8873c11e91cc6db64@gamedev-live.example
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T062715Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270108
@@ -1094,30 +1120,14 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜그라비티\n직무
  \n적합성: 게임 클라이언트/엔진/프로그래밍 · 스택 확
  인\n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 등
  은 원문 확인\n근무지: 근무지 확인 필요\n확인 방식: dire
- ct_page_parsed\n최근 원문/API 확인: 2026-12-09T15:27:15.271155+09:00
- \n첫 발견: 2026-12-09T15:27:15.271155+09:00\n마감 근거: 공고 JobP
+ ct_page_parsed\n최근 원문/API 확인: 2026-12-09T16:05:10.300777+09:00
+ \n첫 발견: 2026-12-09T12:49:15.336977+09:00\n마감 근거: 공고 JobP
  osting.validThrough\n공고 시각: 정확한 시각 미확인\; 종일표
  시는 자정 마감이 아님\n출처: https://www.jobkorea.co.kr/Recruit
- /GI_Read/50332133?Oem_Code=C1&listno=8&logpath=1&sc=630&stext=%EA%B2%8C%EC
- %9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=25c4b54fea769
- d7c374eb3c6232a3764\n자동 규칙 분류. 학위/비자/졸업연도 등 
- 최종 자격은 원문 검토. 같은 공고의 다른 게시처: https:/
- /www.jobkorea.co.kr/Recruit/GI_Read/50332133?Oem_Code=C1&listno=6&logpath=
- 1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%
- 8A%B8&traceId=d0d6b73404d384d651975592b56d256f \, https://www.jobkorea.co.
- kr/Recruit/GI_Read/50332133?Oem_Code=C1&listno=6&logpath=1&sc=630&stext=%E
- A%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=055
- 6addbf9e2a5c94712e6b19928fa3f \, https://www.jobkorea.co.kr/Recruit/GI_Rea
- d/50332133?Oem_Code=C1&listno=8&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+
- %ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba84344
- 4510e0539254 \, https://www.jobkorea.co.kr/Recruit/GI_Read/50332133?Oem_Co
- de=C1&listno=8&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%B
- C%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=8934f58e5a339496a9a8be8625bb78ed\n모
- 든 사이트/공고의 완전수집 또는 자격 충족을 보장하지 
- 않음. 지원 전 원문 확인.
-URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50332133?Oem_Code=C1&listno=
- 8&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC
- %96%B8%ED%8A%B8&traceId=25c4b54fea769d7c374eb3c6232a3764
+ /GI_Read/50332133\n자동 규칙 분류. 학위/비자/졸업연도 등 
+ 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수집 
+ 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50332133
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -1134,8 +1144,8 @@ TRIGGER;VALUE=DATE-TIME:20270107T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:7ac992e62cf4941287444469@gamedev-live.example
-DTSTAMP:20261209T062715Z
+UID:dfac92984e7b50e089f30b99@gamedev-live.example
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T062715Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270109
@@ -1148,30 +1158,14 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: 데브캣\n직무: [마
  임 클라이언트/엔진/프로그래밍 · 스택 확인\n기졸업자:
   재학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n
  근무지: 근무지 확인 필요\n확인 방식: direct_page_parsed\n최
- 근 원문/API 확인: 2026-12-09T15:27:15.271155+09:00\n첫 발견: 2026-
- 12-09T15:27:15.271155+09:00\n마감 근거: 공고 JobPosting.validThrough
+ 근 원문/API 확인: 2026-12-09T16:05:10.300777+09:00\n첫 발견: 2026-
+ 12-09T15:04:19.595722+09:00\n마감 근거: 공고 JobPosting.validThrough
  \n공고 시각: 정확한 시각 미확인\; 종일표시는 자정 마
  감이 아님\n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50339967
- ?Oem_Code=C1&listno=14&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84
- %EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=7f809444b4425a7f39551977c9876
- 6fb\n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은
-  원문 검토. 같은 공고의 다른 게시처: https://www.jobkorea.co
- .kr/Recruit/GI_Read/50339967?Oem_Code=C1&listno=20&logpath=1&sc=630&stext=
- %EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=d
- 0d6b73404d384d651975592b56d256f \, https://www.jobkorea.co.kr/Recruit/GI_R
- ead/50339967?Oem_Code=C1&listno=10&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%
- 84+%EC%84%9C%EB%B2%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceI
- d=9ae0e60a7a9d46abcf30a902d6366632 \, https://www.jobkorea.co.kr/Recruit/G
- I_Read/50339967?Oem_Code=C1&listno=10&logpath=1&sc=630&stext=%EA%B2%8C%EC%
- 9E%84+%EC%84%9C%EB%B2%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tra
- ceId=c51c2ca3ce7483d77371724b2c057805 \, https://www.jobkorea.co.kr/Recrui
- t/GI_Read/50339967?Oem_Code=C1&listno=14&logpath=1&sc=630&stext=%EA%B2%8C%
- EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=4c2c926a4a9
- 385d9133fef085034dec8\n모든 사이트/공고의 완전수집 또는 자
- 격 충족을 보장하지 않음. 지원 전 원문 확인.
-URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50339967?Oem_Code=C1&listno=
- 14&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%E
- B%9E%98%EB%A8%B8&traceId=7f809444b4425a7f39551977c98766fb
+ \n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 
+ 원문 검토.\n모든 사이트/공고의 완전수집 또는 자격 충
+ 족을 보장하지 않음. 지원 전 원문 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50339967
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -1188,8 +1182,8 @@ TRIGGER;VALUE=DATE-TIME:20270108T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:db1f882ba62d8baa3a41abb9@gamedev-live.example
-DTSTAMP:20261209T062715Z
+UID:00a76ed0dc5e277d50e2bbf7@gamedev-live.example
+DTSTAMP:20261209T070510Z
 LAST-MODIFIED:20261209T062715Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270117
@@ -1202,24 +1196,16 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜아이아이컴바
  합성: C++ / Unreal / 게임플레이 우선\n기졸업자: 재학생 전
  용 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 근
  무지 확인 필요\n확인 방식: direct_page_parsed\n최근 원문/API
-  확인: 2026-12-09T15:27:15.271155+09:00\n첫 발견: 2026-12-09T15:27:15
- .271155+09:00\n마감 근거: 공고 JobPosting.validThrough\n공고 시
+  확인: 2026-12-09T16:05:10.300777+09:00\n첫 발견: 2026-12-09T15:04:19
+ .595722+09:00\n마감 근거: 공고 JobPosting.validThrough\n공고 시
  각: 정확한 시각 미확인\; 종일표시는 자정 마감이 아님\
- n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50391027?Oem_Code=C1&l
- istno=5&logpath=1&sc=630&stext=%EC%96%B8%EB%A6%AC%EC%96%BC&traceId=30f710a
- 6e5c38f6727615c70ac28a3ca\n자동 규칙 분류. 학위/비자/졸업연
- 도 등 최종 자격은 원문 검토. 같은 공고의 다른 게시처:
-  https://www.jobkorea.co.kr/Recruit/GI_Read/50391027?Oem_Code=C1&listno=2&
- logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%EA%B0%9C%EB%B0%9C&traceId=9cef6
- f758464a480e1dac639dba1de7f \, https://www.jobkorea.co.kr/Recruit/GI_Read/
- 50391027?Oem_Code=C1&listno=5&logpath=1&sc=630&stext=%EC%96%B8%EB%A6%AC%EC
- %96%BC&traceId=4ee25c16b180af87ebe9e8b2c702d28a \, https://job.incruit.com
- /jobdb_info/jobpost.asp?job=2610060005068&src=gsw%2Aetc\n모든 사이트/
- 공고의 완전수집 또는 자격 충족을 보장하지 않음. 지원
-  전 원문 확인.
-URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50391027?Oem_Code=C1&listno=
- 5&logpath=1&sc=630&stext=%EC%96%B8%EB%A6%AC%EC%96%BC&traceId=30f710a6e5c38
- f6727615c70ac28a3ca
+ n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50391027\n자동 규
+ 칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.
+  같은 공고의 다른 게시처: https://job.incruit.com/jobdb_info/job
+ post.asp?job=2610060005068&src=gsw%2Aetc\n모든 사이트/공고의 완
+ 전수집 또는 자격 충족을 보장하지 않음. 지원 전 원문 
+ 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50391027
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -1233,59 +1219,6 @@ ACTION:DISPLAY
 DESCRIPTION:㈜아이아이컴바인드 · 마감 · [GENTLE MONSTER] Unrea
  l Engine 게임 개발자
 TRIGGER;VALUE=DATE-TIME:20270116T000000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:a80847f8e23a171017ff97d0@gamedev-live.example
-DTSTAMP:20261209T062715Z
-LAST-MODIFIED:20261209T060419Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20271101
-DTEND;VALUE=DATE:20271102
-SUMMARY:㈜넥슨 · 마감 · [빈딕투스: 디파잉 페이트] 서버 
- 프로그래머
-DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜넥슨\n직무: [빈
- 딕투스: 디파잉 페이트] 서버 프로그래머\n경력: 경력 최
- 소요건 확인 필요\n경력 근거: \n고용: 정규직\n적합성: Un
- ity/C#/서버/툴 · 게임 프로그래밍\n기졸업자: 재학생 전
- 용 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 근
- 무지 확인 필요\n확인 방식: direct_page_parsed\n최근 원문/API
-  확인: 2026-12-09T15:04:19.595722+09:00\n첫 발견: 2026-12-09T15:04:19
- .595722+09:00\n마감 근거: 공고 JobPosting.validThrough\n공고 시
- 각: 정확한 시각 미확인\; 종일표시는 자정 마감이 아님\
- n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50280920?Oem_Code=C1&l
- istno=17&logpath=1&sc=630&stext=%EC%96%B8%EB%A6%AC%EC%96%BC&traceId=4ee25c
- 16b180af87ebe9e8b2c702d28a\n자동 규칙 분류. 학위/비자/졸업연
- 도 등 최종 자격은 원문 검토. 같은 공고의 다른 게시처:
-  https://www.jobkorea.co.kr/Recruit/GI_Read/50280920?Oem_Code=C1&listno=4&
- logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%EC%84%9C%EB%B2%84+%ED%94%84%EB%
- A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=c51c2ca3ce7483d77371724b2c057805 
- \, https://www.jobkorea.co.kr/Recruit/GI_Read/50280920?Oem_Code=C1&listno=
- 6&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB
- %9E%98%EB%A8%B8&traceId=4c2c926a4a9385d9133fef085034dec8 \, https://www.jo
- bkorea.co.kr/Recruit/GI_Read/50280920?Oem_Code=C1&listno=6&logpath=1&sc=63
- 0&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&t
- raceId=202e2046a472fcac98c0bb794e23b834 \, https://www.jobkorea.co.kr/Recr
- uit/GI_Read/50280920?Oem_Code=C1&listno=6&logpath=1&sc=630&stext=%EA%B2%8C
- %EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=7f809444b4
- 425a7f39551977c98766fb\n모든 사이트/공고의 완전수집 또는 자
- 격 충족을 보장하지 않음. 지원 전 원문 확인.
-URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50280920?Oem_Code=C1&listno=
- 17&logpath=1&sc=630&stext=%EC%96%B8%EB%A6%AC%EC%96%BC&traceId=4ee25c16b180
- af87ebe9e8b2c702d28a
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:㈜넥슨 · 마감 · [빈딕투스: 디파잉 페이트] 서
- 버 프로그래머
-TRIGGER;VALUE=DATE-TIME:20271030T000000Z
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:㈜넥슨 · 마감 · [빈딕투스: 디파잉 페이트] 서
- 버 프로그래머
-TRIGGER;VALUE=DATE-TIME:20271031T000000Z
 END:VALARM
 END:VEVENT
 END:VCALENDAR

@@ -167,7 +167,8 @@ def test_default_workflow_schedule_and_no_paid_provider():
     import yaml
     root=Path(__file__).resolve().parents[1]
     workflow=yaml.load((root/'.github/workflows/update-live-calendar.yml').read_text(),Loader=yaml.BaseLoader)
-    assert workflow['on']['schedule'][0]['cron']=='12 4,11,23 * * *'
+    crons=[x['cron'] for x in workflow['on']['schedule']]
+    assert crons==['12 4,11,23 * * *','42 1,7,17 * * *']
     assert workflow['jobs']['scan']['runs-on']=='ubuntu-latest'
     cfg=yaml.safe_load((root/'config.yaml').read_text())
     # These are user-configurable opt-ins, not permanently disabled settings.

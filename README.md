@@ -1,4 +1,4 @@
-# Korean GameDev Live iCloud Calendar — V3
+# Korean GameDev Live iCloud Calendar — V5
 
 **Official-company career checks + job boards. Not deployed by downloading this ZIP.**
 
@@ -6,20 +6,21 @@
 - [All configured sources and limitations](docs/SOURCE_COVERAGE.md)
 - [Tests and limits of verification](docs/AUDIT_REPORT.md)
 - [Costs and primary references](docs/COSTS_AND_REFERENCES.md)
+- [V5 changes: entry-first feeds and new source adapters](docs/V5_CHANGES.md)
 
 ## What this version does
 
-It prioritises **31 official employer/group career routes**, then **3 official programme pages**, while retaining **9 job-board entries** with explicit access modes. It is a finite maintained register, not every Korean game company and not 43 confirmed-working collectors.
+It checks **32 official employer/group career routes**, **3 official programme pages**, **9 job-board entries** and a rotating set of **41 additional company homepages** (85 registered sources). It is a finite maintained register, not every Korean game company, and a registered source is not a confirmed-working collector: read the per-source health table.
 
-Candidate priorities remain: C++/Unreal client/gameplay/combat/AI/character-animation/engine/rendering programming, 신입, zero years, 경력무관, already-graduated eligible internships, and minimum 1–3-year jobs as stretch applications. Unity/C#/HTML5/server/tools can appear as labelled secondary opportunities. The code does not count IT work or a portfolio as paid game-programming experience. Location/graduate eligibility can remain unknown; read the original posting.
+**Feeds are experience-first (V5).** `entry.ics` holds every target programming role (client, gameplay, Unreal, Unity, C++, C#, server, game AI, engine, graphics, tools, technical artist) that is 신입, 경력 0년, 경력무관 or a graduate-eligible internship. `stretch.ics` holds the same roles asking 1–3 years. `secondary.ics` holds adjacent technical roles at game companies (data, web/platform, security, QA automation). `review.ics` holds postings whose required experience or role could not be read, and generic internship/공채 programmes. Explicit title markers such as `(5년 이상)` or `[경력]` outrank page boilerplate. Sound, voice, QA-test, IT-helpdesk, business, art and planning roles are excluded even when the title says "engineer".
 
-Company sites are read directly, including declared official ATS destinations. Public HTML and embedded structured links are attempted first; bounded public-page Chromium rendering is available when successfully fetched HTML has no extractable candidates. Access controls and robots are not bypassed. 5minlab has a dedicated adapter for the documented public Greenhouse Job Board API. Listings/search snippets alone do not certify deadlines.
+Company sites are read directly, including declared official ATS destinations. Public HTML, embedded structured data (including GreetingHR career pages) and operator-approved public list JSON (Smilegate) are attempted first; bounded public-page Chromium rendering is available when fetched HTML has no extractable candidates. Access controls and robots are not bypassed. 5minlab uses the documented public Greenhouse Job Board API. GameJob, JobKorea and Incruit are read through server-rendered list/search pages filtered to programming roles. Listings/search snippets alone do not certify deadlines.
 
-Every configured source has its own health row, actual path attempts, list/detail counts and last successful timestamps. Company, programme and board rows can be filtered separately. A root with no links, a corporate placeholder or a blocked site is not reported as having no vacancies. Some routes still need site-specific maintenance after deployment.
+Every configured source has its own health row with path attempts, posting links read, list/detail counts and last successful timestamps. `no_relevant_openings` means posting links were read but none was a programming role; `no_extractable_links` means no posting links could be read at all and is a coverage failure to fix. A blocked site is never reported as having no vacancies.
 
 ## Schedule and publication
 
-The GitHub Actions workflow targets 08:12, 13:12 and 20:12 Asia/Seoul using UTC cron `12 4,11,23 * * *`. GitHub can delay/drop runs or disable inactive schedules. It does not continuously crawl. Rules/budgets are in config.yaml; per-run ceilings are not exhaustive coverage.
+The GitHub Actions workflow targets six slots a day (KST 02:42, 08:12, 10:42, 13:12, 16:42, 20:12; UTC crons `12 4,11,23 * * *` and `42 1,7,17 * * *`) because GitHub delays or drops scheduled runs. Each run also re-enables its own schedule through the GitHub API, as insurance against the 60-day inactivity pause on public repositories. It does not continuously crawl. Rules/budgets are in config.yaml; per-run ceilings are not exhaustive coverage.
 
 The action saves metadata/state and publishes static Pages files. Apple Calendar subscribes to the hosted feed URL (File → New Calendar Subscription, Location → iCloud). A downloaded/imported ICS file is static. Existing five forecast/portfolio calendars are untouched; the live subscription is separate and read-only. A new opening needs to be discovered, verified, published, and then fetched by Apple's subscription refresh. That entire path has not been deployed/tested on your account here.
 

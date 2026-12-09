@@ -16,14 +16,17 @@ on:
       - 'site/dashboard.js'
       - 'site/style.css'
   schedule:
-    # UTC: 23:12 / 04:12 / 11:12 = KST 08:12 / 13:12 / 20:12.
-    # NOT a guaranteed exact-time service. GitHub may delay/drop runs.
+    # UTC: 23:12 / 04:12 / 11:12 = KST 08:12 / 13:12 / 20:12 (the original three).
     - cron: '12 4,11,23 * * *'
+    # UTC: 17:42 / 01:42 / 07:42 = KST 02:42 / 10:42 / 16:42. Extra slots because
+    # GitHub delays or drops scheduled runs under load (V4 averaged ~2.3 of 3/day).
+    - cron: '42 1,7,17 * * *'
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write   # only for the keep-alive step below
 
 concurrency:
   group: korean-gamedev-live
@@ -66,8 +69,18 @@ jobs:
           git add data/state.json site/*.ics site/jobs.json site/health.json site/source_catalog.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update public vacancy feed [skip ci]'
-            git push origin HEAD:main
+            # A code change may have landed on main during this scan; replay the
+            # feed commit on top instead of failing the whole run.
+            for attempt in 1 2 3; do
+              git push origin HEAD:main && break
+              git pull --rebase origin main
+            done
           fi
+      - name: Keep the schedule alive (public repos pause cron after 60 quiet days)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable update-live-calendar.yml --repo "$GITHUB_REPOSITORY"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static website

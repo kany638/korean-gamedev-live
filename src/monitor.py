@@ -12,10 +12,10 @@ from zoneinfo import ZoneInfo
 import yaml
 from .collector import Lead, crawl_lists, configure_domains, source_host_allowed
 from .transport import PublicHTTP, FetchError, authorization_only
-from .classifier import analyze
+from .classifier import analyze, CLASSIFIER_VERSION, register_game_companies, role_class, title_experience, tier_for, SENIOR, OTHER_ROLE, PROGRAMMER, DEV_PHRASE, GENERAL_BOARDS, GAME, known_game_company
 from .calendar_feed import make_ics
 from .browser import PublicRenderer
-from .industry_expansion import broaden_config
+from .industry_expansion import broaden_config, base_registry
 from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -100,10 +100,62 @@ def migrate_state(state,now):
         j.setdefault('experience_bucket','unknown')
         j.setdefault('verification','legacy_unverified')
         j.setdefault('notice','기존 버전에서 이전된 기록. 상세페이지 재확인 전 신뢰하지 마세요.')
+    if state.get('classifier_version')!=CLASSIFIER_VERSION:
+        reclassify_stored(state,now)
     return state
 
 
+def reclassify_stored(state,now):
+    """Apply the current title rules to stored records at once, then force a
+    detail re-check. Titles that are now clearly out of scope leave the feeds
+    immediately instead of waiting days for their turn in the re-check queue."""
+    removed=0
+    for url,j in list(state['jobs'].items()):
+        title=j.get('title','')
+        ti=title_experience(title)
+        has_role=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
+        out=SENIOR.search(title) or (OTHER_ROLE.search(title) and not has_role) or (has_role and role_class(title) is None)
+        if ti['low'] is not None and ti['low']>3 and not (ti['entry'] or ti['none'] or ti['mixed']):
+            out=True
+        if j.get('type')=='program' and j.get('source') in GENERAL_BOARDS and not (GAME.search(title+' '+j.get('company','')) or known_game_company(j.get('company',''))):
+            out=True
+        if out:
+            state['rejected'][url]={'last_attempt':now.isoformat(),'reason':f'reclassified_v{CLASSIFIER_VERSION}'}
+            del state['jobs'][url]; removed+=1; continue
+        if j.get('status')=='closed': continue
+        role=role_class(title) if has_role else None
+        bucket=j.get('experience_bucket','unknown')
+        if ti['low'] is not None:
+            bucket='stretch' if 1<=ti['low']<=3 else 'entry' if ti['low']==0 else bucket
+        elif ti['experienced']:
+            bucket='experienced_unspecified'
+        elif ti['none']:
+            bucket='no_experience_requirement'
+        elif ti['entry'] or ti['mixed']:
+            bucket='entry' if bucket in ('unknown','experienced_unspecified') else bucket
+        j['experience_bucket']=bucket
+        j['tier']=tier_for(role or 'core',bucket,j.get('type')=='program')
+        # Re-check soon with the new rules; keep last_verified untouched.
+        j['last_attempt']=None
+    state['classifier_version']=CLASSIFIER_VERSION
+    state['reclassified']={'version':CLASSIFIER_VERSION,'at':now.isoformat(),'removed':removed}
+
+
+def register_known_companies(config,state):
+    names=[]
+    for src in config.get('sources',[]):
+        if src.get('source_class') in ('official_careers','official_program','corporate_discovery'):
+            names+= [src.get('company','')]+list(src.get('targets',[]))
+    try: names+=[row.get('name','') for row in base_registry().values()]
+    except (OSError,ValueError): pass
+    names+=[row.get('name','') for row in state.get('industry_roster_cache',{}).get('companies',[]) if isinstance(row,dict)]
+    # Every employer advertising on GameJob (a games-only board) is a game company.
+    names+=[j.get('company','') for j in state.get('jobs',{}).values() if j.get('source')=='gamejob']
+    register_game_companies(n for n in names if n and n!='회사 원문 확인')
+
+
 def scan(config,state,now,http=None,env=None,renderer=None):
+    register_known_companies(config,state)
     state=migrate_state(state,now)
     configure_domains(config)
     http=http or PublicHTTP(timeout=config.get('request_timeout_seconds',12),
@@ -111,10 +163,12 @@ def scan(config,state,now,http=None,env=None,renderer=None):
         domain_limit=config.get('max_requests_per_domain',50),max_seconds=config.get('max_runtime_seconds',1080))
     if isinstance(http,PublicHTTP):
         http.allowed_greenhouse_boards={s['board_token'] for s in config['sources'] if s.get('kind')=='greenhouse'}
+        http.approved_json_endpoints={s['api']['url'] for s in config['sources'] if s.get('kind')=='json_list' and s.get('api',{}).get('url')}
     # Broaden beyond the fixed V3 company list without discarding any earlier
     # verified posting state. Roster/homepage entries are never job postings.
     config, expansion_health = broaden_config(config,state,now,http,int(state.get('run_count',0)))
     configure_domains(config)
+    register_known_companies(config,state)
     owned_renderer=renderer is None
     renderer=renderer or PublicRenderer(http,config.get('browser',{}))
     run_index=int(state.get('run_count',0))
@@ -165,6 +219,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
                 html=None
             else:
                 html=http.get(lead.url)
+            lead=Lead(lead.title,lead.url,lead.company,lead.source,{**lead.metadata,'_source_class':src.get('source_class','job_board')})
             job,reason=analyze(lead,html,now.date())
             if reason=='unreadable' and html and src.get('render_js'):
                 html=renderer.render(lead.url,src,html)
@@ -179,6 +234,11 @@ def scan(config,state,now,http=None,env=None,renderer=None):
                     prev.update(status='closed',closed_at=now.isoformat(),last_verified=now.isoformat(),
                                 last_attempt=now.isoformat(),updated_at=now.isoformat(),revision=prev.get('revision',0)+1)
                     changed+=1
+                elif prev and reason in ('non_programming_role','not_game_development','role_unclear_or_not_programming','training_not_job','outside_target_country'):
+                    # The page was read successfully and is out of scope under the
+                    # current rules: drop it from the feeds instead of letting it linger.
+                    state['rejected'][lead.url]={'last_attempt':now.isoformat(),'reason':reason}
+                    del state['jobs'][lead.url]; changed+=1
                 elif prev:
                     # Do not certify a broken or irrelevant parser result as fresh.
                     prev.update(last_attempt=now.isoformat(),last_error=reason)
@@ -219,7 +279,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
         previous=source_history.get(h['id'],{})
         # Scheduled rotations are NOT attempts; retain the genuine checked-at time.
         h['checked_at']=previous.get('checked_at') if h['status']=='scheduled_rotation_skip' else now.isoformat()
-        fetched=any(p.get('status') in ('html_received','rendered_received') for p in h.get('pages',[])) or h['status'] in ('api_response_received','official_api_response_received')
+        fetched=any(p.get('status') in ('html_received','rendered_received') for p in h.get('pages',[])) or h['status'] in ('api_response_received','official_api_response_received') or h.get('last_listing_ok')
         h['last_listing_success']=now.isoformat() if fetched else previous.get('last_listing_success')
         h['last_detail_success']=now.isoformat() if h['detail_verified'] else previous.get('last_detail_success')
         source_history[h['id']]={k:h[k] for k in ('checked_at','status','last_listing_success','last_detail_success')}

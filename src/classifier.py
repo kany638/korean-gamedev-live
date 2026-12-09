@@ -13,15 +13,98 @@ from bs4 import BeautifulSoup
 from .collector import Lead
 
 TZ=ZoneInfo('Asia/Seoul')
-PROGRAMMER=re.compile(r'프로그래머|프로그래밍|개발자|개발직|엔지니어|programmer|engineer|developer',re.I)
+PROGRAMMER=re.compile(r'프로그래머|프로그래밍|개발자|개발직|엔지니어|programmer|engineer|developer|테크니컬\s*아티스트|technical\s*artist|(?<![A-Za-z])TA(?![A-Za-z])',re.I)
 GAME=re.compile(r'게임|game|Unreal|언리얼|UE[45]|게임플레이',re.I)
 TECH=re.compile(r'C\+\+|Unreal|언리얼|UE\s?[45]|게임플레이|gameplay',re.I)
-OTHER_ROLE=re.compile(r'기획자|게임\s*기획|게임\s*디자인|(?:아트|art)\s*인턴|\bartist\b|캐릭터\s*모델링|디자이너|아티스트|애니메이터|모델러|이펙터|원화|마케팅|인사팀|리크루터|고객\s*센터|\bQA\b|technical artist|테크니컬\s*아티스트',re.I)
-SENIOR=re.compile(r'\b(senior|principal|staff|lead)\b|시니어|팀장|수석|실장|테크\s*리드',re.I)
+OTHER_ROLE=re.compile(r'기획자|게임\s*기획|기획|게임\s*디자인|(?:아트|art)\s*인턴|\bartist\b|캐릭터\s*모델링|모델링|디자이너|designer|아티스트|애니메이터|모델러|이펙터|이펙트|원화|마케팅|인사팀|인사|리크루터|recruiter|채용\s*담당|고객\s*센터|\bQA\b|사업|홍보|(?<![A-Za-z])PR(?![A-Za-z])|(?<![A-Za-z])PM(?![A-Za-z])|운영|모니터링|퍼블리싱|현지화|번역|전략|유료화|분석\s*담당|라벨링|어시스턴트|assistant|(?<![A-Za-z])HR(?![A-Za-z])|피플|sales|세일즈|판매|영업|(?<![A-Za-z])CS(?![A-Za-z])|상담|생산직|물류|회계|재무|세무|법무|총무|비서|사운드|효과음|보이스|성우',re.I)
+SENIOR=re.compile(r'\b(senior|principal|staff|lead)\b|(?<![A-Za-z])Sr\.|시니어|팀장|수석|실장|테크\s*리드|팀장급',re.I)
 PROGRAM=re.compile(r'인턴십|인턴|공채|채용연계|넥토리얼|NexTorial|GENIUS|internship',re.I)
 TRAINING=re.compile(r'국비|아카데미|교육생|부트캠프|강사|튜터|교육과정',re.I)
 FULLDATE=r'(20\d{2})\s*(?:[./-]|년\s*)\s*(\d{1,2})\s*(?:[./-]|월\s*)\s*(\d{1,2})(?:일)?'
 DATE_RE=re.compile(FULLDATE)
+CLASSIFIER_VERSION=5
+# Engineering titles that are not software development for games, even though
+# they contain "engineer" (sound/voice/QA test/IT helpdesk/security policy).
+NONPROG_ENGINEER=re.compile(r'사운드|음향|효과음|보이스|voice|녹음|recording|오디오|audio|(?<![A-Za-z])QA(?![A-Za-z])|테스트\s*엔지니어|test\s*engineer|테스터|tester|IT\s*engineer|IT\s*엔지니어|헬프\s*데스크|helpdesk|전산|보안\s*(?:정책|관제|운영)|개인정보|정보보호',re.I)
+STRONG_PROGRAMMING=re.compile(r'프로그래머|programmer|프로그래밍|자동화|automation|SDET|\bdeveloper\b|개발자',re.I)
+# Specific game-programming roles from the user's target list (client, gameplay,
+# Unreal, Unity, C++, C#, server, AI, engine, graphics, tools, TA).
+CORE_SPECIFIC=re.compile(r'클라이언트|client|게임\s*플레이|gameplay|언리얼|unreal|UE\s?[45]|유니티|unity|C\+\+|C#|엔진|engine(?!er)|그래픽|graphics|렌더|render|셰이더|shader|'
+    r'게임\s*서버|서버\s*(?:프로그래머|개발)|server\s*(?:programmer|developer)|게임\s*AI|game\s*AI|AI\s*프로그래머|물리|physics|툴\s*프로그래머|tools?\s*programmer|'
+    r'테크니컬\s*아티스트|technical\s*artist|(?<![A-Za-z])TA(?![A-Za-z])|애니메이션\s*프로그래머|(?:콘|컨)텐츠\s*프로그래머|전투\s*프로그래머|게임\s*(?:프로그래머|개발자|프로그래밍)|game\s*(?:programmer|developer)',re.I)
+# Other technical work at game companies: published in the secondary feed.
+ADJACENT=re.compile(r'데이터|(?<![A-Za-z])data(?![A-Za-z])|머신\s*러닝|machine\s*learning|(?<![A-Za-z])ML(?![A-Za-z])|AI\s*(?:엔지니어|engineer|연구|research|응용|서비스|플랫폼|inference)|'
+    r'research|리서치|연구|백엔드|backend|back-end|웹|(?<![A-Za-z])web(?![A-Za-z])|프론트|front|플랫폼|platform|devops|(?<![A-Za-z])SRE(?![A-Za-z])|인프라|infra|클라우드|cloud|'
+    r'보안|security|(?<![A-Za-z])DBA(?![A-Za-z])|데이터베이스|빌드|(?<![A-Za-z])build(?![A-Za-z])|자동화|automation|SDET|앱\s*개발|iOS|안드로이드|android|ERP|정보\s*시스템',re.I)
+DEV_PHRASE=re.compile(r'(?:클라이언트|client|서버|server|엔진|engine(?!er)|언리얼|unreal|유니티|unity|C\+\+|C#|게임\s*플레이|gameplay|게임|game)\s*(?:개발|development|프로그래밍)|개발\s*[\(\[]?\s*(?:클라이언트|서버|언리얼|유니티)|[\(\[]\s*(?:클라이언트|서버|프로그래밍|프로그래머)\s*[\)\]]|AI\s*(?:응용\s*)?개발',re.I)
+ADJACENT_STRONG=re.compile(r'데이터|(?<![A-Za-z])data(?![A-Za-z])|웹|(?<![A-Za-z])web(?![A-Za-z])|프론트|front|백엔드|backend|플랫폼|platform|보안|security|인프라|infra|devops|(?<![A-Za-z])DBA(?![A-Za-z])|자동화|automation|(?<![A-Za-z])QA(?![A-Za-z])|앱\s*개발|iOS|안드로이드|android',re.I)
+GENERAL_BOARDS={'incruit','jobkorea','saramin','wanted','jumpit','indeed','linkedin','rocketpunch'}
+GAME_CONTEXT=re.compile(r'게임\s*(?:개발|프로그래|클라이언트|서버|엔진|회사|스튜디오|퍼블리|타이틀|프로젝트|콘텐츠|컨텐츠)|언리얼|unreal\s*engine|유니티|unity\s*(?:engine|엔진)|game\s*(?:development|studio|engine|programm)|MMORPG|RPG',re.I)
+FILTER_CHIPS=re.compile(r'(?:신입|경력[ \t]*무관|경력)(?:(?:[ \t]*[·ㆍ/,|][ \t]*|[ \t]+)(?:신입|경력[ \t]*무관|경력)){2,}')
+
+
+KNOWN_GAME_COMPANIES=set()
+
+
+def _company_key(name):
+    return re.sub(r'\(주\)|㈜|주식회사|\(유\)|㈔|\s|[·.,]|corp(?:oration)?|inc|co\.?,?\s*ltd','',str(name or ''),flags=re.I).lower()
+
+
+def register_game_companies(names):
+    for n in names:
+        k=_company_key(n)
+        if len(k)>=2: KNOWN_GAME_COMPANIES.add(k)
+
+
+def known_game_company(company):
+    k=_company_key(company)
+    return bool(k) and any(k==x or (len(x)>=3 and (k.startswith(x) or x.startswith(k))) for x in KNOWN_GAME_COMPANIES)
+
+
+def role_class(title):
+    """'core' (target game-programming roles), 'adjacent', or None (not programming)."""
+    t=title or ''
+    if NONPROG_ENGINEER.search(t) and not STRONG_PROGRAMMING.search(t):
+        return None
+    if not (PROGRAMMER.search(t) or DEV_PHRASE.search(t)):
+        return None
+    if re.search(r'프로그래머|프로그래밍|programmer',t,re.I) and not ADJACENT_STRONG.search(t):
+        return 'core'
+    if CORE_SPECIFIC.search(t):
+        # "Game AI programmer" is core; "AI platform engineer" is adjacent.
+        if ADJACENT.search(t) and not re.search(r'클라이언트|client|게임\s*플레이|gameplay|언리얼|unreal|유니티|unity|C\+\+|C#|엔진|engine(?!er)|그래픽|graphics|렌더|render|게임\s*서버|서버\s*프로그래머|전투|물리|physics|테크니컬|technical\s*artist|AI\s*프로그래머|게임\s*AI|game\s*AI',t,re.I):
+            return 'adjacent'
+        return 'core'
+    if ADJACENT.search(t):
+        return 'adjacent'
+    return 'core'
+
+
+def title_experience(title):
+    """Explicit experience markers in a posting title outrank page boilerplate."""
+    t=(title or '').replace('–','~').replace('—','~').replace('～','~')
+    info={'low':None,'high':None,'entry':False,'none':False,'mixed':False,'experienced':False}
+    m=re.search(r'(\d{1,2})\s*(?:년)?\s*[~\-]\s*(\d{1,2})\s*년',t)
+    if m:
+        info['low'],info['high']=int(m[1]),int(m[2])
+    else:
+        m=re.search(r'(\d{1,2})\s*년\s*(?:차\s*)?(?:이상|↑|\+)|(\d{1,2})\s*\+\s*(?:years?|년)|(\d{1,2})\s*years?\s*(?:or\s*more|\+)',t,re.I)
+        if m: info['low']=int(next(g for g in m.groups() if g))
+        m2=re.search(r'(\d{1,2})\s*년\s*(?:이하|미만)',t)
+        if m2: info['high']=int(m2[1])
+    info['none']=bool(re.search(r'경력\s*무관',t))
+    info['mixed']=bool(re.search(r'신입\s*[/·ㆍ,&]\s*경력|신입\s*및\s*경력|신입\s*또는\s*경력|경력\s*[/·ㆍ,]\s*신입',t))
+    info['entry']=bool(re.search(r'신입|entry[ -]?level|new\s*grad|인턴|intern',t,re.I))
+    info['experienced']=bool(re.search(r'\[\s*경력\s*\]|\(\s*경력\s*\)|경력직|^\s*경력\s|(?<![A-Za-z])Sr\.|experienced',t,re.I)) and not (info['entry'] or info['none'])
+    return info
+
+
+def tier_for(role,bucket,program=False):
+    if program: return 'review'
+    if bucket in ('unknown','experienced_unspecified'): return 'review'
+    if role=='adjacent': return 'secondary'
+    if bucket=='stretch': return 'stretch'
+    return 'primary'
 
 
 def normalize(text):
@@ -82,8 +165,11 @@ def _years(text):
 
 
 def experience(raw,title,structured=None):
+    # Filter chips such as "신입·경력·경력무관" are site navigation, not requirements.
+    raw=FILTER_CHIPS.sub(' ',raw or '')
     field=label_value(raw,'경력') or label_value(raw,'Experience') or ''
     required=required_section(raw)
+    ti=title_experience(title)
     # Mandatory body years matter even when the header says '신입/경력'.
     context=title+'\n'+field+'\n'+required
     # Only lines that look like experience requirements; no employment duration.
@@ -105,14 +191,24 @@ def experience(raw,title,structured=None):
                 evidence=f'API 경력 최소 {low}년 / 최대 {high}'
             except (KeyError,TypeError,ValueError):
                 pass
+    # Explicit years in the title (e.g. "(5년 이상)", "(3년 이상)") outrank body text.
+    if ti['low'] is not None:
+        low,high,evidence=ti['low'],ti['high'],'제목 경력 표기'
+    elif ti['high'] is not None and low is None:
+        high,evidence=ti['high'],'제목 경력 상한 표기'
+    explicit_entry=explicit_entry or ti['entry'] or ti['mixed']
+    irrelevant=irrelevant or ti['none']
     out={'min_years':low,'max_years':high,'experience_evidence':evidence}
+    if ti['experienced'] and low is None and not re.search(r'신입|무관|no\s+experience|entry',field,re.I):
+        return dict(out,experience_bucket='experienced_unspecified',experience='경력직 표기 · 연차 확인 필요',eligible=True)
     if low is not None and low>3:
-        if explicit_entry or irrelevant:
+        title_says_entry=ti['entry'] or ti['none'] or ti['mixed']
+        if (explicit_entry or irrelevant) and (ti['low'] is None or title_says_entry):
             return dict(out,experience_bucket='unknown',experience='신입 표시와 경력 필수요건 충돌 · 확인 필요',eligible=True)
         return dict(out,experience_bucket='excluded',experience=f'경력 {low}년 이상 필수',eligible=False)
     if low is not None and 1<=low<=3:
         # A mixed intake may explicitly offer a new-graduate path.
-        if explicit_entry and re.search(r'신입\s*[/·ㆍ,및]\s*경력|신입\s*및\s*경력|신입\s*또는\s*경력',title+' '+field):
+        if explicit_entry and (ti['mixed'] or re.search(r'신입\s*[/·ㆍ,및]\s*경력|신입\s*및\s*경력|신입\s*또는\s*경력',title+' '+field)):
             return dict(out,experience_bucket='mixed',experience='신입/경력 병행 · 개별 직무 조건 확인',eligible=True)
         if explicit_entry and '신입' in title and not field:
             return dict(out,experience_bucket='unknown',experience='신입 제목과 경력 조건 충돌 · 확인 필요',eligible=True)
@@ -269,6 +365,11 @@ def analyze(lead:Lead,html:str|None,asof:date):
         if not html:
             return None,'unreadable'
         raw,actual_title,structured=extract_posting(html)
+        hints=lead.metadata.get('_list_hints') or {}
+        if hints:
+            labels={'career':'경력','category':'직무','employment':'고용형태','deadline':'마감일','location':'근무지역'}
+            prefix='\n'.join(f'{labels[k]}\n{normalize(str(v))}' for k,v in hints.items() if k in labels and v)
+            raw=prefix+'\n'+raw
         if actual_title and (PROGRAMMER.search(actual_title) or PROGRAM.search(actual_title)):
             title=actual_title[:180]
         if len(raw)<40:
@@ -281,14 +382,30 @@ def analyze(lead:Lead,html:str|None,asof:date):
                 company=plain(org['name'])
     if TRAINING.search(title): return None,'training_not_job'
     if SENIOR.search(title): return None,'senior_title'
-    has_programmer=bool(PROGRAMMER.search(title))
+    has_programmer=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
     # Unreal artist/QA != Unreal programmer. Include QA automation only as secondary.
     if OTHER_ROLE.search(title) and not has_programmer:
         return None,'non_programming_role'
+    category=(lead.metadata.get('_list_hints') or {}).get('category','')
+    if category and re.search(r'기획|그래픽|아트|사운드|(?<![A-Za-z])QA(?![A-Za-z])|사업|마케팅|경영|재무|회계|인사|지원|매니지먼트|운영',category) and not STRONG_PROGRAMMING.search(title):
+        return None,'non_programming_role'
+    role=role_class(title)
     program=bool(PROGRAM.search(title)) and not has_programmer
-    if not has_programmer and not program and not re.search(r'클라이언트.*(?:C\+\+|UE5)|(?:C\+\+|UE5).*클라이언트',title,re.I):
+    if has_programmer and role is None:
+        return None,'non_programming_role'
+    if not has_programmer and not program:
         return None,'role_unclear_or_not_programming'
-    if not program and not GAME.search(title+'\n'+raw[:2500]):
+    general_board=lead.source in GENERAL_BOARDS
+    labels=' '.join(label_value(raw,x) for x in ('업종','산업','직종','모집분야','직무','회사소개'))
+    if program:
+        # A generic internship/공채 on a general job board needs game evidence in
+        # the title, company or labelled fields; page navigation does not count.
+        if (general_board or lead.metadata.get('_require_game_evidence')) and not (GAME.search(title+' '+company+' '+labels) or known_game_company(company)):
+            return None,'not_game_development'
+    elif general_board:
+        if not (GAME.search(title+' '+company+' '+labels) or known_game_company(company) or GAME_CONTEXT.search(raw[:6000])):
+            return None,'not_game_development'
+    elif not GAME.search(title+'\n'+raw[:2500]) and lead.metadata.get('_source_class') not in ('official_careers','official_program'):
         return None,'not_game_development'
     xp=experience(raw,title,api.get('position',{}).get('experience-level') if api else None)
     if not xp['eligible']: return None,'experience_over_3'
@@ -310,18 +427,22 @@ def analyze(lead:Lead,html:str|None,asof:date):
     if re.search(r'미국|일본|싱가포르|베트남|United States|Japan',location or '',re.I) and not re.search(r'한국|서울|경기|원격|remote',location or '',re.I):
         return None,'outside_target_country'
     role_text=title+' '+raw[:2500]
-    secondary=bool(re.search(r'Unity|유니티|C#|HTML5|Cocos|서버|backend|게임\s*툴|tools programmer',role_text,re.I)) and not TECH.search(title)
+    bucket=xp['experience_bucket']
     if program:
-        fit='모집 프로그램 · 프로그래밍 직무 및 졸업자 자격 확인'; tier='review'; score=30
-    elif secondary:
-        fit='보조 분야 · Unity/C#/서버/툴 등 기술스택 확인'; tier='secondary'; score=55
-    elif TECH.search(role_text):
-        fit='C++ / Unreal / 게임플레이 우선'; tier='primary'; score=90
+        fit='모집 프로그램 · 프로그래밍 직무 및 졸업자 자격 확인'; score=30
+    elif role=='adjacent':
+        fit='인접 기술 분야 · 데이터/웹/플랫폼/보안/QA자동화 등'; score=50
+    elif re.search(r'테크니컬\s*아티스트|technical\s*artist|(?<![A-Za-z])TA(?![A-Za-z])',title,re.I):
+        fit='테크니컬 아티스트'; score=70
+    elif TECH.search(title) or (TECH.search(role_text) and not re.search(r'Unity|유니티|C#',title,re.I)):
+        fit='C++ / Unreal / 게임플레이 우선'; score=90
+    elif re.search(r'Unity|유니티|C#|HTML5|Cocos|서버|server|backend|게임\s*툴|tools programmer',title,re.I):
+        fit='Unity/C#/서버/툴 · 게임 프로그래밍'; score=80
     else:
-        fit='게임 클라이언트/엔진/프로그래밍 · 스택 확인'; tier='primary'; score=75
-    if xp['experience_bucket']=='unknown': tier='review'; score=min(score,60)
-    elif xp['experience_bucket']=='stretch' and tier=='primary': tier='stretch'; score=min(score,80)
-    if is_intern and '확인 필요' in grad and tier=='primary': tier='review'
+        fit='게임 클라이언트/엔진/프로그래밍 · 스택 확인'; score=75
+    tier=tier_for(role,bucket,program)
+    if tier=='review': score=min(score,60)
+    elif tier=='stretch': score=min(score,80)
     # General API metadata may omit the actual detailed required qualifications.
     verification='official_public_api' if gh is not None else 'authorized_api_metadata' if api else 'direct_page_parsed'
     note='API 요약 필드만 확인. 상세 지원조건/포트폴리오/졸업자 제한은 원문 검토.' if api else '자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.'

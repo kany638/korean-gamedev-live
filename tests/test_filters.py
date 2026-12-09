@@ -64,7 +64,7 @@ def test_senior_title(title):
     assert job('경력무관',title) is None
 
 
-@pytest.mark.parametrize('title',['Unreal 캐릭터 아티스트','게임 기획자','언리얼 애니메이터','QA 게임 테스트','C++ 교육생 모집','게임개발 강사','Technical Artist Unreal'])
+@pytest.mark.parametrize('title',['Unreal 캐릭터 아티스트','게임 기획자','언리얼 애니메이터','QA 게임 테스트','C++ 교육생 모집','게임개발 강사'])
 def test_non_programming_training(title):
     assert job('신입',title) is None
 
@@ -74,9 +74,10 @@ def test_generic_non_game_cpp_not_accepted():
     assert j is None
 
 
-def test_unity_in_secondary_not_dropped():
+def test_unity_entry_level_is_in_entry_feed_v5():
+    # V5: Unity/C#/server are target roles; experience decides the feed.
     j=job('신입','Unity 게임 클라이언트 프로그래머')
-    assert j and j['tier']=='secondary'
+    assert j and j['tier']=='primary'
 
 
 def test_reject_students_only():

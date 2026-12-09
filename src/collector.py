@@ -98,10 +98,67 @@ def clean_text(value: str) -> str:
     return BeautifulSoup(value or '', 'html.parser').get_text(' ', strip=True)
 
 
+def job_link_count(html: str, source: dict, page_url=None) -> int:
+    """All posting-shaped links on a page, before any role/title filter.
+
+    Lets the health report tell "page had postings, none relevant" apart from
+    "no posting links could be read at all" (a real coverage failure)."""
+    origin = page_url or source['url']
+    soup = BeautifulSoup(html, 'html.parser')
+    kind = source.get('kind', 'html')
+    patterns = [re.compile(x,re.I) for x in source.get('patterns', [])]
+    seen = set()
+    for a in soup.select('a[href]'):
+        href = urljoin(origin, a['href'])
+        if kind == 'gamejob': ok = re.search(r'/Recruit/GI_Read/View\?GI_No=\d+', href, re.I)
+        elif kind == 'jobkorea': ok = re.search(r'/Recruit/GI_Read/\d+', href, re.I)
+        elif kind == 'pearlabyss': ok = re.search(r'/Company/Careers/(detail|view)', href, re.I)
+        elif kind == 'official': ok = official_detail_url(href, origin)
+        else: ok = patterns and any(p.search(href) for p in patterns)
+        if ok: seen.add(href.split('#')[0])
+    for tpl in source.get('link_templates', []):
+        seen.update(f'tpl:{i}' for i, _ in enumerate(soup.select(tpl.get('selector', 'a.__none__'))))
+    seen.update(f'emb:{x.url}' for x in embedded_leads(soup, source, origin, require_title=False))
+    return len(seen)
+
+
+def template_leads(soup, source, origin):
+    """Operator-declared selectors for sites whose job cards use data attributes
+    instead of href links (e.g. <a href="javascript:void(0)" data-index="123">)."""
+    found = {}
+    for tpl in source.get('link_templates', []):
+        for el in soup.select(tpl.get('selector', 'a.__none__'))[:300]:
+            values = {k: (' '.join(v) if isinstance(v, list) else str(v)) for k, v in el.attrs.items()}
+            try:
+                rel = tpl['url'].format(**{k.replace('-', '_'): v for k, v in values.items()})
+            except (KeyError, IndexError, ValueError):
+                continue
+            node = el.select_one(tpl['title_selector']) if tpl.get('title_selector') else el
+            title = node.get_text(' ', strip=True) if node else ''
+            url = normalized_url(urljoin(origin, rel))
+            if not url or not candidate_title(title) or not source_host_allowed(url, source):
+                continue
+            hints = {}
+            for key, sel in (tpl.get('hints') or {}).items():
+                hn = el.select_one(sel)
+                if hn: hints[key] = hn.get_text(' ', strip=True)[:80]
+            found[url] = Lead(title[:180], url, source.get('company', '회사 원문 확인'), source['id'],
+                              {'_list_hints': hints} if hints else {})
+    return list(found.values())
+
+
 def extract_list(html: str, source: dict, page_url=None) -> list[Lead]:
     origin = page_url or source['url']
     soup = BeautifulSoup(html, 'html.parser')
     found = {}
+    # Job boards often repeat a posting URL on the company-name link.
+    anchor_text = {}
+    if source.get('source_class', 'job_board') == 'job_board':
+        for a in soup.select('a[href]'):
+            u = normalized_url(urljoin(origin, a['href']))
+            t = a.get_text(' ', strip=True)
+            if u and t:
+                anchor_text.setdefault(u, []).append(t)
     kind = source.get('kind', 'html')
     patterns = [re.compile(x,re.I) for x in source.get('patterns', [])]
     for a in soup.select('a[href]'):
@@ -132,6 +189,9 @@ def extract_list(html: str, source: dict, page_url=None) -> list[Lead]:
         if not url or url==normalized_url(origin):
             continue
         company=source.get('company') or '회사 원문 확인'
+        if company=='회사 원문 확인':
+            names=[t for t in anchor_text.get(url,[]) if t!=title and not candidate_title(t) and 2<=len(t)<=40]
+            if names: company=names[0]
         row=a.find_parent('tr') if source.get('source_class','job_board')=='job_board' else None
         if row:
             cells=row.find_all('td',recursive=False)
@@ -143,6 +203,8 @@ def extract_list(html: str, source: dict, page_url=None) -> list[Lead]:
     if kind in ('official','pearlabyss'):
         for lead in embedded_leads(soup,source,origin):
             found.setdefault(lead.url,lead)
+    for lead in template_leads(soup,source,origin):
+        found.setdefault(lead.url,lead)
     if source.get('source_class')=='official_program':
         for heading in soup.find_all(['title','h1','h2']):
             title=heading.get_text(' ',strip=True)
@@ -171,7 +233,7 @@ def next_pages(html, origin):
 def source_status(source, status, found=0, **extra):
     return dict(id=source['id'],name=source['name'],url=source['url'],mode=source['mode'],
                 source_class=source.get('source_class','job_board'), status=status,discovered=found,
-                detail_attempts=0,detail_verified=0,matched=0,pages=[],**extra)
+                detail_attempts=0,detail_verified=0,matched=0,links_seen=0,pages=[],**extra)
 
 
 def saramin_records(data) -> list[Lead]:
@@ -282,15 +344,27 @@ def nearby_title(anchor):
     return ''
 
 
-def embedded_leads(soup,source,origin):
+def greetinghr_prefix(origin):
+    m=re.match(r'^/(ko|en|ja)(?:/|$)',urlparse(origin).path or '')
+    return '/'+m[1] if m else '/ko'
+
+
+def embedded_leads(soup,source,origin,require_title=True):
     found={}; visited=0
+    title_ok=candidate_title if require_title else (lambda t: 2<=len(t)<=230)
     def walk(obj,depth=0):
         nonlocal visited
         visited+=1
         if depth>16 or visited>12000: return
         if isinstance(obj,dict):
-            title=next((obj[k] for k in ('title','jobTitle','positionTitle','recruitTitle','name') if isinstance(obj.get(k),str) and candidate_title(obj[k])),None)
+            title=next((obj[k] for k in ('title','jobTitle','positionTitle','recruitTitle','name') if isinstance(obj.get(k),str) and title_ok(obj[k])),None)
             rawurl=next((obj[k] for k in ('url','absolute_url','detailUrl','jobUrl','href','link') if isinstance(obj.get(k),str)),None)
+            if rawurl is None and title and isinstance(obj.get('openingId'),(int,str)) and str(obj['openingId']).isdigit():
+                # GreetingHR career sites (custom domains included): /ko/o/<openingId>
+                rawurl=f"{greetinghr_prefix(origin)}/o/{obj['openingId']}"
+            elif rawurl is None and title and source.get('embedded_url_template'):
+                try: rawurl=source['embedded_url_template'].format(**{k:v for k,v in obj.items() if isinstance(v,(str,int))})
+                except (KeyError,IndexError,ValueError): rawurl=None
             if title and rawurl:
                 url=normalized_url(urljoin(origin,rawurl))
                 if url and source_host_allowed(url,source) and official_detail_url(url,origin):
@@ -315,6 +389,45 @@ def career_portals(html,origin,source):
         if url and source_host_allowed(url,source) and url!=normalized_url(origin) and not official_detail_url(url,origin):
             found.append(url)
     return list(dict.fromkeys(found))
+
+
+def _dig(obj, path):
+    for key in [k for k in str(path or '').split('.') if k]:
+        obj = obj.get(key) if isinstance(obj, dict) else None
+    return obj
+
+
+def json_list_records(data, source):
+    """Employer list JSON -> leads. Title filter first; detail pages are still
+    fetched and parsed before anything is published."""
+    api = source['api']
+    rows = _dig(data, api.get('list_key'))
+    if not isinstance(rows, list):
+        raise FetchError('public_json_schema_changed')
+    fields = api.get('fields', {})
+    found = []
+    for row in rows[:1000]:
+        if not isinstance(row, dict):
+            continue
+        title = clean_text(str(row.get(fields.get('title', 'title'), '')))
+        if not candidate_title(title):
+            continue
+        try:
+            url = normalized_url(api['url_template'].format(**{k: v for k, v in row.items() if isinstance(v, (str, int))}))
+        except (KeyError, IndexError, ValueError):
+            continue
+        if not url or not source_host_allowed(url, source):
+            continue
+        hints = {}
+        for key in ('career', 'category', 'employment', 'location'):
+            if fields.get(key) and row.get(fields[key]):
+                hints[key] = str(row[fields[key]])[:80]
+        end = str(row.get(fields.get('deadline', ''), '') or '')
+        if re.fullmatch(r'20\d{6}', end):
+            hints['deadline'] = f'{end[:4]}-{end[4:6]}-{end[6:]}'
+        company = str(row.get(fields.get('company', ''), '') or source.get('company', '회사 원문 확인'))
+        found.append(Lead(title[:180], url, company[:90], source['id'], {'_list_hints': hints}))
+    return found
 
 
 def greenhouse_records(data,source):
@@ -359,6 +472,7 @@ def crawl_lists(config: dict,http,env=None,renderer=None,run_index=0):
             final=getattr(http,'final_urls',{}).get(url,url)
             attempt.update(status='html_received',final_url=final)
             store(extract_list(html,s,final),h)
+            h['links_seen']=h.get('links_seen',0)+job_link_count(html,s,final)
             return html,final
         except FetchError as e: attempt['status']=e.code; h['status']=e.code
         except Exception: attempt['status']='parser_or_network_error'; h['status']='parser_or_network_error'
@@ -383,6 +497,19 @@ def crawl_lists(config: dict,http,env=None,renderer=None,run_index=0):
             except Exception: h['status']='api_schema_error'
             continue
         if not budget_ok(): h['status']='listing_time_budget_reached'; continue
+        if mode=='public_api' and s.get('kind')=='json_list':
+            api=s.get('api',{})
+            try:
+                data=http.public_json(api['url'],method=api.get('method','GET'),json_body=api.get('json'),params=api.get('params'))
+                rows=_dig(data,api.get('list_key'))
+                h['links_seen']=len(rows) if isinstance(rows,list) else 0
+                store(json_list_records(data,s),h)
+                h.update(status='candidates_found' if h['discovered'] else 'no_relevant_openings' if h['links_seen'] else 'official_api_empty',
+                         records_returned=h['links_seen'])
+                h['last_listing_ok']=True
+            except FetchError as e: h['status']=e.code
+            except Exception: h['status']='official_api_schema_error'
+            continue
         if mode=='public_api' and s.get('kind')=='greenhouse':
             try:
                 data=http.greenhouse_json(s['board_token'])
@@ -438,6 +565,7 @@ def crawl_lists(config: dict,http,env=None,renderer=None,run_index=0):
                     rendered=renderer.render(url,s,html)
                     h['pages'].append({'url':url,'status':'rendered_received','rendered':True})
                     store(extract_list(rendered,s,url),h)
+                    h['links_seen']=h.get('links_seen',0)+job_link_count(rendered,s,url)
                     # Rendering may expose the official outbound ATS link.
                     if remaining:
                         for portal in career_portals(rendered,url,s)[:remaining]:
@@ -454,6 +582,9 @@ def crawl_lists(config: dict,http,env=None,renderer=None,run_index=0):
                 except FetchError as e: h['render_status']=e.code
                 except Exception: h['render_status']='browser_error'
         h['status']='candidates_found' if h['discovered'] else h['status'] if h['status'] not in ('not_attempted','candidates_found') else 'no_extractable_links'
+        if h['status']=='no_extractable_links' and h.get('links_seen'):
+            # Posting links were read; none matched a programming role this run.
+            h['status']='no_relevant_openings'
         h['note']='Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.'
     ncfg=config.get('naver',{})
     nsrc={'id':'naver','name':'네이버 웹문서 API · 발견만','url':'https://developers.naver.com/docs/serviceapi/search/web/web.md','mode':'api','source_class':'search_discovery'}

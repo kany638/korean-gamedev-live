@@ -1,10 +1,10 @@
 # Public metadata only. Do not put passwords, résumés, or application records here.
-version: 3
+version: 5
 timezone: Asia/Seoul
-max_details_per_scan: 120
+max_details_per_scan: 140
 max_listing_pages_per_source: 3
-max_requests_per_run: 900
-max_requests_per_domain: 100
+max_requests_per_run: 1000
+max_requests_per_domain: 120
 request_timeout_seconds: 10
 request_delay_seconds: 1.0
 review_after_days: 2
@@ -133,8 +133,8 @@ sources:
   name: 스마일게이트 그룹
   url: https://rct.smilegate.com/apply/announce
   source_class: official_careers
-  mode: html
-  kind: official
+  mode: public_api
+  kind: json_list
   company: 스마일게이트 그룹
   domains:
   - rct.smilegate.com
@@ -144,16 +144,21 @@ sources:
   - 스마일게이트 메가포트
   - 슈퍼크리에이티브
   priority: 0
-  render_js: true
-  max_pages: 3
-  max_portals: 2
+  render_js: false
+  api:
+    # The careers page's own public list request (robots.txt: Allow: /). Read-only.
+    url: https://rct.smilegate.com/api/apply/announce/guest
+    method: POST
+    json: {pageSize: 300, pageNo: 1}
+    list_key: announce
+    url_template: https://rct.smilegate.com/apply/announce/view?seq={announceSeq}
+    fields: {title: title, company: companyNm, career: careerTypeNm, category: jobDtlNm, employment: hireTypeNm,
+      deadline: endDate}
   reference_url: https://rct.smilegate.com/apply/announce
-  reference_checked: '2026-10-08'
-  reference_status: javascript_or_shell
-  note: Official employer route; HTML/embedded JSON first, bounded JS fallback. Runtime success is not implied
-    by registration. Targets are a watchlist, not proof of every subsidiary being scanned.
-  browser_resource_domains:
-  - smilegate.com
+  reference_checked: '2026-12-09'
+  reference_status: public_list_json
+  note: Official employer list (all announcements in one public JSON list, verified 2026-12-09 with 114 postings);
+    detail pages are server-rendered and still fetched before publication.
 - id: nc
   name: NC · 그룹 채용
   url: https://careers.ncsoft.com/apply/list
@@ -767,33 +772,46 @@ sources:
   note: Program pages are checked for posting links and dated intakes. Evergreen information or cached past-year text is not a confirmed current vacancy or a 2027 deadline.
 - id: gamejob
   name: 게임잡 GameJob
-  url: https://www.gamejob.co.kr/Recruit/joblist?menucode=searchall
+  url: https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1&career_stat=0,2
   mode: html
   kind: gamejob
   domains:
   - gamejob.co.kr
-  note: Public HTML attempt; no JavaScript rendering or exhaustive pagination. Runtime status required.
+  note: Public server-rendered list pages filtered to programming duties (client, mobile, game AI) and to
+    신입/경력무관 or 1~3 years, plus the newest-all list. Each list shows the 40 newest matches; robots.txt allows
+    /Recruit/. Not exhaustive pagination. Runtime status required.
   source_class: job_board
   priority: 2
-  render_js: true
+  render_js: false
   max_portals: 0
-  max_pages: 4
+  max_pages: 7
   entry_points:
-  - https://www.gamejob.co.kr/Recruit/Main
-  - https://www.gamejob.co.kr/Recruit/joblist?divice=1&menucode=category
+  - https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=2&career_stat=0,2
+  - https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=3&career_stat=0,2
+  - https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1&career=1_3
+  - https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=2&career=1_3
+  - https://www.gamejob.co.kr/Recruit/joblist?menucode=searchall
 - id: jobkorea
   name: 잡코리아 JobKorea
-  url: https://www.jobkorea.co.kr/recruit/joblist
+  url: https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit
   mode: html
   kind: jobkorea
   domains:
   - jobkorea.co.kr
-  note: Public HTML attempt; no JavaScript rendering or exhaustive pagination. Runtime status required.
+  note: Public server-rendered keyword search pages (robots.txt allows /Search/). careerType=1,3 narrows to
+    신입/경력무관. First result page per keyword only; not exhaustive. Runtime status required.
   source_class: job_board
   priority: 2
-  render_js: true
+  render_js: false
   max_portals: 0
-  max_pages: 4
+  max_pages: 7
+  entry_points:
+  - https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit&careerType=1,3
+  - https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit&careerType=1,3
+  - https://www.jobkorea.co.kr/Search/?stext=%EC%96%B8%EB%A6%AC%EC%96%BC&tabType=recruit
+  - https://www.jobkorea.co.kr/Search/?stext=%EC%9C%A0%EB%8B%88%ED%8B%B0%20%EA%B2%8C%EC%9E%84&tabType=recruit
+  - https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%EC%84%9C%EB%B2%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit
+  - https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%EA%B0%9C%EB%B0%9C&tabType=recruit&careerType=1,3
 - id: saramin
   name: 사람인 Saramin · 승인 API
   url: https://oapi.saramin.co.kr/guide/job-search
@@ -837,19 +855,24 @@ sources:
   max_pages: 3
 - id: incruit
   name: 인크루트 Incruit
-  url: https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84
+  url: https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8
   mode: html
   kind: html
   domains:
   - job.incruit.com
   patterns:
   - incruit\.com/.*(?:jobpost|jobdb_info|jobs/\d+)
-  note: Public HTML attempt; no JavaScript rendering or exhaustive pagination. Runtime status required.
+  note: Public keyword search pages for game-programming terms (narrower than the V4 "게임" query, which
+    pulled in unrelated sales/manufacturing postings). Not exhaustive. Runtime status required.
   source_class: job_board
   priority: 2
-  render_js: true
+  render_js: false
   max_portals: 0
-  max_pages: 3
+  max_pages: 4
+  entry_points:
+  - https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8
+  - https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EC%96%B8%EB%A6%AC%EC%96%BC
+  - https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EC%9C%A0%EB%8B%88%ED%8B%B0%20%EA%B2%8C%EC%9E%84
 - id: jumpit
   name: 점핏 Jumpit · 직접 확인
   url: https://jumpit.saramin.co.kr/

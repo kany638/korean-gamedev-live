@@ -28,7 +28,7 @@ def test_registry_separates_companies_programs_boards():
 @pytest.mark.parametrize('source',OFFICIAL,ids=[s['id'] for s in OFFICIAL])
 def test_every_official_source_has_exact_route_and_provenance(source):
     assert source['url'].startswith('https://') and source['domains']
-    assert source['reference_url'] and source['reference_checked']=='2026-10-08'
+    assert source['reference_url'] and source['reference_checked'] in ('2026-10-08','2026-12-09')
     assert source['reference_status'] and source['targets']
     assert source['priority']==0
     assert source['mode'] in ('html','public_api')

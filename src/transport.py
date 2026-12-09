@@ -60,8 +60,9 @@ class PublicHTTP:
         self.blocked = set()
         self.final_urls = {}
         self.allowed_greenhouse_boards = set()
+        self.approved_json_endpoints = set()
 
-    def _one(self, url, params=None, headers=None):
+    def _one(self, url, params=None, headers=None, method='GET', json_body=None):
         host = public_https(url)
         if time.monotonic() - self.started > self.max_seconds:
             raise FetchError('runtime_budget_reached')
@@ -76,8 +77,12 @@ class PublicHTTP:
         self.counts[host] += 1
         self.last[host] = time.monotonic()
         try:
-            r = self.session.get(url, params=params, headers=headers,
-                                 timeout=self.timeout, allow_redirects=False, stream=True)
+            if method == 'POST':
+                r = self.session.post(url, params=params, headers=headers, json=json_body,
+                                      timeout=self.timeout, allow_redirects=False, stream=True)
+            else:
+                r = self.session.get(url, params=params, headers=headers,
+                                     timeout=self.timeout, allow_redirects=False, stream=True)
             if r.status_code in (401, 403, 429):
                 self.blocked.add(host)
                 raise FetchError(f'http_{r.status_code}')
@@ -160,3 +165,22 @@ class PublicHTTP:
         if r.status_code!=200: raise FetchError('public_api_http_'+str(r.status_code))
         try: return r.json()
         except ValueError: raise FetchError('public_api_invalid_json') from None
+
+    def public_json(self, url, method='GET', json_body=None, params=None):
+        """Read-only JSON list behind an employer's own public careers page.
+
+        Only operator-approved exact endpoints; robots.txt is honoured for the
+        endpoint path; no cookies, tokens, logins or application submissions."""
+        if url not in self.approved_json_endpoints:
+            raise FetchError('public_json_endpoint_not_approved')
+        if method not in ('GET', 'POST'):
+            raise FetchError('public_json_method_not_allowed')
+        self._robots_allowed(url)
+        r = self._one(url, params=params, method=method, json_body=json_body,
+                      headers={'Accept': 'application/json'})
+        if r.status_code != 200:
+            raise FetchError(f'public_json_http_{r.status_code}')
+        try:
+            return r.json()
+        except ValueError:
+            raise FetchError('public_json_invalid') from None

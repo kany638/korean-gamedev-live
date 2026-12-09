@@ -100,8 +100,12 @@ def test_transient_404_does_not_immediately_close():
 def test_rejected_records_do_not_starve_new_requests():
     lead=Lead(TITLE,URL,'T','gamejob')
     state={'jobs':{},'rejected':{URL:{'last_attempt':NOW.isoformat(),'reason':'experience_over_3'}}}
-    assert choose_queue([lead],state,NOW+timedelta(hours=5),10)==[]
-    assert choose_queue([lead],state,NOW+timedelta(hours=13),10)==[lead]
+    # V5.2: a decision made from a page that was read is retried after 72 h.
+    assert choose_queue([lead],state,NOW+timedelta(hours=13),10)==[]
+    assert choose_queue([lead],state,NOW+timedelta(hours=73),10)==[lead]
+    # A skipped or failed fetch is retried after 4 h.
+    state['rejected'][URL]['reason']='request_budget_reached'
+    assert choose_queue([lead],state,NOW+timedelta(hours=5),10)==[lead]
 
 
 def test_old_jobs_get_reserved_slots_when_new_board_has_many_links():

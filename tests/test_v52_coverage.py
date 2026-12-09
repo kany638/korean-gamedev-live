@@ -1,0 +1,170 @@
+"""V5.2: coverage fixes found by comparing the scanner with GameJob's own lists on
+2026-12-09 (pages 2+ never read, server/engine categories not watched, TA titles
+dropped, JobKorea tracking URLs filling the queue with copies of one posting)."""
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+import pytest
+from src.collector import (Lead, crawl_lists, extract_list, normalized_url, jobkorea_canonical,
+                           gamejob_full_title, gamejob_list_form, candidate_title, configure_domains)
+from src.classifier import analyze
+from src.transport import PublicHTTP, FetchError
+from src.monitor import scan, rekey_jobkorea, title_out_of_scope, merge_duplicates
+from bs4 import BeautifulSoup
+
+KST = ZoneInfo('Asia/Seoul')
+NOW = datetime(2026, 12, 9, 15, 0, tzinfo=KST)
+LIST = 'https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1,2,3,16,18&career_stat=0,2'
+GJ = 'https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No={}'
+SOURCE = {'id': 'gamejob', 'name': '게임잡', 'mode': 'html', 'kind': 'gamejob', 'url': LIST,
+          'domains': ['gamejob.co.kr'], 'source_class': 'job_board', 'max_list_pages': 6}
+
+
+def row(no, title, company='테스트 스튜디오'):
+    short = title[:18] + '...' if len(title) > 18 else title
+    return (f'<tr><td>{company}</td><td><a href="/Recruit/GI_Read/View?GI_No={no}" '
+            f"onclick=\"GA_Application_Prdt('02_공고클릭', 'Y', '{title}', '{no}', '{company}')\">{short}</a></td></tr>")
+
+
+def list_page(rows, total):
+    cond = '{&quot;duty&quot;:&quot;1,2,3,16,18&quot;,&quot;dutyArr&quot;:[&quot;1&quot;,&quot;2&quot;],&quot;career_stat&quot;:&quot;0,2&quot;,&quot;menucode&quot;:&quot;duty&quot;}'
+    return (f'<html><body><div id="devSearchForm" data-value-json="{cond}"></div>'
+            f'<div>전체 ({total})</div><table>{"".join(rows)}</table></body></html>')
+
+
+class FakeHTTP:
+    def __init__(self, pages, list_pages=None):
+        self.pages = pages; self.list_pages = list_pages or {}; self.calls = []; self.posts = []; self.requests_made = 0
+    def get(self, url):
+        self.requests_made += 1; self.calls.append(url)
+        obj = self.pages[url]
+        if isinstance(obj, Exception): raise obj
+        return obj
+    def form_post(self, url, fields, referer=None):
+        self.requests_made += 1
+        page = dict(fields)['page']; self.posts.append((url, page, dict(fields).get('condition[duty]')))
+        return self.list_pages[page]
+
+
+def test_jobkorea_tracking_variants_are_one_posting():
+    a = 'https://www.jobkorea.co.kr/Recruit/GI_Read/50465798?Oem_Code=C1&listno=5&logpath=1&sc=630&stext=x&traceId=a1'
+    b = 'https://www.jobkorea.co.kr/Recruit/GI_Read/50465798?Oem_Code=C1&listno=11&stext=y&traceId=b2'
+    assert jobkorea_canonical(a) == jobkorea_canonical(b) == 'https://www.jobkorea.co.kr/Recruit/GI_Read/50465798'
+    configure_domains({'sources': []})
+    assert normalized_url(a) == normalized_url(b) == 'https://www.jobkorea.co.kr/Recruit/GI_Read/50465798'
+
+
+def test_gamejob_full_title_from_click_handler():
+    a = BeautifulSoup(row(287071, '[신입] MMORPG 온라인/모바일 게임 클라이언트 프로그래머'), 'html.parser').a
+    assert gamejob_full_title(a) == '[신입] MMORPG 온라인/모바일 게임 클라이언트 프로그래머'
+
+
+@pytest.mark.parametrize('title', ['[드래곤소드] 테크니컬 아티스트(TA) 경력자 모집', '[미래시] TA(테크니컬 아티스트)',
+                                   '[컴투스] [AX HUB] 게임 콘텐츠 AI 응용 개발 (전문연구요원)',
+                                   '플래닛게임즈 게임 개발 풀스택 부문 신입, 경력직 채용', '[CVS] 서버 개발자'])
+def test_target_titles_pass_the_list_filter(title):
+    assert candidate_title(title)
+
+
+def test_gamejob_list_form_reads_filter_and_total():
+    fields, total = gamejob_list_form(list_page([row(1, '게임 클라이언트 프로그래머')], 52))
+    d = dict(fields)
+    assert total == 52 and d['condition[duty]'] == '1,2,3,16,18' and d['pagesize'] == '40'
+    assert ('condition[dutyArr][]', '2') in fields
+
+
+def test_gamejob_pages_two_and_three_are_read():
+    page1 = list_page([row(100 + i, f'Unity 클라이언트 프로그래머 {i}') for i in range(40)], 85)
+    page2 = '<table>' + ''.join(row(200 + i, f'게임 서버 프로그래머 {i}') for i in range(40)) + '</table>'
+    page3 = '<table>' + ''.join(row(300 + i, f'엔진 프로그래머 {i}') for i in range(5)) + '</table>'
+    http = FakeHTTP({LIST: page1}, {'2': page2, '3': page3})
+    leads, health = crawl_lists({'sources': [SOURCE]}, http, env={})
+    ids = {l.url for l in leads}
+    assert GJ.format(239) in ids and GJ.format(304) in ids and len(ids) == 85
+    assert [p for _, p, _ in http.posts] == ['2', '3']
+    h = health[0]
+    assert len(h['pages']) == 1 and len(h['list_pages']) == 2
+    # Full title from the click handler, not the cut list text.
+    assert any(l.title == '게임 서버 프로그래머 39' for l in leads)
+
+
+def test_form_post_only_to_approved_endpoint():
+    with pytest.raises(FetchError) as e:
+        PublicHTTP().form_post('https://www.example.com/list', [('page', '2')])
+    assert e.value.code == 'form_endpoint_not_approved'
+
+
+def test_removed_gamejob_posting_is_closed():
+    gone = ('<html><body><meta charset="UTF-8"><script>alert(\'존재하지 않는 공고이거나 게재중이지 않는 공고입니다.\');'
+            "location.href='/';</script></body></html>")
+    job, reason = analyze(Lead('[엔지니어링] 백엔드 엔지니어', GJ.format(286534), '러쉬에잇㈜', 'gamejob'), gone, NOW.date())
+    assert job is None and reason == 'closed'
+
+
+@pytest.mark.parametrize('title,reason', [
+    ('[Studio Support Div.] Sr. Client Engineer (7년 이상)', 'senior_title'),
+    ('[Publishing Platform Div.] Game Security S/W Engineer (5년 이상)', 'experience_over_3'),
+    ('[디벨로켓] 언리얼 게임개발 과정 강사 채용', 'training_not_job'),
+    ('[에이지아이코리아] KDT 훈련 직업훈련 강사 모집(AI·언리얼)', 'training_not_job'),
+    ('[정규직] 언리얼 엔진(UE) 애니메이터 채용', 'non_programming_role'),
+    ('NC AI 게임제작 전액국비지원 취업연수생 모집공고', 'training_not_job'),
+    ('[메이플스타/MSW] 게임 플레이 프로그래머', None),
+    ('[컴투스] 서머너즈워 차기 RPG 클라이언트 프로그래머 (3년 이상)', None),
+])
+def test_title_rules_before_any_detail_check(title, reason):
+    assert title_out_of_scope(title) == reason
+
+
+def test_out_of_scope_titles_are_not_fetched():
+    page = ('<table>' + row(901, 'Sr. Client Engineer (7년 이상)') + row(902, 'Unity 클라이언트 프로그래머') + '</table>')
+    detail = ('<main><h1>Unity 클라이언트 프로그래머</h1><p>경력<br>신입</p><p>고용형태<br>정규직</p>'
+              '<p>근무지역<br>서울</p><p>마감일<br>2027-01-10</p><p>게임 개발</p></main>')
+    src = dict(SOURCE, url='https://www.gamejob.co.kr/Recruit/joblist?x=1')
+    http = FakeHTTP({src['url']: page, GJ.format(902): detail})
+    state, health = scan({'sources': [src], 'max_details_per_scan': 10}, {'jobs': {}}, NOW, http, env={})
+    assert GJ.format(901) not in http.calls
+    assert state['rejected'][GJ.format(901)]['reason'] == 'title_senior_title'
+    assert GJ.format(902) in state['jobs'] and health['title_filtered'] == {'senior_title': 1}
+
+
+def test_one_time_jobkorea_rekey_merges_copies():
+    a = 'https://www.jobkorea.co.kr/Recruit/GI_Read/50280920?Oem_Code=C1&listno=6&traceId=a'
+    b = 'https://www.jobkorea.co.kr/Recruit/GI_Read/50280920?Oem_Code=C1&listno=2&traceId=b'
+    c = 'https://www.jobkorea.co.kr/Recruit/GI_Read/50280920'
+    state = {'jobs': {a: {'url': a, 'status': 'closed', 'first_seen': '2026-11-01T00:00:00+09:00', 'last_verified': '2026-12-09'},
+                      b: {'url': b, 'status': 'open', 'first_seen': '2026-11-20T00:00:00+09:00', 'last_verified': '2026-12-08',
+                          'last_attempt': '2026-12-09T10:00:00+09:00'}},
+             'pending': {a: {}, 'https://www.jobkorea.co.kr/Recruit/GI_Read/1?traceId=z': {}},
+             'rejected': {}}
+    rekey_jobkorea(state)
+    assert list(state['jobs']) == [c]
+    j = state['jobs'][c]
+    assert j['status'] == 'open' and j['first_seen'].startswith('2026-11-01') and j['last_attempt'] is None
+    assert list(state['pending']) == ['https://www.jobkorea.co.kr/Recruit/GI_Read/1']
+
+
+def test_company_bracket_in_title_does_not_block_a_merge():
+    base = dict(status='open', first_seen='2026-12-01T00:00:00+09:00', deadline=None, deadline_at=None,
+                last_verified='2026-12-09T12:00:00+09:00', tier='review', revision=0, notice='', source='x')
+    a = dict(base, url='https://career.netmarble.com/announce/view?anno_id=1812', title='게임 보안 개발자 모집', company='넷마블')
+    b = dict(base, url='https://www.jobkorea.co.kr/Recruit/GI_Read/1', title='[넷마블] 게임보안 개발자 모집', company='㈜넷마블')
+    assert len(merge_duplicates([a, b], NOW)) == 1
+
+
+def test_closed_posting_gets_its_company_without_resetting_closed_at():
+    url = GJ.format(285892)
+    closed_page = ('<main><h1>[무브인터렉티브] 서버 프로그래머 채용</h1><p>접수안내 남은기간 마감되었습니다.</p></main>'
+                   '<div>기업정보 기업정보 상세보기 (주)무브인터렉티브 연봉정보 대표자명</div>')
+    job = dict(url=url, title='[무브인터렉티브] 서버 프로그래머 채용', company='회사 원문 확인', source='gamejob',
+               status='closed', closed_at='2026-12-05T10:00:00+09:00', first_seen='2026-11-01T10:00:00+09:00',
+               last_attempt='2026-12-05T10:00:00+09:00', tier='primary', revision=1)
+    src = dict(SOURCE, url='https://www.gamejob.co.kr/Recruit/joblist?x=2')
+    http = FakeHTTP({src['url']: '<table></table>', url: closed_page})
+    state, _ = scan({'sources': [src], 'max_details_per_scan': 5}, {'jobs': {url: job}, 'classifier_version': 6,
+                                                                    'url_scheme': 2}, NOW, http, env={})
+    j = state['jobs'][url]
+    assert j['company'] == '(주)무브인터렉티브' and j['closed_at'] == '2026-12-05T10:00:00+09:00'
+    assert j['company_backfill_tried'] is True and j['status'] == 'closed'
+    # Tried once only.
+    http2 = FakeHTTP({src['url']: '<table></table>'})
+    scan({'sources': [src], 'max_details_per_scan': 5}, state, NOW + timedelta(hours=6), http2, env={})
+    assert url not in http2.calls

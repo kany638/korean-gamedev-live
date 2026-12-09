@@ -28,7 +28,15 @@ KNOWN_DOMAINS = {
 TITLE_HINT = re.compile(
     r'프로그래머|프로그래밍|개발자|개발직|엔지니어|클라이언트|언리얼|Unreal|UE[45]|C\+\+|'
     r'게임플레이|Gameplay|engineer|programmer|developer|채용연계|인턴|intern|'
-    r'공채|넥토리얼|NexTorial|GENIUS', re.I)
+    r'공채|넥토리얼|NexTorial|GENIUS|'
+    # V5.2: titles of target roles the list filter used to drop before any check
+    # (TA, server/Unity/full-stack/AI development, "게임 개발 … 채용").
+    r'테크니컬|(?<![A-Za-z])TA(?![A-Za-z])|서버|server|유니티|Unity|게임\s*개발|AI\s*(?:응용\s*)?개발|'
+    r'풀스택|full[- ]?stack|백엔드|backend|DevOps', re.I)
+# GameJob list pages show 40 postings; the rest come from this form endpoint
+# (robots.txt allows /Recruit/). Page 1's search form carries the same filter.
+GAMEJOB_LIST_ENDPOINT = 'https://www.gamejob.co.kr/Recruit/_GI_Job_List/'
+GAMEJOB_PAGE_SIZE = 40
 BAD_NAV = re.compile(r'개인정보|채용문의|회사소개|지원현황|로그인|지원서 작성|인재풀 등록')
 ID_PARAMS = {'gi_no','_jobopeningno','rec_idx','id','jobid','job_id','announcementid',
              'seq','companyid','jopenid','no','idx','recruitno','jobno','jk','jobpostingid',
@@ -79,6 +87,9 @@ def normalized_url(url: str) -> str:
         number = next((v for k,v in pairs if k.lower() == 'rec_idx' and v.isdigit()), None)
         if number:
             return 'https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=' + number
+    canonical = jobkorea_canonical(url)
+    if canonical:
+        return canonical
     # Keep meaningful query identifiers/filters; stripping corpCodes or gh_jid can
     # silently switch employers or collapse different postings into one event.
     tracking = {'gclid','fbclid','msclkid','ref','referrer','source','tracking','utm_source'}
@@ -88,6 +99,50 @@ def normalized_url(url: str) -> str:
     keep = [(k,v) for k,v in pairs if not k.lower().startswith('utm_') and k.lower() not in tracking]
     fragment = p.fragment if p.fragment.startswith(('/', '!/')) else ''
     return urlunparse(('https',host,path,'',urlencode(sorted(keep)),fragment))
+
+
+def jobkorea_canonical(url: str) -> str | None:
+    """One URL per JobKorea posting. Search results append per-search tracking
+    (Oem_Code, listno, logpath, sc, stext, traceId), which made the same posting
+    look new on every search page and filled the detail queue with copies."""
+    p = urlparse(url)
+    if (p.hostname or '').lower().endswith('jobkorea.co.kr'):
+        m = re.match(r'/Recruit/GI_Read/(\d+)', p.path, re.I)
+        if m:
+            return 'https://www.jobkorea.co.kr/Recruit/GI_Read/' + m.group(1)
+    return None
+
+
+def gamejob_full_title(anchor) -> str | None:
+    """GameJob cuts list titles at 35 bytes ("…"); the click handler carries the
+    full title: GA_Application_Prdt('02_공고클릭', 'Y', '<title>', '<GI_No>', ...)."""
+    m = re.search(r"GA_Application_Prdt\(\s*'[^']*'\s*,\s*'[^']*'\s*,\s*'((?:[^'\\]|\\.)+)'", anchor.get('onclick') or '')
+    return clean_text(m.group(1).replace("\\'", "'")) if m else None
+
+
+def gamejob_list_form(html: str):
+    """(form fields for page N, total postings) from a GameJob list page, or None."""
+    soup = BeautifulSoup(html, 'html.parser')
+    form = soup.select_one('#devSearchForm[data-value-json]')
+    if not form:
+        return None
+    try:
+        cond = json.loads(form['data-value-json'])
+    except (ValueError, TypeError):
+        return None
+    m = re.search(r'전체\s*\((\d+)\)', soup.get_text(' '))
+    total = int(m.group(1)) if m else 0
+    fields = []
+    def flat(prefix, obj):
+        if isinstance(obj, dict):
+            for k, v in obj.items(): flat(f'{prefix}[{k}]', v)
+        elif isinstance(obj, list):
+            for v in obj: flat(f'{prefix}[]', v)
+        else:
+            fields.append((prefix, '' if obj is None else str(obj)))
+    flat('condition', cond)
+    fields += [('pagesize', str(GAMEJOB_PAGE_SIZE)), ('order', '1'), ('tabcode', '1'), ('direct', '0')]
+    return fields, total
 
 
 def candidate_title(title: str) -> bool:
@@ -164,6 +219,8 @@ def extract_list(html: str, source: dict, page_url=None) -> list[Lead]:
     for a in soup.select('a[href]'):
         href = urljoin(origin,a['href'])
         title = a.get_text(' ',strip=True)
+        if kind == 'gamejob':
+            title = gamejob_full_title(a) or title
         if kind == 'official' and not candidate_title(title):
             title = nearby_title(a) or title
         if not candidate_title(title):
@@ -486,6 +543,27 @@ def crawl_lists(config: dict,http,env=None,renderer=None,run_index=0):
     def store(records,h):
         for lead in records: leads.setdefault(lead.url,lead)
         h['discovered']=len({x.url for x in leads.values() if x.source==h['id']})
+    def gamejob_more_pages(s,h,html,final):
+        """Read pages 2+ of a GameJob list (kept apart from h['pages'] so paging
+        does not use up the source's entry-point budget)."""
+        # The all-postings list (thousands, mostly non-programming) stays a
+        # one-page safety net; the category lists are read to the end.
+        if 'menucode=searchall' in final: return
+        form=gamejob_list_form(html)
+        if not form or not hasattr(http,'form_post'): return
+        fields,total=form
+        last=min(-(-total//GAMEJOB_PAGE_SIZE),int(s.get('max_list_pages',6)))
+        for page in range(2,last+1):
+            if not budget_ok(): break
+            attempt={'url':final,'page':page,'status':'attempting'}
+            h.setdefault('list_pages',[]).append(attempt)
+            try:
+                part=http.form_post(GAMEJOB_LIST_ENDPOINT,fields+[('page',str(page))],referer=final)
+                attempt['status']='html_received'
+                store(extract_list(part,s,GAMEJOB_LIST_ENDPOINT),h)
+                h['links_seen']=h.get('links_seen',0)+job_link_count(part,s,GAMEJOB_LIST_ENDPOINT)
+            except FetchError as e: attempt['status']=e.code; break
+            except Exception: attempt['status']='parser_or_network_error'; break
     def fetch_page(s,h,url):
         attempt={'url':url,'status':'attempting','rendered':False}
         h['pages'].append(attempt)
@@ -495,6 +573,8 @@ def crawl_lists(config: dict,http,env=None,renderer=None,run_index=0):
             attempt.update(status='html_received',final_url=final)
             store(extract_list(html,s,final),h)
             h['links_seen']=h.get('links_seen',0)+job_link_count(html,s,final)
+            if s.get('kind')=='gamejob':
+                gamejob_more_pages(s,h,html,final)
             return html,final
         except FetchError as e: attempt['status']=e.code; h['status']=e.code
         except Exception: attempt['status']='parser_or_network_error'; h['status']='parser_or_network_error'

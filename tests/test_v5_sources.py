@@ -106,8 +106,9 @@ def test_link_template_for_data_attribute_cards():
 def test_gamejob_filtered_entry_points_configured():
     s = src('gamejob')
     pts = [s['url']] + s['entry_points']
-    assert any('duty=1&career_stat=0,2' in u for u in pts)
-    assert any('career=1_3' in u for u in pts)
+    # V5.2: every programming category (client, mobile, game AI, server, engine).
+    assert any('duty=1,2,3,16,18&career_stat=0,2' in u for u in pts)
+    assert any('duty=1,2,3,16,18&career=1_3' in u for u in pts)
     assert s['render_js'] is False
 
 

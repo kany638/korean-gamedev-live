@@ -341,6 +341,12 @@ def extract_posting(html):
     return raw[:30000],title,structured
 
 
+# A removed GameJob posting answers with a tiny page whose only content is a
+# script alert: "존재하지 않는 공고이거나 게재중이지 않는 공고입니다." The text
+# extractor drops scripts, so this is matched on the raw page.
+GONE_PAGE=re.compile(r'존재하지\s*않는\s*공고|게재\s*중이지\s*않는\s*공고')
+
+
 # JobKorea states "마감일 상시채용" on the page while its JobPosting data carries a
 # placeholder validThrough about a year out; that date is not a deadline.
 ROLLING_ON_PAGE=re.compile(r'마감일\s*(?:상시\s*채용|채용\s*시\s*마감)')
@@ -411,6 +417,8 @@ def analyze(lead:Lead,html:str|None,asof:date):
     else:
         if not html:
             return None,'unreadable'
+        if len(html)<5000 and GONE_PAGE.search(html):
+            return None,'closed'
         raw,actual_title,structured=extract_posting(html)
         hints=lead.metadata.get('_list_hints') or {}
         if hints:

@@ -13,7 +13,8 @@ from zoneinfo import ZoneInfo
 import yaml
 from .collector import Lead, crawl_lists, configure_domains, source_host_allowed
 from .transport import PublicHTTP, FetchError, authorization_only
-from .classifier import analyze, CLASSIFIER_VERSION, register_game_companies, role_class, title_experience, tier_for, SENIOR, OTHER_ROLE, OTHER_ROLE_V51, PROGRAMMER, DEV_PHRASE, GENERAL_BOARDS, GAME, known_game_company, _company_key
+from .classifier import analyze, CLASSIFIER_VERSION, register_game_companies, role_class, title_experience, tier_for, SENIOR, OTHER_ROLE, OTHER_ROLE_V51, PROGRAMMER, DEV_PHRASE, GENERAL_BOARDS, GAME, TRAINING, known_game_company, _company_key, page_company
+from .collector import jobkorea_canonical
 from .calendar_feed import make_ics
 from .browser import PublicRenderer
 from .industry_expansion import broaden_config, base_registry
@@ -51,17 +52,50 @@ def fingerprint(job):
     return json.dumps({k:v for k,v in job.items() if k not in ignored},sort_keys=True,ensure_ascii=False)
 
 
+# Rejections caused by a failed or skipped fetch are retried soon; decisions made
+# from a page that was read (wrong role, too senior, closed ...) are retried
+# after three days instead of twice a day, so they stop crowding out new postings.
+TRANSIENT_REJECTIONS={'request_budget_reached','runtime_budget_reached','network_error','browser_page_budget_reached',
+                      'detail_unreadable','unreadable','host_blocked_this_run','access_challenge','too_many_redirects'}
+
+
+def retry_after_hours(reason):
+    reason=str(reason or '')
+    return 4 if reason in TRANSIENT_REJECTIONS or reason.startswith(('http_5','public_api_http_5')) else 72
+
+
+def title_out_of_scope(title,source='',company='',typ=''):
+    """Reason a posting is out of scope from its title alone, or None. The same
+    rules analyze() applies to the title, so nothing it would accept is lost."""
+    title=title or ''
+    ti=title_experience(title)
+    has_role=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
+    if SENIOR.search(title): return 'senior_title'
+    if TRAINING.search(title): return 'training_not_job'
+    if (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not has_role: return 'non_programming_role'
+    if has_role and role_class(title) is None: return 'non_programming_role'
+    if ti['low'] is not None and ti['low']>3 and not (ti['entry'] or ti['none'] or ti['mixed']): return 'experience_over_3'
+    if typ=='program' and source in GENERAL_BOARDS and not (GAME.search(title+' '+company) or known_game_company(company)):
+        return 'not_game_development'
+    return None
+
+
 def choose_queue(leads,state,now,cap,skip_sources=frozenset()):
     known=state['jobs']; cache=state.setdefault('rejected',{})
     new=[]; revisit={}
     for lead in leads:
         if lead.url not in known:
-            if hours(cache.get(lead.url,{}).get('last_attempt'),now)>=12:
+            r=cache.get(lead.url,{})
+            if hours(r.get('last_attempt'),now)>=retry_after_hours(r.get('reason')):
                 new.append(lead)
         else: revisit[lead.url]=lead
     # Crucial: direct re-checking is not dependent on still appearing on page 1.
     for url,j in known.items():
-        if j.get('status')=='closed': continue
+        if j.get('status')=='closed':
+            # One look at a closed GameJob posting whose list row had no company,
+            # to read the employer from its page.
+            if not (j.get('company')=='회사 원문 확인' and j.get('source')=='gamejob' and not j.get('company_backfill_tried')):
+                continue
         # Complete official lists are re-read every run; their script-only pages are not.
         if j.get('source') in skip_sources: continue
         revisit.setdefault(url,Lead(j['title'],url,j['company'],j['source'],
@@ -103,9 +137,39 @@ def migrate_state(state,now):
         j.setdefault('experience_bucket','unknown')
         j.setdefault('verification','legacy_unverified')
         j.setdefault('notice','기존 버전에서 이전된 기록. 상세페이지 재확인 전 신뢰하지 마세요.')
+    if state.get('url_scheme',1)<2:
+        rekey_jobkorea(state)
+        state['url_scheme']=2
     if state.get('classifier_version')!=CLASSIFIER_VERSION:
         reclassify_stored(state,now)
     return state
+
+
+def rekey_jobkorea(state):
+    """One-time move to one URL per JobKorea posting (tracking parameters gone).
+    Copies of a posting collapse into one record (open over closed, then the most
+    recently verified; the earliest first-seen time is kept), and every JobKorea
+    record is re-checked on the next run."""
+    def rank(j): return (j.get('status')!='closed', j.get('last_verified') or '')
+    jobs={}
+    for url,j in state['jobs'].items():
+        new=jobkorea_canonical(url) or url
+        if new!=url:
+            j=dict(j,url=new,last_attempt=None)
+        if new in jobs:
+            keep,other=(j,jobs[new]) if rank(j)>=rank(jobs[new]) else (jobs[new],j)
+            keep=dict(keep,first_seen=min(keep.get('first_seen') or '9',other.get('first_seen') or '9'))
+            jobs[new]=keep
+        else:
+            jobs[new]=j
+    state['jobs']=jobs
+    for key in ('pending','rejected'):
+        out={}
+        for url,v in state.get(key,{}).items():
+            new=jobkorea_canonical(url) or url
+            if key=='pending' and new in jobs: continue
+            out.setdefault(new,v)
+        state[key]=out
 
 
 def reclassify_stored(state,now):
@@ -117,11 +181,7 @@ def reclassify_stored(state,now):
         title=j.get('title','')
         ti=title_experience(title)
         has_role=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
-        out=SENIOR.search(title) or ((OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not has_role) or (has_role and role_class(title) is None)
-        if ti['low'] is not None and ti['low']>3 and not (ti['entry'] or ti['none'] or ti['mixed']):
-            out=True
-        if j.get('type')=='program' and j.get('source') in GENERAL_BOARDS and not (GAME.search(title+' '+j.get('company','')) or known_game_company(j.get('company',''))):
-            out=True
+        out=title_out_of_scope(title,j.get('source',''),j.get('company',''),j.get('type',''))
         if out:
             state['rejected'][url]={'last_attempt':now.isoformat(),'reason':f'reclassified_v{CLASSIFIER_VERSION}'}
             del state['jobs'][url]; removed+=1; continue
@@ -196,6 +256,16 @@ def scan(config,state,now,http=None,env=None,renderer=None):
         source=next((s for s in config['sources'] if s['id']==item.get('source')),None)
         if source and source.get('mode') not in ('manual','authorized_only','api'):
             current.setdefault(url,Lead(item['title'],url,item.get('company','회사 원문 확인'),item['source']))
+    # Titles that are out of scope by the classifier's own title rules (senior,
+    # training, art/planning, 4+ years) are recorded without spending a detail
+    # check on them, which leaves the per-run budget for postings that may fit.
+    title_filtered=Counter(); title_rejected=set()
+    for url,lead in list(current.items()):
+        if url in state['jobs'] or lead.metadata: continue
+        reason=title_out_of_scope(lead.title,lead.source,lead.company)
+        if reason:
+            state['rejected'][url]={'last_attempt':now.isoformat(),'reason':'title_'+reason}
+            backlog.pop(url,None); del current[url]; title_rejected.add(url); title_filtered[reason]+=1
     authoritative={s['id'] for s in config['sources'] if s.get('authoritative_list') or s.get('kind') in ('lever',)}
     # An empty list may be an outage, not a hiring freeze: only a non-empty complete list can close postings.
     listed_ok={h['id'] for h in health if h.get('last_listing_ok') and h.get('links_seen',0)>0}
@@ -207,7 +277,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
     queue=choose_queue(list(current.values()),state,now,int(config.get('max_details_per_scan',72)),skip_sources=frozenset(authoritative))
     chosen={x.url for x in queue}
     for lead in usable:
-        if lead.url not in state['jobs'] and lead.url not in chosen and not lead.metadata:
+        if lead.url not in state['jobs'] and lead.url not in chosen and lead.url not in title_rejected and not lead.metadata:
             backlog.setdefault(lead.url,dict(title=lead.title,company=lead.company,source=lead.source,discovered_at=now.isoformat()))
     for url in chosen: backlog.pop(url,None)
     limit=int(config.get('max_pending_leads',1800))
@@ -215,8 +285,11 @@ def scan(config,state,now,http=None,env=None,renderer=None):
     reasons=Counter();verified=0;changed=0;created=0;errors=0
     for lead in queue:
         prev=state['jobs'].get(lead.url)
+        backfill=bool(prev and prev.get('status')=='closed')
+        if backfill: prev['company_backfill_tried']=True
         h=hmap.get(lead.source)
         if h: h['detail_attempts']+=1
+        html=None
         try:
             src=next((x for x in config['sources'] if x['id']==lead.source),{})
             if lead.metadata.get('_trusted_adapter') in ('greenhouse_public_api','greenhouse_recheck'):
@@ -242,6 +315,11 @@ def scan(config,state,now,http=None,env=None,renderer=None):
             verified+=1
             if h: h['detail_verified']+=1
             if not job:
+                if backfill:
+                    # Already closed: only fill the employer; keep closed_at so the
+                    # 30-day removal clock is not reset.
+                    if html: prev['company']=page_company(html) or prev['company']
+                    continue
                 if prev and reason in ('closed','expired','experience_over_3','students_only','senior_title'):
                     prev.update(status='closed',closed_at=now.isoformat(),last_verified=now.isoformat(),
                                 last_attempt=now.isoformat(),updated_at=now.isoformat(),revision=prev.get('revision',0)+1)
@@ -278,7 +356,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
             if h: h['last_detail_error']=code
             if prev:
                 prev.update(last_attempt=now.isoformat(),last_error=code)
-                if code in ('http_404','http_410'):
+                if code in ('http_404','http_410') and prev.get('status')!='closed':
                     prev['not_found_count']=prev.get('not_found_count',0)+1
                     if prev['not_found_count']>=2:
                         prev.update(status='closed',closed_at=now.isoformat(),updated_at=now.isoformat(),revision=prev.get('revision',0)+1)
@@ -307,6 +385,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
                    sources=health,candidate_links=len(leads),unverified_candidates=pending[:150],
                    detail_attempts=len(queue),deferred_detail_links=len(state['pending']),source_class_counts=dict(Counter(s.get('source_class','job_board') for s in config['sources'])),verified_detail_records=verified,new_matches=created,changed_matches=changed,
                    detail_errors=errors,request_count=http.requests_made,classification_counts=dict(reasons),
+                   title_filtered=dict(title_filtered),
                    run_status='records_verified' if verified else 'degraded_no_verified_details',
                    warning='Broadened rotating discovery, NOT exhaustive market coverage. Only successful listing/detail checks count; check source failures.')
     return state,health_out
@@ -326,8 +405,14 @@ def published_jobs(state,now,cfg):
     return out
 
 
-def _title_key(title):
+def _title_key(title,company=''):
     t=re.sub(r'\(주\)|㈜|주식회사','',title or '')
+    # "[넷마블] 게임보안 개발자 모집" and "게임 보안 개발자 모집" from 넷마블 are the
+    # same job: drop a leading bracket that only repeats the company name.
+    m=re.match(r'\s*\[([^\]]{1,30})\]\s*',t); ck=_company_key(company)
+    if m and len(ck)>=2:
+        bk=_company_key(m.group(1))
+        if bk and (bk in ck or ck in bk): t=t[m.end():]
     return re.sub(r'[\s\[\]\(\)\{\}<>·ㆍ:;,./\\_|~!?"\'’+&-]+','',t).lower()
 
 
@@ -353,7 +438,7 @@ def merge_duplicates(jobs,now):
                 dl or '', not j.get('deadline_at'), hours(j.get('last_verified'),now))
     groups=[]
     for j in jobs:
-        key=_title_key(j.get('title'))
+        key=_title_key(j.get('title'),j.get('company'))
         for g in groups:
             same=_same_company(g['jobs'][0].get('company'),j.get('company')) if g['key']==key else None
             if (same=='exact' and len(key)>=4) or (same=='similar' and len(key)>=12):

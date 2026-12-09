@@ -12,6 +12,8 @@ import requests
 UA = 'KoreanGameDevLiveCalendar/3.0 (personal vacancy metadata monitor)'
 # No generic scraping of these providers, including URLs discovered by search APIs.
 AUTH_ONLY = ('indeed.com', 'linkedin.com', 'saramin.co.kr')
+# Public list pagination endpoints a site's own list page calls (read-only).
+APPROVED_FORM_ENDPOINTS = frozenset({'https://www.gamejob.co.kr/Recruit/_GI_Job_List/'})
 
 
 class FetchError(RuntimeError):
@@ -63,7 +65,7 @@ class PublicHTTP:
         self.approved_json_endpoints = set()
         self.allowed_lever_sites = set()
 
-    def _one(self, url, params=None, headers=None, method='GET', json_body=None, robots_fetch=False):
+    def _one(self, url, params=None, headers=None, method='GET', json_body=None, robots_fetch=False, form_body=None):
         host = public_https(url)
         if time.monotonic() - self.started > self.max_seconds:
             raise FetchError('runtime_budget_reached')
@@ -78,7 +80,10 @@ class PublicHTTP:
         self.counts[host] += 1
         self.last[host] = time.monotonic()
         try:
-            if method == 'POST':
+            if method == 'POST' and form_body is not None:
+                r = self.session.post(url, params=params, headers=headers, data=form_body,
+                                      timeout=self.timeout, allow_redirects=False, stream=True)
+            elif method == 'POST':
                 r = self.session.post(url, params=params, headers=headers, json=json_body,
                                       timeout=self.timeout, allow_redirects=False, stream=True)
             else:
@@ -188,6 +193,26 @@ class PublicHTTP:
             return r.json()
         except ValueError:
             raise FetchError('public_json_invalid') from None
+
+    def form_post(self, url, fields, referer=None):
+        """Next pages of a public job list that the site itself loads with a form
+        POST (GameJob shows 40 postings, then pages 2+ come from this request).
+
+        Exact allowlisted endpoints only; robots.txt is honoured; never a login,
+        application or any other write."""
+        if url not in APPROVED_FORM_ENDPOINTS:
+            raise FetchError('form_endpoint_not_approved')
+        self._robots_allowed(url)
+        headers = {'X-Requested-With': 'XMLHttpRequest',
+                   'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'}
+        if referer:
+            headers['Referer'] = referer
+        r = self._one(url, method='POST', form_body=list(fields), headers=headers)
+        if r.status_code != 200:
+            raise FetchError(f'http_{r.status_code}')
+        if r.encoding in (None, 'ISO-8859-1'):
+            r.encoding = r.apparent_encoding or 'utf-8'
+        return r.text
 
     def lever_json(self, site):
         """Lever's documented public Postings API (read-only), for approved sites."""

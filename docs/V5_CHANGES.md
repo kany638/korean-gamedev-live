@@ -72,3 +72,21 @@ three times, and some art internships and company names were wrong.
 
 `CLASSIFIER_VERSION` is 6, so the first V5.1 run re-applies the title rules to stored
 postings and queues all of them for a fresh detail check.
+
+# V5.2 changes (2026-12-09)
+
+Why: GameJob's own programming lists (신입/경력무관 and 1~3년) were read page by page
+and compared with everything the scanner had seen. Of 200 postings, 20 whose titles
+fit the rule had never been seen. In the same check, 164 found postings were waiting
+for a detail check, most of them copies of the same JobKorea posting.
+
+| Problem found | Fix | Where |
+| --- | --- | --- |
+| Only the first 40 postings of each GameJob list were read (16 of the 20 misses were on page 2+) | Pages 2+ are read through the list's own form endpoint (allowlisted, robots.txt checked) | `collector.gamejob_more_pages`, `transport.form_post` |
+| GameJob server (16) and engine (18) categories, and game AI for 1~3년, not watched | One list per experience band covering categories 1, 2, 3, 16, 18; platform development (12) for the secondary feed | `config.yaml` |
+| TA, "게임 개발 풀스택", "게임 콘텐츠 AI 응용 개발" titles dropped before any check; GameJob list titles cut at 35 bytes | Wider list title filter; full GameJob title read from the row's click handler | `collector.TITLE_HINT`, `collector.gamejob_full_title` |
+| JobKorea search tracking (listno, stext, traceId …) made one posting look new on every search page: the same posting sat in the queue up to 10 times and appeared twice on the calendar | One URL per JobKorea posting; stored copies merged once (127 collapsed) and re-checked | `collector.jobkorea_canonical`, `monitor.rekey_jobkorea` |
+| The per-run detail budget went to postings that the title alone rules out (Sr., 7년 이상, 강사, 아티스트), and to re-checking rejected postings twice a day | Title-only rejections are recorded without a fetch; page-based rejections are retried after 72 h (fetch failures after 4 h); budget 140 → 180 details | `monitor.title_out_of_scope`, `monitor.retry_after_hours` |
+| A removed GameJob posting ("존재하지 않는 공고…" script alert) stayed on the calendar as "재확인" | Treated as closed | `classifier.GONE_PAGE` |
+| Netmarble's security job appeared twice ("[넷마블] 게임보안 개발자 모집" vs "게임 보안 개발자 모집") | A leading bracket that repeats the company is ignored when merging | `monitor._title_key` |
+| Closed GameJob postings kept "회사 원문 확인" | Each gets one look at its page to read the employer; its closing date is not reset | `monitor.choose_queue`, `monitor.scan` |

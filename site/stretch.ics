@@ -9,56 +9,56 @@ REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
 UID:c51ee8f98ca555a872c5c58c@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261012T084601Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261014
-DTEND;VALUE=DATE:20261015
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
+SEQUENCE:9
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:(주)스마일게이트 슈퍼크리에이 · 도전·검토 · [
  에픽세븐] 컨텐츠 프로그래머
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: (주)스마일게이트 슈퍼크리에이티브
-  지점\n직무: [에픽세븐] 컨텐츠 프로그래머\n경력: 경력 
- 3년 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n고용: 
- 정규직\n적합성: 보조 분야 · Unity/C#/서버/툴 등 기술스
- 택 확인\n기졸업자: 재학생 전용 제한 미발견 · 학위/비
- 자 등은 원문 확인\n근무지: 경기 > 성남시 분당구\n확인 
- 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T00:27:39.
- 367507+09:00\n첫 발견: 2026-10-12T17:46:01.710277+09:00\n마감 근거:
-  마감일 미확인\n공고 시각: 정확한 시각 미확인\; 종일
- 표시는 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recru
- it/GI_Read/View?GI_No=285027\n자동 규칙 분류. 학위/비자/졸업
- 연도 등 최종 자격은 원문 검토.\n모든 사이트/공고의 완
- 전수집 또는 자격 충족을 보장하지 않음. 지원 전 원문 
- 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: (주)스마일게이트 슈
+ 퍼크리에이티브 지점\n직무: [에픽세븐] 컨텐츠 프로그
+ 래머\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거:
+  3년 이상\n고용: 정규직\n적합성: C++ / Unreal / 게임플레이
+  우선\n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 
+ 등은 원문 확인\n근무지: 경기 > 성남시 분당구\n확인 방
+ 식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T14:48:01.473
+ 880+09:00\n첫 발견: 2026-10-12T17:46:01.710277+09:00\n마감 근거: 
+ 마감일 미확인\n공고 시각: 정확한 시각 미확인\; 종일표
+ 시는 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/
+ GI_Read/View?GI_No=285027\n자동 규칙 분류. 학위/비자/졸업연
+ 도 등 최종 자격은 원문 검토.\n모든 사이트/공고의 완전
+ 수집 또는 자격 충족을 보장하지 않음. 지원 전 원문 확
+ 인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285027
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:0eb589a66f1fa54058e84eb5@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261012T084601Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261014
-DTEND;VALUE=DATE:20261015
+SEQUENCE:8
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:펄어비스 · 도전·검토 · 검은사막 온라인 게임플
  레이 프로그래머 모집
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 펄어비스\n직무: 검은사막 온라인 게
- 임플레이 프로그래머 모집\n경력: 경력 3년 이상 요구 · 
- 도전 지원\n경력 근거: 3년 이상\n고용: 고용형태 확인 필
- 요\n적합성: C++ / Unreal / 게임플레이 우선\n기졸업자: 재
- 학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n근
- 무지: 펄어비스 홈 원 (경기도 과천시 과천대로2길 48)\n
- 확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T12
- :49:15.336977+09:00\n첫 발견: 2026-10-12T17:46:01.710277+09:00\n마감 
- 근거: 마감일 미확인\n공고 시각: 정확한 시각 미확인\; 
- 종일표시는 자정 마감이 아님\n출처: https://www.pearlabyss.co
- m/ko-KR/Company/Careers/detail?_jobOpeningNo=562\n자동 규칙 분류. 
- 학위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사
- 이트/공고의 완전수집 또는 자격 충족을 보장하지 않음.
-  지원 전 원문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 펄어비스\n직무: 검은
+ 사막 온라인 게임플레이 프로그래머 모집\n경력: 경력 3
+ 년 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n고용: 
+ 고용형태 확인 필요\n적합성: C++ / Unreal / 게임플레이 우
+ 선\n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 등
+ 은 원문 확인\n근무지: 펄어비스 홈 원 (경기도 과천시 
+ 과천대로2길 48)\n확인 방식: direct_page_parsed\n최근 원문/API
+  확인: 2026-12-09T14:48:01.473880+09:00\n첫 발견: 2026-10-12T17:46:01
+ .710277+09:00\n마감 근거: 마감일 미확인\n공고 시각: 정확
+ 한 시각 미확인\; 종일표시는 자정 마감이 아님\n출처: ht
+ tps://www.pearlabyss.com/ko-KR/Company/Careers/detail?_jobOpeningNo=562\n
+ 자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원
+ 문 검토.\n모든 사이트/공고의 완전수집 또는 자격 충족
+ 을 보장하지 않음. 지원 전 원문 확인.
 URL:https://www.pearlabyss.com/ko-KR/Company/Careers/detail?_jobOpeningNo=5
  62
 TRANSP:TRANSPARENT
@@ -66,117 +66,119 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:ff1a102aa73c567987829e23@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261012T084601Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261014
-DTEND;VALUE=DATE:20261015
+SEQUENCE:8
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:펄어비스 · 도전·검토 · 게임 엔진 프로그래머 모
  집
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 펄어비스\n직무: 게임 엔진 프로그래
- 머 모집\n경력: 경력 2년 이상 요구 · 도전 지원\n경력 근
- 거: 2년 이상\n고용: 고용형태 확인 필요\n적합성: C++ / Unr
- eal / 게임플레이 우선\n기졸업자: 재학생 전용 제한 미발
- 견 · 학위/비자 등은 원문 확인\n근무지: 펄어비스 홈 원
-  (경기도 과천시 과천대로2길 48)\n확인 방식: direct_page_par
- sed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n첫 발
- 견: 2026-10-12T17:46:01.710277+09:00\n마감 근거: 마감일 미확인\
- n공고 시각: 정확한 시각 미확인\; 종일표시는 자정 마감
- 이 아님\n출처: https://www.pearlabyss.com/ko-KR/Company/Careers/detai
- l?_jobOpeningNo=6\n자동 규칙 분류. 학위/비자/졸업연도 등 
- 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수집 
- 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 펄어비스\n직무: 게임
+  엔진 프로그래머 모집\n경력: 경력 2년 이상 요구 · 도
+ 전 지원\n경력 근거: 2년 이상\n고용: 고용형태 확인 필요
+ \n적합성: C++ / Unreal / 게임플레이 우선\n기졸업자: 재학
+ 생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n근무
+ 지: 펄어비스 홈 원 (경기도 과천시 과천대로2길 48)\n확
+ 인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T14:48
+ :01.473880+09:00\n첫 발견: 2026-10-12T17:46:01.710277+09:00\n마감 근
+ 거: 마감일 미확인\n공고 시각: 정확한 시각 미확인\; 종
+ 일표시는 자정 마감이 아님\n출처: https://www.pearlabyss.com/k
+ o-KR/Company/Careers/detail?_jobOpeningNo=6\n자동 규칙 분류. 학위/
+ 비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이트/
+ 공고의 완전수집 또는 자격 충족을 보장하지 않음. 지원
+  전 원문 확인.
 URL:https://www.pearlabyss.com/ko-KR/Company/Careers/detail?_jobOpeningNo=6
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:1405b6ac332cea9ac026f46a@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261012T084601Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261014
-DTEND;VALUE=DATE:20261015
+SEQUENCE:8
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:펄어비스 · 도전·검토 · 게임플레이 프로그래머 
  모집
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 펄어비스\n직무: 게임플레이 프로그
- 래머 모집\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 
- 근거: 3년 이상\n고용: 고용형태 확인 필요\n적합성: C++ / 
- Unreal / 게임플레이 우선\n기졸업자: 재학생 전용 제한 미
- 발견 · 학위/비자 등은 원문 확인\n근무지: 펄어비스 홈 
- 원 (경기도 과천시 과천대로2길 48)\n확인 방식: direct_page_
- parsed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n첫 
- 발견: 2026-10-12T17:46:01.710277+09:00\n마감 근거: 마감일 미확
- 인\n공고 시각: 정확한 시각 미확인\; 종일표시는 자정 
- 마감이 아님\n출처: https://www.pearlabyss.com/ko-KR/Company/Careers
- /detail?_jobOpeningNo=7\n자동 규칙 분류. 학위/비자/졸업연도 
- 등 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수
- 집 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 펄어비스\n직무: 게임
+ 플레이 프로그래머 모집\n경력: 경력 3년 이상 요구 · 도
+ 전 지원\n경력 근거: 3년 이상\n고용: 고용형태 확인 필요
+ \n적합성: C++ / Unreal / 게임플레이 우선\n기졸업자: 재학
+ 생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n근무
+ 지: 펄어비스 홈 원 (경기도 과천시 과천대로2길 48)\n확
+ 인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T14:48
+ :01.473880+09:00\n첫 발견: 2026-10-12T17:46:01.710277+09:00\n마감 근
+ 거: 마감일 미확인\n공고 시각: 정확한 시각 미확인\; 종
+ 일표시는 자정 마감이 아님\n출처: https://www.pearlabyss.com/k
+ o-KR/Company/Careers/detail?_jobOpeningNo=7\n자동 규칙 분류. 학위/
+ 비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이트/
+ 공고의 완전수집 또는 자격 충족을 보장하지 않음. 지원
+  전 원문 확인.
 URL:https://www.pearlabyss.com/ko-KR/Company/Careers/detail?_jobOpeningNo=7
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:39c43b8cf506da7d9d8c573d@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
+SEQUENCE:9
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:데브캣 · 도전·검토 · [마비노기 모바일] 전투 로
+ 직 프로그래머 모집
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 데브캣\n직무: [마비
+ 노기 모바일] 전투 로직 프로그래머 모집\n경력: 경력 3
+ 년 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n고용: 
+ 정규직\n적합성: 게임 클라이언트/엔진/프로그래밍 · 스
+ 택 확인\n기졸업자: 재학생 전용 제한 미발견 · 학위/비
+ 자 등은 원문 확인\n근무지: 서울 > 강남구\n확인 방식: di
+ rect_page_parsed\n최근 원문/API 확인: 2026-12-09T14:48:01.473880+09:
+ 00\n첫 발견: 2026-10-13T15:23:15.775544+09:00\n마감 근거: 마감일
+  미확인\n공고 시각: 정확한 시각 미확인\; 종일표시는 
+ 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read
+ /View?GI_No=269964\n자동 규칙 분류. 학위/비자/졸업연도 등 
+ 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수집 
+ 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=269964
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:b8796eebfb6aed1b6be241b8@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261209T034915Z
-SEQUENCE:2
-DTSTART;VALUE=DATE:20261015
-DTEND;VALUE=DATE:20261016
+SEQUENCE:10
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
 SUMMARY:컴투스 · 도전·검토 · [야구 프로젝트] 게임서버 
  프로그래머 (3년 이상)
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 컴투스\n직무: [야구 프로젝트] 게임
- 서버 프로그래머 (3년 이상)\n경력: 경력 3년 이상 요구 ·
-  도전 지원\n경력 근거: 제목 경력 표기\n고용: 고용형태 
- 확인 필요\n적합성: Unity/C#/서버/툴 · 게임 프로그래밍\n
- 기졸업자: 재학생 전용 제한 미발견 · 학위/비자 등은 
- 원문 확인\n근무지: 근무지 확인 필요\n확인 방식: direct_p
- age_parsed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n
- 첫 발견: 2026-10-13T15:23:15.775544+09:00\n마감 근거: 마감일 미
- 확인\n공고 시각: 정확한 시각 미확인\; 종일표시는 자정
-  마감이 아님\n출처: https://job.incruit.com/jobdb_info/jobpost.asp?
- job=2609290000014&src=gsw%2Aetc\n자동 규칙 분류. 학위/비자/졸
- 업연도 등 최종 자격은 원문 검토.\n모든 사이트/공고의 
- 완전수집 또는 자격 충족을 보장하지 않음. 지원 전 원
- 문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 컴투스\n직무: [야구 
+ 프로젝트] 게임서버 프로그래머 (3년 이상)\n경력: 경력 3
+ 년 이상 요구 · 도전 지원\n경력 근거: 제목 경력 표기\n
+ 고용: 고용형태 확인 필요\n적합성: Unity/C#/서버/툴 · 게
+ 임 프로그래밍\n기졸업자: 재학생 전용 제한 미발견 · 
+ 학위/비자 등은 원문 확인\n근무지: 근무지 확인 필요\n
+ 확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T12
+ :49:15.336977+09:00\n첫 발견: 2026-10-13T15:23:15.775544+09:00\n마감 
+ 근거: 마감일 미확인\n공고 시각: 정확한 시각 미확인\; 
+ 종일표시는 자정 마감이 아님\n출처: https://job.incruit.com/j
+ obdb_info/jobpost.asp?job=2609290000014&src=gsw%2Aetc\n자동 규칙 분
+ 류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.\n모
+ 든 사이트/공고의 완전수집 또는 자격 충족을 보장하지 
+ 않음. 지원 전 원문 확인.
 URL:https://job.incruit.com/jobdb_info/jobpost.asp?job=2609290000014&src=gs
  w%2Aetc
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:39c43b8cf506da7d9d8c573d@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261013T062315Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261015
-DTEND;VALUE=DATE:20261016
-SUMMARY:회사 원문 확인 · 도전·검토 · [마비노기 모바일] 
- 전투 로직 프로그래머 모집
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 회사 원문 확인\n직무: [마비노기 모
- 바일] 전투 로직 프로그래머 모집\n경력: 경력 3년 이상 
- 요구 · 도전 지원\n경력 근거: 3년 이상\n고용: 정규직\n
- 적합성: 보조 분야 · Unity/C#/서버/툴 등 기술스택 확인\n
- 기졸업자: 재학생 전용 제한 미발견 · 학위/비자 등은 
- 원문 확인\n근무지: 서울 > 강남구\n확인 방식: direct_page_p
- arsed\n최근 원문/API 확인: 2026-12-09T00:27:39.367507+09:00\n첫 발
- 견: 2026-10-13T15:23:15.775544+09:00\n마감 근거: 마감일 미확인\
- n공고 시각: 정확한 시각 미확인\; 종일표시는 자정 마감
- 이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=2
- 69964\n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격
- 은 원문 검토.\n모든 사이트/공고의 완전수집 또는 자격 
- 충족을 보장하지 않음. 지원 전 원문 확인.
-URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=269964
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:560f4a99ca4132428ff25dcb@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261111T024520Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261015
@@ -205,22 +207,22 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:cfb3e2dd664b8f5cd734dc37@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261014T154914Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261017
-DTEND;VALUE=DATE:20261018
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
+SEQUENCE:9
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
 SUMMARY:NX3GAMES · 도전·검토 · [스피릿위시 Plus] 서버 프로
  그래머
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: NX3GAMES\n직무: [스피릿위시 Plus] 서버 
- 프로그래머\n경력: 경력 3년 이상 요구 · 도전 지원\n경
- 력 근거: 3년 이상\n고용: 정규직\n적합성: 보조 분야 · Un
- ity/C#/서버/툴 등 기술스택 확인\n기졸업자: 재학생 전용 
- 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 서울 
- > 서초구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 
- 2026-12-09T00:27:39.367507+09:00\n첫 발견: 2026-10-15T00:49:14.798648+0
- 9:00\n마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: NX3GAMES\n직무: [스피릿
+ 위시 Plus] 서버 프로그래머\n경력: 경력 3년 이상 요구 · 
+ 도전 지원\n경력 근거: 3년 이상\n고용: 정규직\n적합성: C
+ ++ / Unreal / 게임플레이 우선\n기졸업자: 재학생 전용 제
+ 한 미발견 · 학위/비자 등은 원문 확인\n근무지: 서울 > 
+ 서초구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 20
+ 26-12-09T14:48:01.473880+09:00\n첫 발견: 2026-10-15T00:49:14.798648+09:
+ 00\n마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 
  미확인\; 종일표시는 자정 마감이 아님\n출처: https://www.g
  amejob.co.kr/Recruit/GI_Read/View?GI_No=285180\n자동 규칙 분류. 학
  위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이
@@ -232,44 +234,71 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:db733acfa2485e111cacc1e2@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261209T034915Z
-SEQUENCE:1
-DTSTART;VALUE=DATE:20261021
-DTEND;VALUE=DATE:20261022
+SEQUENCE:8
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:네오플 · 도전·검토 · [프로젝트DL] 빌드/툴/시스
  템 클라이언트 프로그래머 (근무지 서울지
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 네오플\n직무: [프로젝트DL] 빌드/툴/
- 시스템 클라이언트 프로그래머 (근무지 서울지사)\n경력
- : 경력 3년 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n
- 고용: 정규직\n적합성: 게임 클라이언트/엔진/프로그래
- 밍 · 스택 확인\n기졸업자: 재학생 전용 제한 미발견 · 
- 학위/비자 등은 원문 확인\n근무지: 서울 > 강남구\n확인 
- 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T12:49:15.
- 336977+09:00\n첫 발견: 2026-10-19T18:51:02.564651+09:00\n마감 근거:
-  마감일 미확인\n공고 시각: 정확한 시각 미확인\; 종일
- 표시는 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recru
- it/GI_Read/View?GI_No=286058\n자동 규칙 분류. 학위/비자/졸업
- 연도 등 최종 자격은 원문 검토.\n모든 사이트/공고의 완
- 전수집 또는 자격 충족을 보장하지 않음. 지원 전 원문 
- 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 네오플\n직무: [프로
+ 젝트DL] 빌드/툴/시스템 클라이언트 프로그래머 (근무지 
+ 서울지사)\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 
+ 근거: 3년 이상\n고용: 정규직\n적합성: 게임 클라이언트/
+ 엔진/프로그래밍 · 스택 확인\n기졸업자: 재학생 전용 
+ 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 서울 
+ > 강남구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 
+ 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-10-19T18:51:02.564651+0
+ 9:00\n마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 
+ 미확인\; 종일표시는 자정 마감이 아님\n출처: https://www.g
+ amejob.co.kr/Recruit/GI_Read/View?GI_No=286058\n자동 규칙 분류. 학
+ 위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이
+ 트/공고의 완전수집 또는 자격 충족을 보장하지 않음. 
+ 지원 전 원문 확인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286058
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:60b9ca21263d326fe4cf5259@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261019T095102Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261021
-DTEND;VALUE=DATE:20261022
+SEQUENCE:7
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:네오플 · 도전·검토 · [프로젝트DL] UI 컨텐츠 클라
  이언트 프로그래머 (근무지 서울지사)
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 네오플\n직무: [프로젝트DL] UI 컨텐츠
-  클라이언트 프로그래머 (근무지 서울지사)\n경력: 경력 
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 네오플\n직무: [프로
+ 젝트DL] UI 컨텐츠 클라이언트 프로그래머 (근무지 서울
+ 지사)\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거
+ : 3년 이상\n고용: 정규직\n적합성: C++ / Unreal / 게임플레
+ 이 우선\n기졸업자: 재학생 전용 제한 미발견 · 학위/비
+ 자 등은 원문 확인\n근무지: 서울 > 강남구\n확인 방식: di
+ rect_page_parsed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977+09:
+ 00\n첫 발견: 2026-10-19T18:51:02.564651+09:00\n마감 근거: 마감일
+  미확인\n공고 시각: 정확한 시각 미확인\; 종일표시는 
+ 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read
+ /View?GI_No=286060\n자동 규칙 분류. 학위/비자/졸업연도 등 
+ 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수집 
+ 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286060
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2886f7ffe4a782b67faa4a60@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T034915Z
+SEQUENCE:8
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:네오플 · 도전·검토 · [프로젝트DL] 서버 프로그래
+ 머 (근무지 서울지사)
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 네오플\n직무: [프로
+ 젝트DL] 서버 프로그래머 (근무지 서울지사)\n경력: 경력 
  3년 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n고용: 
  정규직\n적합성: C++ / Unreal / 게임플레이 우선\n기졸업자:
   재학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n
@@ -277,92 +306,65 @@ DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고
  원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-10-1
  9T18:51:02.564651+09:00\n마감 근거: 마감일 미확인\n공고 시각
  : 정확한 시각 미확인\; 종일표시는 자정 마감이 아님\n
- 출처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286060\n자
+ 출처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286066\n자
  동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 
  검토.\n모든 사이트/공고의 완전수집 또는 자격 충족을 
  보장하지 않음. 지원 전 원문 확인.
-URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286060
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:2886f7ffe4a782b67faa4a60@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261209T034915Z
-SEQUENCE:1
-DTSTART;VALUE=DATE:20261021
-DTEND;VALUE=DATE:20261022
-SUMMARY:네오플 · 도전·검토 · [프로젝트DL] 서버 프로그래
- 머 (근무지 서울지사)
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 네오플\n직무: [프로젝트DL] 서버 프
- 로그래머 (근무지 서울지사)\n경력: 경력 3년 이상 요구 
- · 도전 지원\n경력 근거: 3년 이상\n고용: 정규직\n적합성
- : C++ / Unreal / 게임플레이 우선\n기졸업자: 재학생 전용 
- 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 서울 
- > 강남구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 
- 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-10-19T18:51:02.564651+0
- 9:00\n마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 
- 미확인\; 종일표시는 자정 마감이 아님\n출처: https://www.g
- amejob.co.kr/Recruit/GI_Read/View?GI_No=286066\n자동 규칙 분류. 학
- 위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이
- 트/공고의 완전수집 또는 자격 충족을 보장하지 않음. 
- 지원 전 원문 확인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286066
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:99d6fccc4a92335cef7bdf50@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261209T034915Z
-SEQUENCE:1
-DTSTART;VALUE=DATE:20261021
-DTEND;VALUE=DATE:20261022
+SEQUENCE:8
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:네오플 · 도전·검토 · [던파클래식] 서버 프로그
  래머 (근무지 서울지사)
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 네오플\n직무: [던파클래식] 서버 프
- 로그래머 (근무지 서울지사)\n경력: 경력 3년 이상 요구 
- · 도전 지원\n경력 근거: 3년 이상\n고용: 정규직\n적합성
- : C++ / Unreal / 게임플레이 우선\n기졸업자: 재학생 전용 
- 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 서울 
- > 강남구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 
- 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-10-19T18:51:02.564651+0
- 9:00\n마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 
- 미확인\; 종일표시는 자정 마감이 아님\n출처: https://www.g
- amejob.co.kr/Recruit/GI_Read/View?GI_No=286081\n자동 규칙 분류. 학
- 위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이
- 트/공고의 완전수집 또는 자격 충족을 보장하지 않음. 
- 지원 전 원문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 네오플\n직무: [던파
+ 클래식] 서버 프로그래머 (근무지 서울지사)\n경력: 경력
+  3년 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n고용: 
+ 정규직\n적합성: C++ / Unreal / 게임플레이 우선\n기졸업자:
+  재학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n
+ 근무지: 서울 > 강남구\n확인 방식: direct_page_parsed\n최근 
+ 원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-10-1
+ 9T18:51:02.564651+09:00\n마감 근거: 마감일 미확인\n공고 시각
+ : 정확한 시각 미확인\; 종일표시는 자정 마감이 아님\n
+ 출처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286081\n자
+ 동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 
+ 검토.\n모든 사이트/공고의 완전수집 또는 자격 충족을 
+ 보장하지 않음. 지원 전 원문 확인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286081
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:1bde494783e5d3c458c22adc@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261209T034915Z
-SEQUENCE:1
-DTSTART;VALUE=DATE:20261023
-DTEND;VALUE=DATE:20261024
+SEQUENCE:8
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
 SUMMARY:컴투스 · 도전·검토 · 서머너즈워 차기 RPG 클라이
  언트 프로그래머 (3년 이상)
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 컴투스\n직무: 서머너즈워 차기 RPG 
- 클라이언트 프로그래머 (3년 이상)\n경력: 경력 3년 이상 
- 요구 · 도전 지원\n경력 근거: 제목 경력 표기\n고용: 고
- 용형태 확인 필요\n적합성: 게임 클라이언트/엔진/프로
- 그래밍 · 스택 확인\n기졸업자: 재학생 전용 제한 미발
- 견 · 학위/비자 등은 원문 확인\n근무지: 근무지 확인 필
- 요\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-
- 09T12:49:15.336977+09:00\n첫 발견: 2026-10-21T00:39:07.619697+09:00\n
- 마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 미확
- 인\; 종일표시는 자정 마감이 아님\n출처: https://job.incruit
- .com/jobdb_info/jobpost.asp?job=2609090000049&src=gsw%2Aetc\n자동 규칙
-  분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.\n
- 모든 사이트/공고의 완전수집 또는 자격 충족을 보장하
- 지 않음. 지원 전 원문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 컴투스\n직무: 서머너
+ 즈워 차기 RPG 클라이언트 프로그래머 (3년 이상)\n경력: 
+ 경력 3년 이상 요구 · 도전 지원\n경력 근거: 제목 경력 
+ 표기\n고용: 고용형태 확인 필요\n적합성: 게임 클라이언
+ 트/엔진/프로그래밍 · 스택 확인\n기졸업자: 재학생 전
+ 용 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 근
+ 무지 확인 필요\n확인 방식: direct_page_parsed\n최근 원문/API
+  확인: 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-10-21T00:39:07
+ .619697+09:00\n마감 근거: 마감일 미확인\n공고 시각: 정확
+ 한 시각 미확인\; 종일표시는 자정 마감이 아님\n출처: ht
+ tps://job.incruit.com/jobdb_info/jobpost.asp?job=2609090000049&src=gsw%2Ae
+ tc\n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 
+ 원문 검토.\n모든 사이트/공고의 완전수집 또는 자격 충
+ 족을 보장하지 않음. 지원 전 원문 확인.
 URL:https://job.incruit.com/jobdb_info/jobpost.asp?job=2609090000049&src=gs
  w%2Aetc
 TRANSP:TRANSPARENT
@@ -370,28 +372,28 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:1e5799337688b131a4f8c192@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261209T034915Z
-SEQUENCE:1
-DTSTART;VALUE=DATE:20261023
-DTEND;VALUE=DATE:20261024
+SEQUENCE:8
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
 SUMMARY:컴투스 · 도전·검토 · [일본 IP 프로젝트] 카툰 렌
  더링&그래픽스 프로그래머 (3년 이상)
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 컴투스\n직무: [일본 IP 프로젝트] 카
- 툰 렌더링&그래픽스 프로그래머 (3년 이상)\n경력: 경력 3
- 년 이상 요구 · 도전 지원\n경력 근거: 제목 경력 표기\n
- 고용: 고용형태 확인 필요\n적합성: 게임 클라이언트/엔
- 진/프로그래밍 · 스택 확인\n기졸업자: 재학생 전용 제
- 한 미발견 · 학위/비자 등은 원문 확인\n근무지: 근무지 
- 확인 필요\n확인 방식: direct_page_parsed\n최근 원문/API 확인
- : 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-10-21T00:39:07.619697
- +09:00\n마감 근거: 마감일 미확인\n공고 시각: 정확한 시
- 각 미확인\; 종일표시는 자정 마감이 아님\n출처: https://j
- ob.incruit.com/jobdb_info/jobpost.asp?job=2609100000037&src=gsw%2Aetc\n자
- 동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 
- 검토.\n모든 사이트/공고의 완전수집 또는 자격 충족을 
- 보장하지 않음. 지원 전 원문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 컴투스\n직무: [일본 I
+ P 프로젝트] 카툰 렌더링&그래픽스 프로그래머 (3년 이상
+ )\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거: 제
+ 목 경력 표기\n고용: 고용형태 확인 필요\n적합성: 게임 
+ 클라이언트/엔진/프로그래밍 · 스택 확인\n기졸업자: 재
+ 학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n근
+ 무지: 근무지 확인 필요\n확인 방식: direct_page_parsed\n최근
+  원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-10-
+ 21T00:39:07.619697+09:00\n마감 근거: 마감일 미확인\n공고 시
+ 각: 정확한 시각 미확인\; 종일표시는 자정 마감이 아님\
+ n출처: https://job.incruit.com/jobdb_info/jobpost.asp?job=2609100000037&
+ src=gsw%2Aetc\n자동 규칙 분류. 학위/비자/졸업연도 등 최종
+  자격은 원문 검토.\n모든 사이트/공고의 완전수집 또는 
+ 자격 충족을 보장하지 않음. 지원 전 원문 확인.
 URL:https://job.incruit.com/jobdb_info/jobpost.asp?job=2609100000037&src=gs
  w%2Aetc
 TRANSP:TRANSPARENT
@@ -399,7 +401,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:a941ccd98697d925332c17a6@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261116T024322Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261028
@@ -427,26 +429,27 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:4f891433b91c2d1c4b6ee94a@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261209T034915Z
-SEQUENCE:1
-DTSTART;VALUE=DATE:20261028
-DTEND;VALUE=DATE:20261029
+SEQUENCE:7
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
 SUMMARY:컴투스 · 도전·검토 · AI AGENT 개발자 (3년 이상)
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 컴투스\n직무: AI AGENT 개발자 (3년 이
- 상)\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거: 
- 제목 경력 표기\n고용: 고용형태 확인 필요\n적합성: 게
- 임 클라이언트/엔진/프로그래밍 · 스택 확인\n기졸업자:
-  재학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n
- 근무지: 근무지 확인 필요\n확인 방식: direct_page_parsed\n최
- 근 원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-
- 10-26T10:08:11.686412+09:00\n마감 근거: 마감일 미확인\n공고 
- 시각: 정확한 시각 미확인\; 종일표시는 자정 마감이 아
- 님\n출처: https://job.incruit.com/jobdb_info/jobpost.asp?job=2609230000
- 037&src=gsw%2Aetc\n자동 규칙 분류. 학위/비자/졸업연도 등 
- 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수집 
- 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 컴투스\n직무: AI AGENT 
+ 개발자 (3년 이상)\n경력: 경력 3년 이상 요구 · 도전 지
+ 원\n경력 근거: 제목 경력 표기\n고용: 고용형태 확인 필
+ 요\n적합성: 게임 클라이언트/엔진/프로그래밍 · 스택 
+ 확인\n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 
+ 등은 원문 확인\n근무지: 근무지 확인 필요\n확인 방식: d
+ irect_page_parsed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977+09
+ :00\n첫 발견: 2026-10-26T10:08:11.686412+09:00\n마감 근거: 마감
+ 일 미확인\n공고 시각: 정확한 시각 미확인\; 종일표시는
+  자정 마감이 아님\n출처: https://job.incruit.com/jobdb_info/jobpo
+ st.asp?job=2609230000037&src=gsw%2Aetc\n자동 규칙 분류. 학위/비
+ 자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이트/공
+ 고의 완전수집 또는 자격 충족을 보장하지 않음. 지원 
+ 전 원문 확인.
 URL:https://job.incruit.com/jobdb_info/jobpost.asp?job=2609230000037&src=gs
  w%2Aetc
 TRANSP:TRANSPARENT
@@ -454,7 +457,7 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:abac0f0f5575938839b6f305@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261101
@@ -482,34 +485,35 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:05f2df0cc3165aaf4fb0d2d2@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261105T121608Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261107
-DTEND;VALUE=DATE:20261108
+SEQUENCE:5
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
 SUMMARY:라이온하트스튜디오 · 도전·검토 · [프로젝트O] 
  클라이언트 프로그래머 모집
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 라이온하트스튜디오\n직무: [프로젝
- 트O] 클라이언트 프로그래머 모집\n경력: 경력 3년 이상 
- 요구 · 도전 지원\n경력 근거: 3년 이상\n고용: 정규직\n
- 적합성: 게임 클라이언트/엔진/프로그래밍 · 스택 확인\
- n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 등은 
- 원문 확인\n근무지: 경기 > 성남시 분당구\n확인 방식: dir
- ect_page_parsed\n최근 원문/API 확인: 2026-12-09T00:27:39.367507+09:0
- 0\n첫 발견: 2026-11-05T21:16:08.897739+09:00\n마감 근거: 마감일 
- 미확인\n공고 시각: 정확한 시각 미확인\; 종일표시는 자
- 정 마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read/Vi
- ew?GI_No=284253\n자동 규칙 분류. 학위/비자/졸업연도 등 최
- 종 자격은 원문 검토.\n모든 사이트/공고의 완전수집 또
- 는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 라이온하트스튜디오\
+ n직무: [프로젝트O] 클라이언트 프로그래머 모집\n경력: 
+ 경력 3년 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n
+ 고용: 정규직\n적합성: 게임 클라이언트/엔진/프로그래
+ 밍 · 스택 확인\n기졸업자: 재학생 전용 제한 미발견 · 
+ 학위/비자 등은 원문 확인\n근무지: 경기 > 성남시 분당
+ 구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-
+ 09T14:48:01.473880+09:00\n첫 발견: 2026-11-05T21:16:08.897739+09:00\n
+ 마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 미확
+ 인\; 종일표시는 자정 마감이 아님\n출처: https://www.gamejob
+ .co.kr/Recruit/GI_Read/View?GI_No=284253\n자동 규칙 분류. 학위/비
+ 자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이트/공
+ 고의 완전수집 또는 자격 충족을 보장하지 않음. 지원 
+ 전 원문 확인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284253
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:25b8a06d26dcdd2aad078451@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261201T114516Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261107
@@ -537,7 +541,7 @@ STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
 UID:5ca94e10940717cb3be52cf5@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261116T124053Z
 SEQUENCE:2
 DTSTART;VALUE=DATE:20261116
@@ -562,62 +566,120 @@ TRANSP:TRANSPARENT
 STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
+UID:64ec5376645cf0486986cd95@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
+SEQUENCE:4
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:㈜이스트게임즈 · 도전·검토 · [경력] MMORPG 온라
+ 인/모바일 게임 클라이언트 프로그래머
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: ㈜이스트게임즈\n직
+ 무: [경력] MMORPG 온라인/모바일 게임 클라이언트 프로그
+ 래머\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거:
+  3년 이상\n고용: 정규직\n적합성: C++ / Unreal / 게임플레이
+  우선\n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 
+ 등은 원문 확인\n근무지: 서울 > 서초구\n확인 방식: direct
+ _page_parsed\n최근 원문/API 확인: 2026-12-09T14:48:01.473880+09:00\n
+ 첫 발견: 2026-11-17T14:04:03.783251+09:00\n마감 근거: 마감일 미
+ 확인\n공고 시각: 정확한 시각 미확인\; 종일표시는 자정
+  마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read/View?
+ GI_No=287070\n자동 규칙 분류. 학위/비자/졸업연도 등 최종 
+ 자격은 원문 검토. 같은 공고의 다른 게시처: https://www.ga
+ mejob.co.kr/Recruit/GI_Read/View?GI_No=283935\n모든 사이트/공고의 
+ 완전수집 또는 자격 충족을 보장하지 않음. 지원 전 원
+ 문 확인.
+URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287070
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a08e37dd76c3c8e40964aa13@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
+SEQUENCE:4
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:㈜이스트게임즈 · 도전·검토 · [경력] 모바일 RTS 
+ 서버 프로그래머
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: ㈜이스트게임즈\n직
+ 무: [경력] 모바일 RTS 서버 프로그래머\n경력: 경력 3년 
+ 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n고용: 정규
+ 직\n적합성: C++ / Unreal / 게임플레이 우선\n기졸업자: 재
+ 학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n근
+ 무지: 서울 > 서초구\n확인 방식: direct_page_parsed\n최근 원
+ 문/API 확인: 2026-12-09T14:48:01.473880+09:00\n첫 발견: 2026-11-17T1
+ 4:04:03.783251+09:00\n마감 근거: 마감일 미확인\n공고 시각: 
+ 정확한 시각 미확인\; 종일표시는 자정 마감이 아님\n출
+ 처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287072\n자동 
+ 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검
+ 토. 같은 공고의 다른 게시처: https://www.gamejob.co.kr/Recruit/
+ GI_Read/View?GI_No=283937\n모든 사이트/공고의 완전수집 또는 
+ 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287072
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:31bbbaa8f364295a4fe6b445@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261120T040132Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261122
-DTEND;VALUE=DATE:20261123
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
+SEQUENCE:4
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
 SUMMARY:NX3GAMES · 도전·검토 · [Project M5] [서버] 서버 프로
  그래머
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: NX3GAMES\n직무: [Project M5] [서버] 서버 
- 프로그래머\n경력: 경력 3년 이상 요구 · 도전 지원\n경
- 력 근거: 3년 이상\n고용: 정규직\n적합성: 보조 분야 · Un
- ity/C#/서버/툴 등 기술스택 확인\n기졸업자: 재학생 전용 
- 제한 미발견 · 학위/비자 등은 원문 확인\n근무지: 서울 
- > 서초구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 
- 2026-12-09T00:27:39.367507+09:00\n첫 발견: 2026-11-20T13:01:32.027936+0
- 9:00\n마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: NX3GAMES\n직무: [Project M
+ 5] [서버] 서버 프로그래머\n경력: 경력 3년 이상 요구 · 
+ 도전 지원\n경력 근거: 3년 이상\n고용: 정규직\n적합성: C
+ ++ / Unreal / 게임플레이 우선\n기졸업자: 재학생 전용 제
+ 한 미발견 · 학위/비자 등은 원문 확인\n근무지: 서울 > 
+ 서초구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 20
+ 26-12-09T14:48:01.473880+09:00\n첫 발견: 2026-11-20T13:01:32.027936+09:
+ 00\n마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 
  미확인\; 종일표시는 자정 마감이 아님\n출처: https://www.g
  amejob.co.kr/Recruit/GI_Read/View?GI_No=287164\n자동 규칙 분류. 학
- 위/비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이
- 트/공고의 완전수집 또는 자격 충족을 보장하지 않음. 
- 지원 전 원문 확인.
+ 위/비자/졸업연도 등 최종 자격은 원문 검토. 같은 공고
+ 의 다른 게시처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No
+ =284467\n모든 사이트/공고의 완전수집 또는 자격 충족을 
+ 보장하지 않음. 지원 전 원문 확인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287164
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:f0bc3257bb598f191694592c@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261120T125001Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261122
-DTEND;VALUE=DATE:20261123
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
+SEQUENCE:4
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
 SUMMARY:기어세컨드 · 도전·검토 · [기어세컨드] AI 프로덕
  트 엔지니어
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 기어세컨드\n직무: [기어세컨드] AI 
- 프로덕트 엔지니어\n경력: 경력 3년 이상 요구 · 도전 지
- 원\n경력 근거: 3년 이상\n고용: 정규직\n적합성: 보조 분
- 야 · Unity/C#/서버/툴 등 기술스택 확인\n기졸업자: 재학
- 생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n근무
- 지: 서울 > 성동구\n확인 방식: direct_page_parsed\n최근 원문/
- API 확인: 2026-12-09T00:27:39.367507+09:00\n첫 발견: 2026-11-20T21:50
- :01.139383+09:00\n마감 근거: 마감일 미확인\n공고 시각: 정
- 확한 시각 미확인\; 종일표시는 자정 마감이 아님\n출처:
-  https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287202\n자동 규
- 칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.
- \n모든 사이트/공고의 완전수집 또는 자격 충족을 보장
- 하지 않음. 지원 전 원문 확인.
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 기어세컨드\n직무: [
+ 기어세컨드] AI 프로덕트 엔지니어\n경력: 경력 3년 이상 
+ 요구 · 도전 지원\n경력 근거: 3년 이상\n고용: 정규직\n
+ 적합성: 게임 클라이언트/엔진/프로그래밍 · 스택 확인\
+ n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 등은 
+ 원문 확인\n근무지: 서울 > 성동구\n확인 방식: direct_page_p
+ arsed\n최근 원문/API 확인: 2026-12-09T14:48:01.473880+09:00\n첫 발
+ 견: 2026-11-20T21:50:01.139383+09:00\n마감 근거: 마감일 미확인\
+ n공고 시각: 정확한 시각 미확인\; 종일표시는 자정 마감
+ 이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=2
+ 87202\n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격
+ 은 원문 검토.\n모든 사이트/공고의 완전수집 또는 자격 
+ 충족을 보장하지 않음. 지원 전 원문 확인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287202
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:bed301a0e71a3b5c6e6ec472@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261202T181248Z
 SEQUENCE:1
 DTSTART;VALUE=DATE:20261122
@@ -644,119 +706,36 @@ TRANSP:TRANSPARENT
 STATUS:CANCELLED
 END:VEVENT
 BEGIN:VEVENT
-UID:81b6cb37b6f7f4439423b203@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261123T143156Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261125
-DTEND;VALUE=DATE:20261126
-SUMMARY:주식회사 컴투스 · 도전·검토 · [컴투스] [일본 IP 
- 프로젝트] 카툰 렌더링&그래픽스 프로그래머 (
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 주식회사 컴투스\n직무: [컴투스] [일
- 본 IP 프로젝트] 카툰 렌더링&그래픽스 프로그래머 (3년 
- 이상)\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거
- : 3년 이상\n고용: 정규직\n적합성: 게임 클라이언트/엔진
- /프로그래밍 · 스택 확인\n기졸업자: 재학생 전용 제한 
+UID:a86f61fd31fdb7193fe6a18e@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
+SEQUENCE:2
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:주식회사 컴투스 · 도전·검토 · [컴투스] [야구 프
+ 로젝트] 게임 서버 DevOps 엔지니어 (3년 
+DESCRIPTION:마감일 없는 공고 · 매주 검토 알림: 실제 마감
+ 일 아님 / 공고 등록일 아님\n회사: 주식회사 컴투스\n직
+ 무: [컴투스] [야구 프로젝트] 게임 서버 DevOps 엔지니어 (
+ 3년 이상)\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 
+ 근거: 제목 경력 표기\n고용: 정규직\n적합성: Unity/C#/서
+ 버/툴 · 게임 프로그래밍\n기졸업자: 재학생 전용 제한 
  미발견 · 학위/비자 등은 원문 확인\n근무지: 서울 > 금
  천구\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-
- 12-09T00:27:39.367507+09:00\n첫 발견: 2026-11-23T23:31:56.837380+09:00\
+ 12-09T14:48:01.473880+09:00\n첫 발견: 2026-12-01T00:30:35.365808+09:00\
  n마감 근거: 마감일 미확인\n공고 시각: 정확한 시각 미
  확인\; 종일표시는 자정 마감이 아님\n출처: https://www.game
- job.co.kr/Recruit/GI_Read/View?GI_No=284830\n자동 규칙 분류. 학위/
+ job.co.kr/Recruit/GI_Read/View?GI_No=287442\n자동 규칙 분류. 학위/
  비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이트/
  공고의 완전수집 또는 자격 충족을 보장하지 않음. 지원
   전 원문 확인.
-URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284830
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:1334c3b9543b16aa54049b20@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261124T065642Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261126
-DTEND;VALUE=DATE:20261127
-SUMMARY:주식회사 컴투스 · 도전·검토 · [컴투스] [야구 프
- 로젝트] 게임서버 프로그래머 (3년 이상)
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 주식회사 컴투스\n직무: [컴투스] [야
- 구 프로젝트] 게임서버 프로그래머 (3년 이상)\n경력: 경
- 력 3년 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n고
- 용: 정규직\n적합성: 보조 분야 · Unity/C#/서버/툴 등 기술
- 스택 확인\n기졸업자: 재학생 전용 제한 미발견 · 학위/
- 비자 등은 원문 확인\n근무지: 서울 > 금천구\n확인 방식:
-  direct_page_parsed\n최근 원문/API 확인: 2026-12-09T00:27:39.367507+
- 09:00\n첫 발견: 2026-11-24T15:56:42.495375+09:00\n마감 근거: 마감
- 일 미확인\n공고 시각: 정확한 시각 미확인\; 종일표시는
-  자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_Rea
- d/View?GI_No=285327\n자동 규칙 분류. 학위/비자/졸업연도 등 
- 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수집 
- 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
-URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285327
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:e0da6f0ca8732338c82beced@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261124T065642Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261126
-DTEND;VALUE=DATE:20261127
-SUMMARY:주식회사 컴투스 · 도전·검토 · [컴투스] 서머너
- 즈워 차기 RPG 클라이언트 프로그래머 (3년 이상)
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 주식회사 컴투스\n직무: [컴투스] 서
- 머너즈워 차기 RPG 클라이언트 프로그래머 (3년 이상)\n경
- 력: 경력 3년 이상 요구 · 도전 지원\n경력 근거: 3년 이
- 상\n고용: 정규직\n적합성: 보조 분야 · Unity/C#/서버/툴 
- 등 기술스택 확인\n기졸업자: 재학생 전용 제한 미발견 
- · 학위/비자 등은 원문 확인\n근무지: 서울 > 금천구\n확
- 인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T00:27
- :39.367507+09:00\n첫 발견: 2026-11-24T15:56:42.495375+09:00\n마감 근
- 거: 마감일 미확인\n공고 시각: 정확한 시각 미확인\; 종
- 일표시는 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Re
- cruit/GI_Read/View?GI_No=287309\n자동 규칙 분류. 학위/비자/졸
- 업연도 등 최종 자격은 원문 검토.\n모든 사이트/공고의 
- 완전수집 또는 자격 충족을 보장하지 않음. 지원 전 원
- 문 확인.
-URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287309
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:a86f61fd31fdb7193fe6a18e@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261130T153035Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261203
-DTEND;VALUE=DATE:20261204
-SUMMARY:주식회사 컴투스 · 도전·검토 · [컴투스] [야구 프
- 로젝트] 게임 서버 DevOps 엔지니어 (3년 
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 주식회사 컴투스\n직무: [컴투스] [야
- 구 프로젝트] 게임 서버 DevOps 엔지니어 (3년 이상)\n경력:
-  경력 3년 이상 요구 · 도전 지원\n경력 근거: 3년 이상\n
- 고용: 정규직\n적합성: 보조 분야 · Unity/C#/서버/툴 등 기
- 술스택 확인\n기졸업자: 재학생 전용 제한 미발견 · 학
- 위/비자 등은 원문 확인\n근무지: 서울 > 금천구\n확인 방
- 식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T00:27:39.367
- 507+09:00\n첫 발견: 2026-12-01T00:30:35.365808+09:00\n마감 근거: 
- 마감일 미확인\n공고 시각: 정확한 시각 미확인\; 종일표
- 시는 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/
- GI_Read/View?GI_No=287442\n자동 규칙 분류. 학위/비자/졸업연
- 도 등 최종 자격은 원문 검토.\n모든 사이트/공고의 완전
- 수집 또는 자격 충족을 보장하지 않음. 지원 전 원문 확
- 인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287442
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:024a97b4f637459ea81c764e@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261209T034915Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
@@ -769,14 +748,15 @@ DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고
   지원\n경력 근거: 3년 이상\n고용: 정규직\n적합성: C++ / U
  nreal / 게임플레이 우선\n기졸업자: 재학생 전용 제한 미
  발견 · 학위/비자 등은 원문 확인\n근무지: Pangyo\n확인 
- 방식: official_public_api\n최근 원문/API 확인: 2026-12-09T12:49:15
- .336977+09:00\n첫 발견: 2026-12-09T12:49:15.336977+09:00\n마감 근거
+ 방식: official_public_api\n최근 원문/API 확인: 2026-12-09T14:48:01
+ .473880+09:00\n첫 발견: 2026-12-09T12:49:15.336977+09:00\n마감 근거
  : 마감일 미확인\n공고 시각: 정확한 시각 미확인\; 종일
  표시는 자정 마감이 아님\n출처: https://job-boards.greenhouse.i
  o/bluehole/jobs/8511473002\n자동 규칙 분류. 학위/비자/졸업연
- 도 등 최종 자격은 원문 검토.\n모든 사이트/공고의 완전
- 수집 또는 자격 충족을 보장하지 않음. 지원 전 원문 확
- 인.
+ 도 등 최종 자격은 원문 검토. 같은 공고의 다른 게시처:
+  https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285009\n모든 사
+ 이트/공고의 완전수집 또는 자격 충족을 보장하지 않음.
+  지원 전 원문 확인.
 URL:https://job-boards.greenhouse.io/bluehole/jobs/8511473002
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
@@ -788,113 +768,41 @@ TRIGGER;VALUE=DATE-TIME:20261210T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:e6d384b2018e48f2bbfaff63@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261209T034915Z
+UID:ef448fe27acb01b38afa4a24@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
-SUMMARY:주식회사 컴투스 · 도전·검토 · [컴투스] [야구 프
- 로젝트] Unity 클라이언트 프로그래머 (3년 
+SUMMARY:주식회사 컴투스 · 도전·검토 · [컴투스] AI AGENT 
+ 개발자 (3년 이상)
 DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 주식회사 컴투스\n직무: [컴투스] [야
- 구 프로젝트] Unity 클라이언트 프로그래머 (3년 이상)\n경
- 력: 경력 3년 이상 요구 · 도전 지원\n경력 근거: 제목 경
- 력 표기\n고용: 정규직\n적합성: Unity/C#/서버/툴 · 게임 
- 프로그래밍\n기졸업자: 재학생 전용 제한 미발견 · 학위
- /비자 등은 원문 확인\n근무지: 서울 > 금천구\n확인 방식
- : direct_page_parsed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977
- +09:00\n첫 발견: 2026-12-09T12:49:15.336977+09:00\n마감 근거: 마
- 감일 미확인\n공고 시각: 정확한 시각 미확인\; 종일표시
- 는 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_
- Read/View?GI_No=287537\n자동 규칙 분류. 학위/비자/졸업연도 
- 등 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수
- 집 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
-URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287537
+ 등록일 아님\n회사: 주식회사 컴투스\n직무: [컴투스] AI A
+ GENT 개발자 (3년 이상)\n경력: 경력 3년 이상 요구 · 도전 
+ 지원\n경력 근거: 제목 경력 표기\n고용: 정규직\n적합성:
+  게임 클라이언트/엔진/프로그래밍 · 스택 확인\n기졸업
+ 자: 재학생 전용 제한 미발견 · 학위/비자 등은 원문 확
+ 인\n근무지: 서울 > 금천구\n확인 방식: direct_page_parsed\n최
+ 근 원문/API 확인: 2026-12-09T14:48:01.473880+09:00\n첫 발견: 2026-
+ 12-09T14:48:01.473880+09:00\n마감 근거: 마감일 미확인\n공고 
+ 시각: 정확한 시각 미확인\; 종일표시는 자정 마감이 아
+ 님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285213\n
+ 자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원
+ 문 검토.\n모든 사이트/공고의 완전수집 또는 자격 충족
+ 을 보장하지 않음. 지원 전 원문 확인.
+URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285213
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:주식회사 컴투스 · 도전·검토 · [컴투스] [야구
-  프로젝트] Unity 클라이언트 프로그래머 (3년 
+DESCRIPTION:주식회사 컴투스 · 도전·검토 · [컴투스] AI AGEN
+ T 개발자 (3년 이상)
 TRIGGER;VALUE=DATE-TIME:20261210T000000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:78e84c284317b77d22fa089a@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261209T034915Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-SUMMARY:주식회사 컴투스 · 도전·검토 · [컴투스] [야구 프
- 로젝트] 게임 컨텐츠 서버 프로그래머 (3년 이상
-DESCRIPTION:첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 
- 등록일 아님\n회사: 주식회사 컴투스\n직무: [컴투스] [야
- 구 프로젝트] 게임 컨텐츠 서버 프로그래머 (3년 이상)\n
- 경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거: 제목 
- 경력 표기\n고용: 정규직\n적합성: C++ / Unreal / 게임플레
- 이 우선\n기졸업자: 재학생 전용 제한 미발견 · 학위/비
- 자 등은 원문 확인\n근무지: 서울 > 금천구\n확인 방식: di
- rect_page_parsed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977+09:
- 00\n첫 발견: 2026-12-09T12:49:15.336977+09:00\n마감 근거: 마감일
-  미확인\n공고 시각: 정확한 시각 미확인\; 종일표시는 
- 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_Read
- /View?GI_No=287540\n자동 규칙 분류. 학위/비자/졸업연도 등 
- 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수집 
- 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
-URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287540
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:주식회사 컴투스 · 도전·검토 · [컴투스] [야구
-  프로젝트] 게임 컨텐츠 서버 프로그래머 (3년 이상
-TRIGGER;VALUE=DATE-TIME:20261210T000000Z
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:b65db0b8c578b27172b4caed@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261020T092411Z
-SEQUENCE:0
-DTSTART;VALUE=DATE:20261220
-DTEND;VALUE=DATE:20261221
-SUMMARY:㈜펄어비스 · 도전·마감 · [펄어비스] 게임 엔진 
- 프로그래머 모집
-DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜펄어비스\n직무
- : [펄어비스] 게임 엔진 프로그래머 모집\n경력: 경력 2년
-  이상 요구 · 도전 지원\n경력 근거: 2년 이상\n고용: 정
- 규직\n적합성: 게임 클라이언트/엔진/프로그래밍 · 스택
-  확인\n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 
- 등은 원문 확인\n근무지: 경기 > 과천시\n확인 방식: direct
- _page_parsed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n
- 첫 발견: 2026-10-20T18:24:11.310032+09:00\n마감 근거: 공고의 명
- 시적 마감일 · 시각 미확인\n공고 시각: 정확한 시각 미
- 확인\; 종일표시는 자정 마감이 아님\n출처: https://www.game
- job.co.kr/Recruit/GI_Read/View?GI_No=286097\n자동 규칙 분류. 학위/
- 비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이트/
- 공고의 완전수집 또는 자격 충족을 보장하지 않음. 지원
-  전 원문 확인.
-URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286097
-TRANSP:TRANSPARENT
-STATUS:CONFIRMED
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:㈜펄어비스 · 도전·마감 · [펄어비스] 게임 엔
- 진 프로그래머 모집
-TRIGGER;VALUE=DATE-TIME:20261218T000000Z
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:㈜펄어비스 · 도전·마감 · [펄어비스] 게임 엔
- 진 프로그래머 모집
-TRIGGER;VALUE=DATE-TIME:20261219T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:f1a5e21c1a8fb43b7589b805@gamedev-live.example
-DTSTAMP:20261209T034915Z
+DTSTAMP:20261209T054801Z
 LAST-MODIFIED:20261020T092411Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20261220
@@ -907,13 +815,17 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜펄어비스\n직무
  정규직\n적합성: C++ / Unreal / 게임플레이 우선\n기졸업자:
   재학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n
  근무지: 경기 > 과천시\n확인 방식: direct_page_parsed\n최근 
- 원문/API 확인: 2026-12-09T00:27:39.367507+09:00\n첫 발견: 2026-10-2
+ 원문/API 확인: 2026-12-09T14:48:01.473880+09:00\n첫 발견: 2026-10-2
  0T18:24:11.310032+09:00\n마감 근거: 공고의 명시적 마감일 · 
  시각 미확인\n공고 시각: 정확한 시각 미확인\; 종일표시
  는 자정 마감이 아님\n출처: https://www.gamejob.co.kr/Recruit/GI_
  Read/View?GI_No=286129\n자동 규칙 분류. 학위/비자/졸업연도 
- 등 최종 자격은 원문 검토.\n모든 사이트/공고의 완전수
- 집 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+ 등 최종 자격은 원문 검토. 같은 공고의 다른 게시처: htt
+ ps://www.jobkorea.co.kr/Recruit/GI_Read/50357786?Oem_Code=C1&listno=3&logp
+ ath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98
+ %EB%A8%B8&traceId=202e2046a472fcac98c0bb794e23b834\n모든 사이트/공
+ 고의 완전수집 또는 자격 충족을 보장하지 않음. 지원 
+ 전 원문 확인.
 URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286129
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
@@ -931,48 +843,53 @@ TRIGGER;VALUE=DATE-TIME:20261219T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:2ef58df9ea33e64b1fcc18b3@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261105T032901Z
+UID:b1685a3cbd670fca9123fa40@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
-DTSTART;VALUE=DATE:20270105
-DTEND;VALUE=DATE:20270106
-SUMMARY:㈜펄어비스 · 도전·마감 · [펄어비스] 검은사막 
- 온라인 게임플레이 프로그래머 모집
-DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜펄어비스\n직무
- : [펄어비스] 검은사막 온라인 게임플레이 프로그래머 
- 모집\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거:
-  3년 이상\n고용: 정규직\n적합성: C++ / Unreal / 게임플레이
-  우선\n기졸업자: 재학생 전용 제한 미발견 · 학위/비자 
- 등은 원문 확인\n근무지: 경기 > 과천시\n확인 방식: direct
- _page_parsed\n최근 원문/API 확인: 2026-12-09T00:27:39.367507+09:00\n
- 첫 발견: 2026-11-05T12:29:01.893869+09:00\n마감 근거: 공고의 명
- 시적 마감일 · 시각 미확인\n공고 시각: 정확한 시각 미
- 확인\; 종일표시는 자정 마감이 아님\n출처: https://www.game
- job.co.kr/Recruit/GI_Read/View?GI_No=286671\n자동 규칙 분류. 학위/
- 비자/졸업연도 등 최종 자격은 원문 검토.\n모든 사이트/
- 공고의 완전수집 또는 자격 충족을 보장하지 않음. 지원
-  전 원문 확인.
-URL:https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286671
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:㈜컴투스 · 도전·마감 · [컴투스][일본 IP 프로젝
+ 트] 카툰 렌더링&그래픽스 프로그래머 (3
+DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜컴투스\n직무: [
+ 컴투스][일본 IP 프로젝트] 카툰 렌더링&그래픽스 프로그
+ 래머 (3년 이상)\n경력: 경력 3년 이상 요구 · 도전 지원\n
+ 경력 근거: 제목 경력 표기\n고용: 정규직\n적합성: 게임 
+ 클라이언트/엔진/프로그래밍 · 스택 확인\n기졸업자: 재
+ 학생 전용 제한 미발견 · 학위/비자 등은 원문 확인\n근
+ 무지: 근무지 확인 필요\n확인 방식: direct_page_parsed\n최근
+  원문/API 확인: 2026-12-09T14:48:01.473880+09:00\n첫 발견: 2026-12-
+ 09T14:48:01.473880+09:00\n마감 근거: 공고 JobPosting.validThrough\n
+ 공고 시각: 정확한 시각 미확인\; 종일표시는 자정 마감
+ 이 아님\n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50397713?Oe
+ m_Code=C1&listno=12&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB
+ %A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=202e2046a472fcac98c0bb794e23b834
+ \n자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 
+ 원문 검토. 같은 공고의 다른 게시처: https://www.gamejob.co.k
+ r/Recruit/GI_Read/View?GI_No=284830\n모든 사이트/공고의 완전수
+ 집 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50397713?Oem_Code=C1&listno=
+ 12&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%E
+ B%9E%98%EB%A8%B8&traceId=202e2046a472fcac98c0bb794e23b834
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:㈜펄어비스 · 도전·마감 · [펄어비스] 검은사
- 막 온라인 게임플레이 프로그래머 모집
-TRIGGER;VALUE=DATE-TIME:20270103T000000Z
+DESCRIPTION:㈜컴투스 · 도전·마감 · [컴투스][일본 IP 프로
+ 젝트] 카툰 렌더링&그래픽스 프로그래머 (3
+TRIGGER;VALUE=DATE-TIME:20270116T000000Z
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:㈜펄어비스 · 도전·마감 · [펄어비스] 검은사
- 막 온라인 게임플레이 프로그래머 모집
-TRIGGER;VALUE=DATE-TIME:20270104T000000Z
+DESCRIPTION:㈜컴투스 · 도전·마감 · [컴투스][일본 IP 프로
+ 젝트] 카툰 렌더링&그래픽스 프로그래머 (3
+TRIGGER;VALUE=DATE-TIME:20270117T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:f9934cf92ad7aba3e4173508@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261209T034915Z
+UID:04229dc2b4b00f00c5796216@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
@@ -985,18 +902,25 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜컴투스\n직무: [
  이언트/엔진/프로그래밍 · 스택 확인\n기졸업자: 재학생
   전용 제한 미발견 · 학위/비자 등은 원문 확인\n근무지:
   근무지 확인 필요\n확인 방식: direct_page_parsed\n최근 원문
- /API 확인: 2026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-12-09T12:4
- 9:15.336977+09:00\n마감 근거: 공고 JobPosting.validThrough\n공고 
+ /API 확인: 2026-12-09T14:48:01.473880+09:00\n첫 발견: 2026-12-09T14:4
+ 8:01.473880+09:00\n마감 근거: 공고 JobPosting.validThrough\n공고 
  시각: 정확한 시각 미확인\; 종일표시는 자정 마감이 아
  님\n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50397790?Oem_Code=
  C1&listno=3&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%E
- C%9D%B4%EC%96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba843444510e0539254\n자동
+ C%9D%B4%EC%96%B8%ED%8A%B8&traceId=4166da56a577930138ed46e7777811a6\n자동
   규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검
- 토.\n모든 사이트/공고의 완전수집 또는 자격 충족을 보
- 장하지 않음. 지원 전 원문 확인.
+ 토. 같은 공고의 다른 게시처: https://www.jobkorea.co.kr/Recruit
+ /GI_Read/50397790?Oem_Code=C1&listno=10&logpath=1&sc=630&stext=%EA%B2%8C%E
+ C%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=202e2046a472
+ fcac98c0bb794e23b834 \, https://www.jobkorea.co.kr/Recruit/GI_Read/5039779
+ 0?Oem_Code=C1&listno=3&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4
+ %EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba843444510e0539
+ 254 \, https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287309\n모든
+  사이트/공고의 완전수집 또는 자격 충족을 보장하지 않
+ 음. 지원 전 원문 확인.
 URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50397790?Oem_Code=C1&listno=
  3&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC
- %96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba843444510e0539254
+ %96%B8%ED%8A%B8&traceId=4166da56a577930138ed46e7777811a6
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -1013,9 +937,9 @@ TRIGGER;VALUE=DATE-TIME:20270117T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:eb3823ee2661c96d496f9d0f@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261209T034915Z
+UID:f089947ad41f0991465d18d1@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
@@ -1027,19 +951,28 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: 아이아이컴바인
  용: FULL_TIME\n적합성: C++ / Unreal / 게임플레이 우선\n기졸
  업자: 재학생 전용 제한 미발견 · 학위/비자 등은 원문 
  확인\n근무지: 근무지 확인 필요\n확인 방식: direct_page_par
- sed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n첫 발
- 견: 2026-12-09T12:49:15.336977+09:00\n마감 근거: 공고의 명시적 
+ sed\n최근 원문/API 확인: 2026-12-09T14:48:01.473880+09:00\n첫 발
+ 견: 2026-12-09T14:48:01.473880+09:00\n마감 근거: 공고의 명시적 
  마감일 · 시각 미확인\n공고 시각: 정확한 시각 미확인\;
   종일표시는 자정 마감이 아님\n출처: https://www.jobkorea.co.
  kr/Recruit/GI_Read/50415690?Oem_Code=C1&listno=4&logpath=1&sc=630&stext=%E
- A%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=7b6
- 7ec8cfd546ba843444510e0539254\n자동 규칙 분류. 학위/비자/졸업
- 연도 등 최종 자격은 원문 검토.\n모든 사이트/공고의 완
- 전수집 또는 자격 충족을 보장하지 않음. 지원 전 원문 
- 확인.
+ A%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=416
+ 6da56a577930138ed46e7777811a6\n자동 규칙 분류. 학위/비자/졸업
+ 연도 등 최종 자격은 원문 검토. 같은 공고의 다른 게시
+ 처: https://www.jobkorea.co.kr/Recruit/GI_Read/50415690?Oem_Code=C1&listn
+ o=4&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%
+ EC%96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba843444510e0539254 \, https://www.
+ jobkorea.co.kr/Recruit/GI_Read/50431985?Oem_Code=C1&listno=9&logpath=1&sc=
+ 630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8
+ &traceId=4166da56a577930138ed46e7777811a6 \, https://www.jobkorea.co.kr/Re
+ cruit/GI_Read/50431985?Oem_Code=C1&listno=9&logpath=1&sc=630&stext=%EA%B2%
+ 8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=7b67ec8c
+ fd546ba843444510e0539254 \, https://job.incruit.com/jobdb_info/jobpost.asp
+ ?job=2610060005069&src=gsw%2Aetc\n모든 사이트/공고의 완전수집 
+ 또는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
 URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50415690?Oem_Code=C1&listno=
  4&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC
- %96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba843444510e0539254
+ %96%B8%ED%8A%B8&traceId=4166da56a577930138ed46e7777811a6
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -1056,52 +989,53 @@ TRIGGER;VALUE=DATE-TIME:20270120T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:ee75d970447962fcbe58d91e@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261209T034915Z
+UID:c76710ea6b3604fe01e5bb1c@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
-SUMMARY:㈜아이아이컴바인드 · 도전·마감 · [GENTLE MONSTER] U
- nreal Engine 클라이언트 개
-DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜아이아이컴바
- 인드\n직무: [GENTLE MONSTER] Unreal Engine 클라이언트 개발자\n
- 경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거: 3년\n
- 고용: FULL_TIME\n적합성: C++ / Unreal / 게임플레이 우선\n기
- 졸업자: 재학생 전용 제한 미발견 · 학위/비자 등은 원
- 문 확인\n근무지: 근무지 확인 필요\n확인 방식: direct_page
- _parsed\n최근 원문/API 확인: 2026-12-09T12:49:15.336977+09:00\n첫 
- 발견: 2026-12-09T12:49:15.336977+09:00\n마감 근거: 공고의 명시
- 적 마감일 · 시각 미확인\n공고 시각: 정확한 시각 미확
- 인\; 종일표시는 자정 마감이 아님\n출처: https://www.jobkore
- a.co.kr/Recruit/GI_Read/50431985?Oem_Code=C1&listno=9&logpath=1&sc=630&ste
- xt=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceI
- d=7b67ec8cfd546ba843444510e0539254\n자동 규칙 분류. 학위/비자/
- 졸업연도 등 최종 자격은 원문 검토.\n모든 사이트/공고
- 의 완전수집 또는 자격 충족을 보장하지 않음. 지원 전 
- 원문 확인.
-URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50431985?Oem_Code=C1&listno=
- 9&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC
- %96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba843444510e0539254
+SUMMARY:㈜컴투스 · 도전·마감 · [컴투스][야구 프로젝트] 
+ 게임서버 프로그래머 (3년 이상)
+DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜컴투스\n직무: [
+ 컴투스][야구 프로젝트] 게임서버 프로그래머 (3년 이상)
+ \n경력: 경력 3년 이상 요구 · 도전 지원\n경력 근거: 제
+ 목 경력 표기\n고용: 정규직\n적합성: Unity/C#/서버/툴 · 
+ 게임 프로그래밍\n기졸업자: 재학생 전용 제한 미발견 ·
+  학위/비자 등은 원문 확인\n근무지: 근무지 확인 필요\n
+ 확인 방식: direct_page_parsed\n최근 원문/API 확인: 2026-12-09T14
+ :48:01.473880+09:00\n첫 발견: 2026-12-09T14:48:01.473880+09:00\n마감 
+ 근거: 공고 JobPosting.validThrough\n공고 시각: 정확한 시각 
+ 미확인\; 종일표시는 자정 마감이 아님\n출처: https://www.j
+ obkorea.co.kr/Recruit/GI_Read/50425152?Oem_Code=C1&listno=4&logpath=1&sc=6
+ 30&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&
+ traceId=202e2046a472fcac98c0bb794e23b834\n자동 규칙 분류. 학위/비
+ 자/졸업연도 등 최종 자격은 원문 검토. 같은 공고의 다
+ 른 게시처: https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285327
+ \n모든 사이트/공고의 완전수집 또는 자격 충족을 보장
+ 하지 않음. 지원 전 원문 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50425152?Oem_Code=C1&listno=
+ 4&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB
+ %9E%98%EB%A8%B8&traceId=202e2046a472fcac98c0bb794e23b834
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:㈜아이아이컴바인드 · 도전·마감 · [GENTLE MONSTE
- R] Unreal Engine 클라이언트 개
+DESCRIPTION:㈜컴투스 · 도전·마감 · [컴투스][야구 프로젝
+ 트] 게임서버 프로그래머 (3년 이상)
 TRIGGER;VALUE=DATE-TIME:20270121T000000Z
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:㈜아이아이컴바인드 · 도전·마감 · [GENTLE MONSTE
- R] Unreal Engine 클라이언트 개
+DESCRIPTION:㈜컴투스 · 도전·마감 · [컴투스][야구 프로젝
+ 트] 게임서버 프로그래머 (3년 이상)
 TRIGGER;VALUE=DATE-TIME:20270122T000000Z
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:d4d73324db577b1ab28b0124@gamedev-live.example
-DTSTAMP:20261209T034915Z
-LAST-MODIFIED:20261209T034915Z
+UID:c06485bbfb873cf824b56285@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
@@ -1114,18 +1048,25 @@ DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜컴투스\n직무: [
  버/툴 · 게임 프로그래밍\n기졸업자: 재학생 전용 제한 
  미발견 · 학위/비자 등은 원문 확인\n근무지: 근무지 확
  인 필요\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 2
- 026-12-09T12:49:15.336977+09:00\n첫 발견: 2026-12-09T12:49:15.336977+09
+ 026-12-09T14:48:01.473880+09:00\n첫 발견: 2026-12-09T14:48:01.473880+09
  :00\n마감 근거: 공고의 명시적 마감일 · 시각 미확인\n공
  고 시각: 정확한 시각 미확인\; 종일표시는 자정 마감이 
  아님\n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50468486?Oem_Co
  de=C1&listno=5&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%B
- C%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba843444510e0539254\n자
+ C%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=4166da56a577930138ed46e7777811a6\n자
  동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 
- 검토.\n모든 사이트/공고의 완전수집 또는 자격 충족을 
- 보장하지 않음. 지원 전 원문 확인.
+ 검토. 같은 공고의 다른 게시처: https://www.jobkorea.co.kr/Recr
+ uit/GI_Read/50468486?Oem_Code=C1&listno=9&logpath=1&sc=630&stext=%EA%B2%8C
+ %EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=202e2046a4
+ 72fcac98c0bb794e23b834 \, https://www.jobkorea.co.kr/Recruit/GI_Read/50468
+ 486?Oem_Code=C1&listno=5&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%
+ B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba843444510e05
+ 39254 \, https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287537\n모
+ 든 사이트/공고의 완전수집 또는 자격 충족을 보장하지 
+ 않음. 지원 전 원문 확인.
 URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50468486?Oem_Code=C1&listno=
  5&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%81%B4%EB%9D%BC%EC%9D%B4%EC
- %96%B8%ED%8A%B8&traceId=7b67ec8cfd546ba843444510e0539254
+ %96%B8%ED%8A%B8&traceId=4166da56a577930138ed46e7777811a6
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 BEGIN:VALARM
@@ -1138,6 +1079,50 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:㈜컴투스 · 도전·마감 · [컴투스][야구 프로젝
  트] Unity 클라이언트 프로그래머 (3년 이
+TRIGGER;VALUE=DATE-TIME:20270129T000000Z
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:383b4dca62ea3d706ebcba8f@gamedev-live.example
+DTSTAMP:20261209T054801Z
+LAST-MODIFIED:20261209T054801Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:㈜컴투스 · 도전·마감 · [컴투스][야구 프로젝트] 
+ 게임 컨텐츠 서버 프로그래머 (3년 이상)
+DESCRIPTION:실제 공고/API의 마감일\n회사: ㈜컴투스\n직무: [
+ 컴투스][야구 프로젝트] 게임 컨텐츠 서버 프로그래머 (3
+ 년 이상)\n경력: 경력 3년 이상 요구 · 도전 지원\n경력 
+ 근거: 제목 경력 표기\n고용: FULL_TIME\n적합성: Unity/C#/서
+ 버/툴 · 게임 프로그래밍\n기졸업자: 재학생 전용 제한 
+ 미발견 · 학위/비자 등은 원문 확인\n근무지: 근무지 확
+ 인 필요\n확인 방식: direct_page_parsed\n최근 원문/API 확인: 2
+ 026-12-09T14:48:01.473880+09:00\n첫 발견: 2026-12-09T14:48:01.473880+09
+ :00\n마감 근거: 공고의 명시적 마감일 · 시각 미확인\n공
+ 고 시각: 정확한 시각 미확인\; 종일표시는 자정 마감이 
+ 아님\n출처: https://www.jobkorea.co.kr/Recruit/GI_Read/50468704?Oem_Co
+ de=C1&listno=5&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9
+ C%EA%B7%B8%EB%9E%98%EB%A8%B8&traceId=202e2046a472fcac98c0bb794e23b834\n자
+ 동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 
+ 검토. 같은 공고의 다른 게시처: https://www.gamejob.co.kr/Recru
+ it/GI_Read/View?GI_No=287540\n모든 사이트/공고의 완전수집 또
+ 는 자격 충족을 보장하지 않음. 지원 전 원문 확인.
+URL:https://www.jobkorea.co.kr/Recruit/GI_Read/50468704?Oem_Code=C1&listno=
+ 5&logpath=1&sc=630&stext=%EA%B2%8C%EC%9E%84+%ED%94%84%EB%A1%9C%EA%B7%B8%EB
+ %9E%98%EB%A8%B8&traceId=202e2046a472fcac98c0bb794e23b834
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:㈜컴투스 · 도전·마감 · [컴투스][야구 프로젝
+ 트] 게임 컨텐츠 서버 프로그래머 (3년 이상)
+TRIGGER;VALUE=DATE-TIME:20270128T000000Z
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:㈜컴투스 · 도전·마감 · [컴투스][야구 프로젝
+ 트] 게임 컨텐츠 서버 프로그래머 (3년 이상)
 TRIGGER;VALUE=DATE-TIME:20270129T000000Z
 END:VALARM
 END:VEVENT

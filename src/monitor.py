@@ -5,6 +5,7 @@ import argparse
 import copy
 import json
 import os
+import re
 from pathlib import Path
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
@@ -12,7 +13,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from .collector import Lead, crawl_lists, configure_domains, source_host_allowed
 from .transport import PublicHTTP, FetchError, authorization_only
-from .classifier import analyze, CLASSIFIER_VERSION, register_game_companies, role_class, title_experience, tier_for, SENIOR, OTHER_ROLE, PROGRAMMER, DEV_PHRASE, GENERAL_BOARDS, GAME, known_game_company
+from .classifier import analyze, CLASSIFIER_VERSION, register_game_companies, role_class, title_experience, tier_for, SENIOR, OTHER_ROLE, OTHER_ROLE_V51, PROGRAMMER, DEV_PHRASE, GENERAL_BOARDS, GAME, known_game_company, _company_key
 from .calendar_feed import make_ics
 from .browser import PublicRenderer
 from .industry_expansion import broaden_config, base_registry
@@ -116,7 +117,7 @@ def reclassify_stored(state,now):
         title=j.get('title','')
         ti=title_experience(title)
         has_role=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
-        out=SENIOR.search(title) or (OTHER_ROLE.search(title) and not has_role) or (has_role and role_class(title) is None)
+        out=SENIOR.search(title) or ((OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not has_role) or (has_role and role_class(title) is None)
         if ti['low'] is not None and ti['low']>3 and not (ti['entry'] or ti['none'] or ti['mixed']):
             out=True
         if j.get('type')=='program' and j.get('source') in GENERAL_BOARDS and not (GAME.search(title+' '+j.get('company','')) or known_game_company(j.get('company',''))):
@@ -325,9 +326,52 @@ def published_jobs(state,now,cfg):
     return out
 
 
+def _title_key(title):
+    t=re.sub(r'\(주\)|㈜|주식회사','',title or '')
+    return re.sub(r'[\s\[\]\(\)\{\}<>·ㆍ:;,./\\_|~!?"\'’+&-]+','',t).lower()
+
+
+def _same_company(a,b):
+    a,b=_company_key(a),_company_key(b)
+    if not a or not b or '회사원문확인' in (a,b): return False
+    return a==b or (min(len(a),len(b))>=2 and (a in b or b in a))
+
+
+def merge_duplicates(jobs,now):
+    """One event per job. The same posting listed on several boards, or re-posted
+    under a new URL, is merged: the open, verified copy with the soonest real
+    deadline wins and the other links go in its notice. Short generic titles
+    ("서버 프로그래머") are never merged, so different jobs are not folded together."""
+    today=now.date().isoformat()
+    def rank(j):
+        dl=j.get('deadline')
+        # A copy that states the exact closing time beats one with the date only.
+        return (j.get('status')=='closed', bool(j.get('stale')), bool(dl and dl<today), dl is None,
+                dl or '', not j.get('deadline_at'), hours(j.get('last_verified'),now))
+    groups=[]
+    for j in jobs:
+        key=_title_key(j.get('title'))
+        for g in groups:
+            if len(key)>=12 and g['key']==key and _same_company(g['jobs'][0].get('company'),j.get('company')):
+                g['jobs'].append(j); break
+        else:
+            groups.append({'key':key,'jobs':[j]})
+    out=[]
+    for g in groups:
+        best,*rest=sorted(g['jobs'],key=rank)
+        if rest:
+            best=copy.deepcopy(best)
+            others=[r['url'] for r in rest if r['url']!=best['url']][:4]
+            if others:
+                best['notice']=(best.get('notice','')+' 같은 공고의 다른 게시처: '+' , '.join(others)).strip()
+                best['merged_urls']=others
+        out.append(best)
+    return out
+
+
 def publish(config,state,health,now,output:Path):
     site=output/'site';site.mkdir(parents=True,exist_ok=True)
-    jobs=published_jobs(state,now,config)
+    jobs=merge_duplicates(published_jobs(state,now,config),now)
     feeds={'calendar.ics':('실시간 게임개발 채용공고',jobs),
            'entry.ics':('실시간 · 신입/경력무관',[j for j in jobs if j['tier']=='primary']),
            'stretch.ics':('실시간 · 1~3년 도전',[j for j in jobs if j['tier']=='stretch']),

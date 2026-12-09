@@ -22,7 +22,11 @@ PROGRAM=re.compile(r'인턴십|인턴|공채|채용연계|넥토리얼|NexTorial
 TRAINING=re.compile(r'국비|아카데미|교육생|부트캠프|강사|튜터|교육과정',re.I)
 FULLDATE=r'(20\d{2})\s*(?:[./-]|년\s*)\s*(\d{1,2})\s*(?:[./-]|월\s*)\s*(\d{1,2})(?:일)?'
 DATE_RE=re.compile(FULLDATE)
-CLASSIFIER_VERSION=5
+CLASSIFIER_VERSION=6
+# Art/content titles that slipped through V5 (animation, 2D/3D character art,
+# "game art AI" internships, stylists, creators, UX research). A title that also
+# names programming work (e.g. "애니메이션 프로그래머") is still kept.
+OTHER_ROLE_V51=re.compile(r'애니메이션|[23]D\s*캐릭터|게임\s*아트|아트\s*AI|스타일리스트|크리에이터|UX\s*리서치',re.I)
 # Engineering titles that are not software development for games, even though
 # they contain "engineer" (sound/voice/QA test/IT helpdesk/security policy).
 NONPROG_ENGINEER=re.compile(r'사운드|음향|효과음|보이스|voice|녹음|recording|오디오|audio|(?<![A-Za-z])QA(?![A-Za-z])|테스트\s*엔지니어|test\s*engineer|테스터|tester|IT\s*engineer|IT\s*엔지니어|헬프\s*데스크|helpdesk|전산|보안\s*(?:정책|관제|운영)|개인정보|정보보호',re.I)
@@ -278,14 +282,20 @@ def deadline(raw,structured=None):
                     pass
             evidence='사람인 API 접수 마감일 (close-type=1)'
     else:
-        labelled=re.search(r'(?:접수\s*마감일|지원\s*마감일|마감일|접수\s*마감|Application Deadline)\s*[:：]?\s*('+FULLDATE+r')',raw,re.I)
+        # A bare "마감" counts only when a full date follows it directly
+        # (Incruit: "마감 2027.01.03 (일) 23:59"), never "조기 마감"/"채용시 마감".
+        labelled=re.search(r'(?:접수\s*마감일|지원\s*마감일|마감일|접수\s*마감|지원\s*마감|Application Deadline|(?<![가-힣])마감(?=\s*[:：]?\s*20\d{2}))\s*[:：]?\s*('+FULLDATE+r')',raw,re.I)
         if labelled:
             # Inner full-date capture begins at group 2.
             d=_date_match((None,labelled[2],labelled[3],labelled[4]))
             suffix=raw[labelled.end():labelled.end()+35]
-            tm=re.match(r'\s*(?:\([^)]{1,4}\))?\s*(\d{1,2}):(\d{2})',suffix)
-            if tm and d and int(tm[1])<24 and int(tm[2])<60:
-                exact=datetime.fromisoformat(d+f'T{int(tm[1]):02}:{tm[2]}:00').replace(tzinfo=TZ).isoformat()
+            # "17:00" or JobKorea's "11시 00분" / "18시".
+            tm=re.match(r'\s*(?:\([^)]{1,4}\))?\s*(?:(\d{1,2}):(\d{2})|(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?)',suffix)
+            hh=mm=None
+            if tm:
+                hh=int(tm[1] or tm[3]); mm=int(tm[2] or tm[4] or 0)
+            if tm and d and hh<24 and mm<60:
+                exact=datetime.fromisoformat(d+f'T{hh:02}:{mm:02}:00').replace(tzinfo=TZ).isoformat()
                 evidence='공고 마감일/시각 문구 · 한국 공고의 현지시각(KST)'
             else:
                 evidence='공고의 명시적 마감일 · 시각 미확인'
@@ -331,9 +341,28 @@ def extract_posting(html):
     return raw[:30000],title,structured
 
 
+CLOSED_NOTICE=re.compile(r'채용이\s*마감|접수가\s*종료|모집이\s*종료|마감\s*되었습니다|no longer accepting applications|position has been filled',re.I)
+# Whole-page banners a job board puts on a closed posting. Incruit shows
+# "스크랩 마감된 공고 / 본 채용정보는 마감 되었습니다" beside the title, and
+# extract_posting() deliberately cuts the text at "본 채용정보는", so these are
+# looked for in the full page text instead.
+CLOSED_BANNER=re.compile(r'본\s*채용정보는\s*마감\s*되었습니다|스크랩\s*마감된\s*공고')
+
+
 def posting_explicitly_closed(html):
     raw,_,_=extract_posting(html)
-    return bool(re.search(r'채용이\s*마감|접수가\s*종료|모집이\s*종료|마감되었습니다|no longer accepting applications|position has been filled',raw[:3500],re.I))
+    if CLOSED_NOTICE.search(raw[:3500]):
+        return True
+    page=re.sub(r'\s+',' ',BeautifulSoup(html,'html.parser').get_text(' '))
+    return bool(CLOSED_BANNER.search(page))
+
+
+def page_company(html):
+    """Employer name from a GameJob detail page's company box
+    ("기업정보 상세보기 (주)웹젠 연봉정보"), for postings whose list row had none."""
+    page=re.sub(r'\s+',' ',BeautifulSoup(html,'html.parser').get_text(' '))
+    m=re.search(r'기업정보\s*상세보기\s*(.{2,40}?)\s*연봉정보',page)
+    return normalize(m[1]) if m else None
 
 
 def analyze(lead:Lead,html:str|None,asof:date):
@@ -393,11 +422,13 @@ def analyze(lead:Lead,html:str|None,asof:date):
             org=structured.get('hiringOrganization',{})
             if isinstance(org,dict) and org.get('name'):
                 company=plain(org['name'])
+        if company=='회사 원문 확인':
+            company=page_company(html) or company
     if TRAINING.search(title): return None,'training_not_job'
     if SENIOR.search(title): return None,'senior_title'
     has_programmer=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
     # Unreal artist/QA != Unreal programmer. Include QA automation only as secondary.
-    if OTHER_ROLE.search(title) and not has_programmer:
+    if (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not has_programmer:
         return None,'non_programming_role'
     category=(lead.metadata.get('_list_hints') or {}).get('category','')
     if category and re.search(r'기획|그래픽|아트|사운드|(?<![A-Za-z])QA(?![A-Za-z])|사업|마케팅|경영|재무|회계|인사|지원|매니지먼트|운영',category) and not STRONG_PROGRAMMING.search(title):

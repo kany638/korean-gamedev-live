@@ -26,10 +26,29 @@ def fold(line: str) -> str:
     return '\r\n'.join(chunks)
 
 
+def review_day(job: dict, now: datetime, review_after_days: int = 2) -> tuple[date, int]:
+    """Date for a posting without a real deadline, and how many weeks it was moved.
+
+    The first review falls review_after_days after discovery. An open posting
+    with no deadline (e.g. 채용시 마감) would otherwise stay on that past date
+    forever, invisible when scrolling forward from today, so it moves to its
+    next weekly review date on or after today. Closed postings stay put."""
+    from zoneinfo import ZoneInfo
+    day = date.fromisoformat(job['first_seen'][:10]) + timedelta(days=review_after_days)
+    today = now.astimezone(ZoneInfo('Asia/Seoul')).date()
+    if job.get('status') == 'closed' or day >= today:
+        return day, 0
+    weeks = -(-(today - day).days // 7)
+    return day + timedelta(weeks=weeks), weeks
+
+
 def event(job: dict, now: datetime, review_after_days: int = 2) -> list[str]:
-    first_seen = date.fromisoformat(job['first_seen'][:10])
     deadline = job.get('deadline')
-    event_day = date.fromisoformat(deadline) if deadline else first_seen + timedelta(days=review_after_days)
+    rolled = 0
+    if deadline:
+        event_day = date.fromisoformat(deadline)
+    else:
+        event_day, rolled = review_day(job, now, review_after_days)
     uid = hashlib.sha256(job['url'].encode('utf-8')).hexdigest()[:24] + '@gamedev-live.example'
     title = job['title'][:38]
     name = job['company'][:16]
@@ -39,7 +58,9 @@ def event(job: dict, now: datetime, review_after_days: int = 2) -> list[str]:
     elif job.get('tier') == 'stretch': tag = '도전·' + tag
     summary = f'{name} · {tag} · {title}'
     lines = [
-        '실제 공고/API의 마감일' if deadline else '첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 등록일 아님',
+        '실제 공고/API의 마감일' if deadline else
+        '마감일 없는 공고 · 매주 검토 알림: 실제 마감일 아님 / 공고 등록일 아님' if rolled else
+        '첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 등록일 아님',
         f'회사: {job["company"]}', f'직무: {job["title"]}',
         f'경력: {job.get("experience", "확인 필요")}',
         f'경력 근거: {job.get("experience_evidence", "최소 경력 명시 없음")}',
@@ -61,7 +82,7 @@ def event(job: dict, now: datetime, review_after_days: int = 2) -> list[str]:
     stamp = now.astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     modified = datetime.fromisoformat(job.get('updated_at', now.isoformat())).astimezone(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     items = ['BEGIN:VEVENT',f'UID:{uid}',f'DTSTAMP:{stamp}',f'LAST-MODIFIED:{modified}',
-             f'SEQUENCE:{int(job.get("revision", 0))}']
+             f'SEQUENCE:{int(job.get("revision", 0)) + rolled}']
     exact = job.get('deadline_at')
     if exact:
         dt = datetime.fromisoformat(exact).astimezone(timezone.utc)
@@ -73,7 +94,9 @@ def event(job: dict, now: datetime, review_after_days: int = 2) -> list[str]:
     items += [f'SUMMARY:{escape_text(summary)}', f'DESCRIPTION:{escape_text(chr(10).join(lines))}',
               f'URL:{job["url"]}', 'TRANSP:TRANSPARENT',
               'STATUS:CANCELLED' if job.get('status')=='closed' else 'STATUS:CONFIRMED']
-    if job.get('status') != 'closed':
+    # Weekly re-dated reminders carry no alarm: dozens of open-ended postings
+    # would otherwise ring every week.
+    if job.get('status') != 'closed' and not rolled:
         # All-day alarms at 09:00 KST the previous day; no midnight alert surprise.
         # UTC offset is fixed for Asia/Seoul, but use ZoneInfo explicitly.
         from zoneinfo import ZoneInfo

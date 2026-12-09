@@ -51,3 +51,22 @@ client/server programmer posts sat in the secondary or review feeds.
 ## Schedule (.github/workflows/update-live-calendar.yml)
 - Six cron slots a day instead of three; the feed commit rebases if main moved;
   each run re-enables its own schedule through the GitHub API.
+
+# V5.1 changes (2026-12-09)
+
+Why: every one of the 160 calendar events was checked against its original posting.
+Deadlines and closed postings were right, but 44 closed Incruit postings showed as
+open, open postings without a deadline sat on past dates, the same job appeared up to
+three times, and some art internships and company names were wrong.
+
+| Problem found | Fix | Where |
+| --- | --- | --- |
+| 44 closed Incruit postings shown open | Detect Incruit's "마감된 공고 / 본 채용정보는 마감 되었습니다" banner in the full page (the posting text is cut at "본 채용정보는") and "마감 되었습니다" with a space | `classifier.posting_explicitly_closed` |
+| Open postings with no deadline stuck on their first review date, often weeks in the past | Move them to the next weekly review date on or after today; no alarm on these weekly dates; closed postings keep their dates | `calendar_feed.review_day` |
+| Same job listed on 2–3 boards, or re-posted under a new URL (one agency ad 19 times) | Merge by company + normalized title (titles of 12+ characters only); the open, dated copy with a stated closing time wins; other links go in the event notes | `monitor.merge_duplicates` |
+| Animation, 2D/3D character, game-art-AI internships, stylist/creator/UX research titles | Excluded unless the title also names programming work | `classifier.OTHER_ROLE_V51` |
+| "회사 원문 확인" instead of the company | Read the company from GameJob's company box | `classifier.page_company` |
+| Closing times dropped ("11시 00분", Incruit "마감 2027.01.03 (일) 23:59") | Parsed into an exact time; the event shows at that time | `classifier.deadline` |
+
+`CLASSIFIER_VERSION` is 6, so the first V5.1 run re-applies the title rules to stored
+postings and queues all of them for a fresh detail check.

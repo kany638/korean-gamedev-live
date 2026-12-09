@@ -1,23 +1,26 @@
 {
-  "active_events": 155,
-  "calendar_events": 209,
-  "candidate_links": 78,
-  "changed_matches": 2,
+  "active_events": 135,
+  "calendar_events": 160,
+  "candidate_links": 247,
+  "changed_matches": 52,
   "classification_counts": {
-    "browser_page_budget_reached": 9,
-    "closed": 1,
-    "experience_over_3": 1,
+    "browser_page_budget_reached": 4,
+    "closed": 3,
+    "detail_unreadable": 1,
+    "experience_over_3": 4,
     "http_500": 3,
-    "matched": 56,
-    "non_programming_role": 11,
-    "not_game_development": 29,
+    "matched": 91,
+    "non_programming_role": 14,
+    "not_game_development": 1,
     "program_dates_unconfirmed": 2,
     "robots_disallowed": 1,
-    "role_unclear_or_not_programming": 7
+    "role_unclear_or_not_programming": 8,
+    "senior_title": 8,
+    "unreadable": 1
   },
-  "deferred_detail_links": 0,
-  "detail_attempts": 120,
-  "detail_errors": 13,
+  "deferred_detail_links": 125,
+  "detail_attempts": 140,
+  "detail_errors": 9,
   "expanded_source_catalog": [
     {
       "id": "pearlabyss",
@@ -98,12 +101,12 @@
     },
     {
       "id": "smilegate",
-      "mode": "html",
+      "mode": "public_api",
       "name": "스마일게이트 그룹",
-      "note": "Official employer route; HTML/embedded JSON first, bounded JS fallback. Runtime success is not implied by registration. Targets are a watchlist, not proof of every subsidiary being scanned.",
-      "reference_status": "javascript_or_shell",
+      "note": "Official employer list (all announcements in one public JSON list, verified 2026-12-09 with 114 postings); detail pages are server-rendered and still fetched before publication.",
+      "reference_status": "public_list_json",
       "reference_url": "https://rct.smilegate.com/apply/announce",
-      "render_js": true,
+      "render_js": false,
       "source_class": "official_careers",
       "targets": [
         "스마일게이트 RPG",
@@ -145,49 +148,130 @@
     },
     {
       "id": "neowiz",
-      "mode": "html",
-      "name": "네오위즈 · ROUND8",
-      "note": "Official employer route; HTML/embedded JSON first, bounded JS fallback. Runtime success is not implied by registration. Targets are a watchlist, not proof of every subsidiary being scanned.",
-      "reference_status": "web_access_blocked",
+      "mode": "public_api",
+      "name": "네오위즈 · ROUND8 · NOUGH Studio",
+      "note": "NEOWIZ's postings (18 on 2026-12-09, incl. NOUGH Studio) are published on its official Lever site; read through Lever's documented public Postings API.",
+      "reference_status": "official_lever_site",
       "reference_url": "https://www.neowiz.com/kr/career/browse-job",
-      "render_js": true,
+      "render_js": false,
       "source_class": "official_careers",
       "targets": [
         "네오위즈",
-        "ROUND8"
+        "ROUND8",
+        "NOUGH Studio"
       ],
-      "url": "https://www.neowiz.com/kr/career/browse-job"
+      "url": "https://jobs.lever.co/neowiz"
     },
     {
-      "entry_points": [
-        "https://www.krafton.com/careers/jobs/"
-      ],
       "id": "krafton",
-      "mode": "html",
-      "name": "크래프톤 · 스튜디오 채용",
-      "note": "Official employer route; HTML/embedded JSON first, bounded JS fallback. Runtime success is not implied by registration. Targets are a watchlist, not proof of every subsidiary being scanned.",
-      "reference_status": "web_fetch_failed",
-      "reference_url": "https://recruit.krafton.com/",
-      "render_js": true,
+      "mode": "public_api",
+      "name": "크래프톤 · 공식 Greenhouse 채용",
+      "note": "Official Greenhouse board found on 2026-12-09 inside the employer's own careers detail pages (www.krafton.com/careers/recruit-detail embeds it). Read through the documented public Job Board API.",
+      "reference_status": "official_greenhouse_board",
+      "reference_url": "https://www.krafton.com/careers/jobs/",
+      "render_js": false,
       "source_class": "official_careers",
       "targets": [
         "크래프톤",
         "PUBG",
-        "블루홀",
-        "라이징윙스",
-        "드림모션",
         "inZOI"
       ],
-      "url": "https://recruit.krafton.com/"
+      "url": "https://job-boards.greenhouse.io/krafton"
+    },
+    {
+      "id": "krafton_bluehole",
+      "mode": "public_api",
+      "name": "블루홀스튜디오 · 공식 Greenhouse",
+      "note": "Official Greenhouse board found on 2026-12-09 inside the employer's own careers detail pages (www.krafton.com/careers/recruit-detail embeds it). Read through the documented public Job Board API.",
+      "reference_status": "official_greenhouse_board",
+      "reference_url": "https://www.krafton.com/careers/jobs/",
+      "render_js": false,
+      "source_class": "official_careers",
+      "targets": [
+        "블루홀스튜디오",
+        "TERA2"
+      ],
+      "url": "https://job-boards.greenhouse.io/bluehole"
+    },
+    {
+      "id": "krafton_pubg",
+      "mode": "public_api",
+      "name": "펍지 · 공식 Greenhouse",
+      "note": "Official Greenhouse board found on 2026-12-09 inside the employer's own careers detail pages (www.krafton.com/careers/recruit-detail embeds it). Read through the documented public Job Board API.",
+      "reference_status": "official_greenhouse_board",
+      "reference_url": "https://www.krafton.com/careers/jobs/",
+      "render_js": false,
+      "source_class": "official_careers",
+      "targets": [
+        "PUBG",
+        "펍지 스튜디오"
+      ],
+      "url": "https://job-boards.greenhouse.io/pubgcorporation"
+    },
+    {
+      "id": "krafton_loonshot",
+      "mode": "public_api",
+      "name": "룬샷게임즈 · 공식 Greenhouse",
+      "note": "Official Greenhouse board found on 2026-12-09 inside the employer's own careers detail pages (www.krafton.com/careers/recruit-detail embeds it). Read through the documented public Job Board API.",
+      "reference_status": "official_greenhouse_board",
+      "reference_url": "https://www.krafton.com/careers/jobs/",
+      "render_js": false,
+      "source_class": "official_careers",
+      "targets": [
+        "룬샷게임즈"
+      ],
+      "url": "https://job-boards.greenhouse.io/loonshotgames"
+    },
+    {
+      "id": "krafton_omnicraft",
+      "mode": "public_api",
+      "name": "옴니크래프트 랩스 · 공식 Greenhouse",
+      "note": "Official Greenhouse board found on 2026-12-09 inside the employer's own careers detail pages (www.krafton.com/careers/recruit-detail embeds it). Read through the documented public Job Board API.",
+      "reference_status": "official_greenhouse_board",
+      "reference_url": "https://www.krafton.com/careers/jobs/",
+      "render_js": false,
+      "source_class": "official_careers",
+      "targets": [
+        "옴니크래프트 랩스"
+      ],
+      "url": "https://job-boards.greenhouse.io/omnicraftlabs"
+    },
+    {
+      "id": "krafton_risingwings",
+      "mode": "public_api",
+      "name": "라이징윙스 · 공식 Greenhouse",
+      "note": "Official Greenhouse board found on 2026-12-09 inside the employer's own careers detail pages (www.krafton.com/careers/recruit-detail embeds it). Read through the documented public Job Board API.",
+      "reference_status": "official_greenhouse_board",
+      "reference_url": "https://www.krafton.com/careers/jobs/",
+      "render_js": false,
+      "source_class": "official_careers",
+      "targets": [
+        "라이징윙스"
+      ],
+      "url": "https://job-boards.greenhouse.io/risingwings"
+    },
+    {
+      "id": "krafton_olivetree",
+      "mode": "public_api",
+      "name": "올리브트리 게임즈 · 공식 Greenhouse",
+      "note": "Official Greenhouse board found on 2026-12-09 inside the employer's own careers detail pages (www.krafton.com/careers/recruit-detail embeds it). Read through the documented public Job Board API.",
+      "reference_status": "official_greenhouse_board",
+      "reference_url": "https://www.krafton.com/careers/jobs/",
+      "render_js": false,
+      "source_class": "official_careers",
+      "targets": [
+        "올리브트리 게임즈"
+      ],
+      "url": "https://job-boards.greenhouse.io/olivetreegames"
     },
     {
       "id": "netmarble",
-      "mode": "html",
+      "mode": "public_api",
       "name": "넷마블 · 개발 스튜디오",
-      "note": "Official employer route; HTML/embedded JSON first, bounded JS fallback. Runtime success is not implied by registration. Targets are a watchlist, not proof of every subsidiary being scanned.",
-      "reference_status": "javascript_or_shell",
-      "reference_url": "https://career.netmarble.com/",
-      "render_js": true,
+      "note": "Official complete list (31 postings on 2026-12-09) with title, 신입/경력 type, job group and deadline. Detail pages are script-only, so the list record is published with a \"check the original\" note; a posting that leaves the list is closed.",
+      "reference_status": "public_list_json",
+      "reference_url": "https://career.netmarble.com/announce",
+      "render_js": false,
       "source_class": "official_careers",
       "targets": [
         "넷마블",
@@ -196,7 +280,7 @@
         "넷마블엔투",
         "넷마블에프앤씨"
       ],
-      "url": "https://career.netmarble.com/"
+      "url": "https://career.netmarble.com/announce"
     },
     {
       "id": "webzen",
@@ -525,25 +609,43 @@
     },
     {
       "entry_points": [
-        "https://www.gamejob.co.kr/Recruit/Main",
-        "https://www.gamejob.co.kr/Recruit/joblist?divice=1&menucode=category"
+        "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=2&career_stat=0,2",
+        "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=3&career_stat=0,2",
+        "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1&career=1_3",
+        "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=2&career=1_3",
+        "https://www.gamejob.co.kr/Recruit/joblist?menucode=searchall"
       ],
       "id": "gamejob",
       "mode": "html",
       "name": "게임잡 GameJob",
-      "note": "Public HTML attempt; no JavaScript rendering or exhaustive pagination. Runtime status required.",
-      "render_js": true,
+      "note": "Public server-rendered list pages filtered to programming duties (client, mobile, game AI) and to 신입/경력무관 or 1~3 years, plus the newest-all list. Each list shows the 40 newest matches; robots.txt allows /Recruit/. Not exhaustive pagination. Runtime status required.",
+      "render_js": false,
       "source_class": "job_board",
-      "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=searchall"
+      "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1&career_stat=0,2"
     },
     {
+      "entry_points": [
+        "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit&careerType=1,3",
+        "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit&careerType=1,3",
+        "https://www.jobkorea.co.kr/Search/?stext=%EC%96%B8%EB%A6%AC%EC%96%BC&tabType=recruit",
+        "https://www.jobkorea.co.kr/Search/?stext=%EC%9C%A0%EB%8B%88%ED%8B%B0%20%EA%B2%8C%EC%9E%84&tabType=recruit",
+        "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%EC%84%9C%EB%B2%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+        "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%EA%B0%9C%EB%B0%9C&tabType=recruit&careerType=1,3",
+        "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A5%EC%8A%A8%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+        "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A5%EC%8A%A8%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit",
+        "https://www.jobkorea.co.kr/Search/?stext=%EC%97%94%EC%94%A8%EC%86%8C%ED%94%84%ED%8A%B8%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+        "https://www.jobkorea.co.kr/Search/?stext=%EC%97%94%EC%94%A8%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit",
+        "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A4%EC%98%A4%ED%94%8C%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+        "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A5%EC%8A%A8%EA%B2%8C%EC%9E%84%EC%A6%88%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+        "https://www.jobkorea.co.kr/Search/?stext=%EC%97%91%EC%8A%A4%EC%97%98%EA%B2%8C%EC%9E%84%EC%A6%88&tabType=recruit"
+      ],
       "id": "jobkorea",
       "mode": "html",
       "name": "잡코리아 JobKorea",
-      "note": "Public HTML attempt; no JavaScript rendering or exhaustive pagination. Runtime status required.",
-      "render_js": true,
+      "note": "Public server-rendered keyword search pages (robots.txt allows /Search/). careerType=1,3 narrows to 신입/경력무관. Company queries cover Nexon, NC, Neople, Nexon Games and XL Games, whose own careers sites disallow or refuse automated access but who also advertise on JobKorea. First result page per keyword only.",
+      "render_js": false,
       "source_class": "job_board",
-      "url": "https://www.jobkorea.co.kr/recruit/joblist"
+      "url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit"
     },
     {
       "id": "saramin",
@@ -573,13 +675,18 @@
       "url": "https://www.wanted.co.kr/wdlist"
     },
     {
+      "entry_points": [
+        "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8",
+        "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EC%96%B8%EB%A6%AC%EC%96%BC",
+        "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EC%9C%A0%EB%8B%88%ED%8B%B0%20%EA%B2%8C%EC%9E%84"
+      ],
       "id": "incruit",
       "mode": "html",
       "name": "인크루트 Incruit",
-      "note": "Public HTML attempt; no JavaScript rendering or exhaustive pagination. Runtime status required.",
-      "render_js": true,
+      "note": "Public keyword search pages for game-programming terms (narrower than the V4 \"게임\" query, which pulled in unrelated sales/manufacturing postings). Not exhaustive. Runtime status required.",
+      "render_js": false,
       "source_class": "job_board",
-      "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84"
+      "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8"
     },
     {
       "id": "jumpit",
@@ -1218,302 +1325,30 @@
     ],
     "enabled": true,
     "name_only_companies": 60,
-    "original_official_careers": 32,
-    "source_registry_entries": 85
+    "original_official_careers": 38,
+    "source_registry_entries": 91
   },
-  "last_scan_kst": "2026-12-09T00:27:39.367507+09:00",
-  "last_verified_scan_kst": "2026-12-09T00:27:39.367507+09:00",
-  "new_matches": 2,
-  "request_count": 746,
+  "last_scan_kst": "2026-12-09T12:49:15.336977+09:00",
+  "last_verified_scan_kst": "2026-12-09T12:49:15.336977+09:00",
+  "new_matches": 28,
+  "request_count": 842,
   "run_status": "records_verified",
   "source_class_counts": {
     "corporate_discovery": 41,
     "job_board": 9,
-    "official_careers": 32,
+    "official_careers": 38,
     "official_program": 3
   },
   "sources": [
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "neople",
-      "last_detail_success": null,
-      "last_listing_success": null,
-      "matched": 0,
-      "mode": "html",
-      "name": "네오플 · 공식 채용 경로",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "http_403",
-          "url": "https://www.neople.co.kr/recruit"
-        }
-      ],
-      "source_class": "official_careers",
-      "status": "http_403",
-      "url": "https://www.neople.co.kr/recruit"
-    },
-    {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "mintrocket",
-      "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 0,
-      "mode": "html",
-      "name": "민트로켓 · 공식 채용 경로",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://www.mintrock.et/en/careers/careers.php",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.mintrock.et/en/careers/careers.php"
-        }
-      ],
-      "render_status": "browser_render_incomplete",
-      "source_class": "official_careers",
-      "status": "no_extractable_links",
-      "url": "https://www.mintrock.et/en/careers/careers.php"
-    },
-    {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "smilegate",
-      "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 0,
-      "mode": "html",
-      "name": "스마일게이트 그룹",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://rct.smilegate.com/apply/announce",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://rct.smilegate.com/apply/announce"
-        },
-        {
-          "final_url": "https://rct.smilegate.com/",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://rct.smilegate.com/"
-        },
-        {
-          "final_url": "https://rct.smilegate.com/apply/announce",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://rct.smilegate.com/apply"
-        },
-        {
-          "rendered": true,
-          "status": "rendered_received",
-          "url": "https://rct.smilegate.com/apply/announce"
-        }
-      ],
-      "render_status": "browser_render_incomplete",
-      "source_class": "official_careers",
-      "status": "no_extractable_links",
-      "url": "https://rct.smilegate.com/apply/announce"
-    },
-    {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "nc",
-      "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 0,
-      "mode": "html",
-      "name": "NC · 그룹 채용",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://careers.ncsoft.com/apply/list",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://careers.ncsoft.com/apply/list"
-        }
-      ],
-      "render_status": "browser_render_incomplete",
-      "source_class": "official_careers",
-      "status": "no_extractable_links",
-      "url": "https://careers.ncsoft.com/apply/list"
-    },
-    {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "shiftup",
-      "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 0,
-      "mode": "html",
-      "name": "시프트업",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://shiftup.co.kr/recruit/recruit.php",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://shiftup.co.kr/recruit/recruit.php"
-        },
-        {
-          "final_url": "https://shiftup.co.kr/recruit/culture.php",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://shiftup.co.kr/recruit/culture.php"
-        },
-        {
-          "rendered": true,
-          "status": "rendered_received",
-          "url": "https://shiftup.co.kr/recruit/recruit.php"
-        },
-        {
-          "rendered": true,
-          "status": "rendered_received",
-          "url": "https://shiftup.co.kr/recruit/culture.php"
-        }
-      ],
-      "source_class": "official_careers",
-      "status": "no_extractable_links",
-      "url": "https://shiftup.co.kr/recruit/recruit.php"
-    },
-    {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "neowiz",
-      "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 0,
-      "mode": "html",
-      "name": "네오위즈 · ROUND8",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://www.neowiz.com/kr/career/browse-job",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.neowiz.com/kr/career/browse-job"
-        },
-        {
-          "final_url": "https://www.neowiz.com/kr/career",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.neowiz.com/kr/career"
-        },
-        {
-          "rendered": true,
-          "status": "rendered_received",
-          "url": "https://www.neowiz.com/kr/career/browse-job"
-        },
-        {
-          "rendered": true,
-          "status": "rendered_received",
-          "url": "https://www.neowiz.com/kr/career"
-        }
-      ],
-      "source_class": "official_careers",
-      "status": "no_extractable_links",
-      "url": "https://www.neowiz.com/kr/career/browse-job"
-    },
-    {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "krafton",
-      "last_detail_success": null,
-      "last_listing_success": null,
-      "matched": 0,
-      "mode": "html",
-      "name": "크래프톤 · 스튜디오 채용",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "http_403",
-          "url": "https://recruit.krafton.com/"
-        },
-        {
-          "rendered": false,
-          "status": "http_403",
-          "url": "https://www.krafton.com/careers/jobs/"
-        }
-      ],
-      "source_class": "official_careers",
-      "status": "http_403",
-      "url": "https://recruit.krafton.com/"
-    },
-    {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "netmarble",
-      "last_detail_success": null,
-      "last_listing_success": "2026-12-01T00:30:35.365808+09:00",
-      "matched": 0,
-      "mode": "html",
-      "name": "넷마블 · 개발 스튜디오",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "http_401",
-          "url": "https://career.netmarble.com/"
-        }
-      ],
-      "source_class": "official_careers",
-      "status": "http_401",
-      "url": "https://career.netmarble.com/"
-    },
-    {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "webzen",
-      "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 0,
-      "mode": "html",
-      "name": "웹젠",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://webzen.recruiter.co.kr/career/job",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://webzen.recruiter.co.kr/career/job"
-        },
-        {
-          "rendered": true,
-          "status": "rendered_received",
-          "url": "https://webzen.recruiter.co.kr/career/job"
-        }
-      ],
-      "source_class": "official_careers",
-      "status": "no_extractable_links",
-      "url": "https://webzen.recruiter.co.kr/career/job"
-    },
-    {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "com2us",
       "last_detail_success": null,
       "last_listing_success": "2026-11-20T13:01:32.027936+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "컴투스 그룹 · 공식 리다이렉트",
@@ -1535,13 +1370,14 @@
       "url": "https://recruit.com2us.com/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "kakaogames",
       "last_detail_success": "2026-11-29T12:42:58.688359+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 12,
       "matched": 0,
       "mode": "html",
       "name": "카카오게임즈",
@@ -1556,17 +1392,18 @@
       ],
       "render_status": "browser_render_incomplete",
       "source_class": "official_careers",
-      "status": "no_extractable_links",
+      "status": "no_relevant_openings",
       "url": "https://recruit.kakaogames.com/ko/joinjuskr"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "devsisters",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "데브시스터즈",
@@ -1591,13 +1428,14 @@
       "url": "https://careers.devsisters.com/ko/home"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "lionheart",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "라이온하트 스튜디오",
@@ -1622,13 +1460,14 @@
       "url": "https://career.lionheart.co.kr/recruit"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "wemade",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "위메이드",
@@ -1647,13 +1486,14 @@
       "url": "https://recruit.wemade.com/oz6xlsi9"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "nhn",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "NHN · 게임 프로그래밍 선별",
@@ -1676,13 +1516,14 @@
       "url": "https://careers.nhn.com/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "npixel",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "엔픽셀",
@@ -1701,30 +1542,33 @@
       "url": "https://recruit.npixel.co.kr/recruit"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "five_min_lab",
       "last_detail_success": "2026-11-30T13:11:53.480226+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 2,
       "matched": 0,
       "mode": "public_api",
       "name": "5민랩 · 공식 Greenhouse 공고",
       "pages": [],
       "records_returned": 2,
       "source_class": "official_careers",
-      "status": "official_api_response_received",
+      "status": "no_relevant_openings",
       "url": "https://job-boards.greenhouse.io/5minlab"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "xlgames",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "엑스엘게임즈",
@@ -1740,14 +1584,15 @@
       "url": "https://xlgames.recruiter.co.kr/appsite/company/index"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 14,
-      "detail_verified": 6,
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 11,
+      "detail_verified": 7,
       "discovered": 16,
       "id": "kog",
       "last_detail_error": "browser_page_budget_reached",
-      "last_detail_success": "2026-12-09T00:27:39.367507+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 51,
       "matched": 2,
       "mode": "html",
       "name": "KOG · 근무지 별도 확인",
@@ -1770,13 +1615,14 @@
       "url": "https://www.kog.co.kr/recruit/info"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "devcat",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "데브캣",
@@ -1792,13 +1638,14 @@
       "url": "https://devcat.com/careers"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "supercat",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "슈퍼캣",
@@ -1817,13 +1664,14 @@
       "url": "https://apply.supercat.co.kr/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "hound13",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "하운드13 · 회사가 연결한 공고 포함",
@@ -1846,13 +1694,14 @@
       "url": "https://www.hound13.com/en"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "joycity",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "조이시티 · 공식 채용 경로 탐색",
@@ -1875,13 +1724,14 @@
       "url": "https://corp.joycity.com/ko/main"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "gravity",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "그라비티",
@@ -1897,13 +1747,14 @@
       "url": "https://www.gravity.co.kr/en/recruit/jobopening/list"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "playwith",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 2,
       "matched": 0,
       "mode": "html",
       "name": "플레이위드",
@@ -1914,21 +1765,26 @@
           "rendered": false,
           "status": "html_received",
           "url": "https://www.playwith.co.kr/Recruit"
+        },
+        {
+          "rendered": true,
+          "status": "rendered_received",
+          "url": "https://www.playwith.co.kr/Recruit"
         }
       ],
-      "render_status": "browser_page_budget_reached",
       "source_class": "official_careers",
-      "status": "no_extractable_links",
+      "status": "no_relevant_openings",
       "url": "https://www.playwith.co.kr/Recruit"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "madngine",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "매드엔진 · 채용 경로 재확인",
@@ -1953,19 +1809,20 @@
           "url": "https://recruit.madngine.com/"
         }
       ],
-      "render_status": "browser_page_budget_reached",
+      "render_status": "browser_render_incomplete",
       "source_class": "official_careers",
       "status": "no_extractable_links",
       "url": "https://www.madngine.com/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "neptune",
       "last_detail_success": null,
       "last_listing_success": "2026-11-12T12:47:30.255913+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "넵튠 · 채용 경로 재확인",
@@ -1981,13 +1838,14 @@
       "url": "https://www.neptunecompany.kr/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "thumbage",
       "last_detail_success": null,
       "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "썸에이지 · 공식 채용 경로 탐색",
@@ -2003,13 +1861,14 @@
       "url": "https://www.thumbage.co.kr/Main"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_3ddea95a6d3b",
       "last_detail_success": "2026-11-18T13:14:36.347219+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 22,
       "matched": 0,
       "mode": "html",
       "name": "111퍼센트 · 홈페이지 경로 탐색",
@@ -2022,20 +1881,21 @@
           "url": "https://111percent.career.greetinghr.com/ko/position"
         }
       ],
-      "render_status": "browser_page_budget_reached",
+      "render_status": "browser_render_incomplete",
       "source_class": "official_careers",
-      "status": "no_extractable_links",
+      "status": "no_relevant_openings",
       "url": "https://111percent.career.greetinghr.com/ko/position"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 13,
-      "detail_verified": 13,
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 10,
+      "detail_verified": 10,
       "discovered": 10,
       "id": "pearlabyss",
-      "last_detail_success": "2026-12-09T00:27:39.367507+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 7,
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 38,
+      "matched": 5,
       "mode": "html",
       "name": "펄어비스",
       "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
@@ -2058,13 +1918,14 @@
       "url": "https://www.pearlabyss.com/ko-KR/Company/Careers/List"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "nexon",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "넥슨 그룹",
@@ -2080,13 +1941,14 @@
       "url": "https://careers.nexon.com/recruit"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "nexongames",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "넥슨게임즈 · 공식 법인 필터",
@@ -2110,51 +1972,330 @@
           "url": "https://www.nexongames.co.kr/adopt/culture.php"
         }
       ],
-      "render_status": "browser_page_budget_reached",
+      "render_status": "browser_render_incomplete",
       "source_class": "official_careers",
       "status": "robots_disallowed",
       "url": "https://careers.nexon.com/recruit?corpCodes=AG"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
-      "id": "smilegate_intern",
+      "id": "neople",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
-      "name": "스마일게이트 · 공식 인턴십 안내",
+      "name": "네오플 · 공식 채용 경로",
+      "pages": [
+        {
+          "rendered": false,
+          "status": "http_403",
+          "url": "https://www.neople.co.kr/recruit"
+        }
+      ],
+      "source_class": "official_careers",
+      "status": "http_403",
+      "url": "https://www.neople.co.kr/recruit"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 0,
+      "detail_verified": 0,
+      "discovered": 0,
+      "id": "mintrocket",
+      "last_detail_success": null,
+      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "links_seen": 0,
+      "matched": 0,
+      "mode": "html",
+      "name": "민트로켓 · 공식 채용 경로",
+      "pages": [
+        {
+          "rendered": false,
+          "status": "robots_unavailable",
+          "url": "https://www.mintrock.et/en/careers/careers.php"
+        }
+      ],
+      "source_class": "official_careers",
+      "status": "robots_unavailable",
+      "url": "https://www.mintrock.et/en/careers/careers.php"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 8,
+      "detail_verified": 8,
+      "discovered": 14,
+      "id": "smilegate",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 114,
+      "matched": 3,
+      "mode": "public_api",
+      "name": "스마일게이트 그룹",
+      "pages": [],
+      "records_returned": 114,
+      "source_class": "official_careers",
+      "status": "candidates_found",
+      "url": "https://rct.smilegate.com/apply/announce"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 0,
+      "detail_verified": 0,
+      "discovered": 0,
+      "id": "nc",
+      "last_detail_success": null,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
+      "matched": 0,
+      "mode": "html",
+      "name": "NC · 그룹 채용",
       "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
       "pages": [
         {
-          "final_url": "https://rct.smilegate.com/student/internship?type=job",
+          "final_url": "https://careers.ncsoft.com/apply/list",
           "rendered": false,
           "status": "html_received",
-          "url": "https://rct.smilegate.com/student/internship?type=job"
-        },
-        {
-          "final_url": "https://rct.smilegate.com/",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://rct.smilegate.com/"
+          "url": "https://careers.ncsoft.com/apply/list"
         }
       ],
-      "render_status": "browser_render_incomplete",
-      "source_class": "official_program",
+      "source_class": "official_careers",
       "status": "no_extractable_links",
-      "url": "https://rct.smilegate.com/student/internship?type=job"
+      "url": "https://careers.ncsoft.com/apply/list"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 0,
+      "detail_verified": 0,
+      "discovered": 0,
+      "id": "shiftup",
+      "last_detail_success": null,
+      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "links_seen": 0,
+      "matched": 0,
+      "mode": "html",
+      "name": "시프트업",
+      "pages": [
+        {
+          "rendered": false,
+          "status": "robots_unavailable",
+          "url": "https://shiftup.co.kr/recruit/recruit.php"
+        }
+      ],
+      "source_class": "official_careers",
+      "status": "robots_unavailable",
+      "url": "https://shiftup.co.kr/recruit/recruit.php"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 3,
+      "detail_verified": 3,
+      "discovered": 3,
+      "id": "neowiz",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 18,
+      "matched": 0,
+      "mode": "public_api",
+      "name": "네오위즈 · ROUND8 · NOUGH Studio",
+      "pages": [],
+      "records_returned": 18,
+      "source_class": "official_careers",
+      "status": "candidates_found",
+      "url": "https://jobs.lever.co/neowiz"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 8,
+      "detail_verified": 8,
+      "discovered": 20,
+      "id": "krafton",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 69,
+      "matched": 5,
+      "mode": "public_api",
+      "name": "크래프톤 · 공식 Greenhouse 채용",
+      "pages": [],
+      "records_returned": 69,
+      "source_class": "official_careers",
+      "status": "candidates_found",
+      "url": "https://job-boards.greenhouse.io/krafton"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 3,
+      "detail_verified": 3,
+      "discovered": 3,
+      "id": "krafton_bluehole",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 15,
+      "matched": 1,
+      "mode": "public_api",
+      "name": "블루홀스튜디오 · 공식 Greenhouse",
+      "pages": [],
+      "records_returned": 15,
+      "source_class": "official_careers",
+      "status": "candidates_found",
+      "url": "https://job-boards.greenhouse.io/bluehole"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 4,
+      "detail_verified": 4,
+      "discovered": 4,
+      "id": "krafton_pubg",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 16,
+      "matched": 0,
+      "mode": "public_api",
+      "name": "펍지 · 공식 Greenhouse",
+      "pages": [],
+      "records_returned": 16,
+      "source_class": "official_careers",
+      "status": "candidates_found",
+      "url": "https://job-boards.greenhouse.io/pubgcorporation"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 1,
+      "detail_verified": 1,
+      "discovered": 1,
+      "id": "krafton_loonshot",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 16,
+      "matched": 0,
+      "mode": "public_api",
+      "name": "룬샷게임즈 · 공식 Greenhouse",
+      "pages": [],
+      "records_returned": 16,
+      "source_class": "official_careers",
+      "status": "candidates_found",
+      "url": "https://job-boards.greenhouse.io/loonshotgames"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 0,
+      "detail_verified": 0,
+      "discovered": 0,
+      "id": "krafton_omnicraft",
+      "last_detail_success": null,
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 5,
+      "matched": 0,
+      "mode": "public_api",
+      "name": "옴니크래프트 랩스 · 공식 Greenhouse",
+      "pages": [],
+      "records_returned": 5,
+      "source_class": "official_careers",
+      "status": "no_relevant_openings",
+      "url": "https://job-boards.greenhouse.io/omnicraftlabs"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 0,
+      "detail_verified": 0,
+      "discovered": 0,
+      "id": "krafton_risingwings",
+      "last_detail_success": null,
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 2,
+      "matched": 0,
+      "mode": "public_api",
+      "name": "라이징윙스 · 공식 Greenhouse",
+      "pages": [],
+      "records_returned": 2,
+      "source_class": "official_careers",
+      "status": "no_relevant_openings",
+      "url": "https://job-boards.greenhouse.io/risingwings"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 1,
+      "detail_verified": 1,
+      "discovered": 1,
+      "id": "krafton_olivetree",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 1,
+      "matched": 1,
+      "mode": "public_api",
+      "name": "올리브트리 게임즈 · 공식 Greenhouse",
+      "pages": [],
+      "records_returned": 1,
+      "source_class": "official_careers",
+      "status": "candidates_found",
+      "url": "https://job-boards.greenhouse.io/olivetreegames"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 3,
+      "detail_verified": 3,
+      "discovered": 3,
+      "id": "netmarble",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_ok": true,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 31,
+      "matched": 3,
+      "mode": "public_api",
+      "name": "넷마블 · 개발 스튜디오",
+      "pages": [],
+      "records_returned": 31,
+      "source_class": "official_careers",
+      "status": "candidates_found",
+      "url": "https://career.netmarble.com/announce"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 0,
+      "detail_verified": 0,
+      "discovered": 0,
+      "id": "webzen",
+      "last_detail_success": null,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
+      "matched": 0,
+      "mode": "html",
+      "name": "웹젠",
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://webzen.recruiter.co.kr/career/job",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://webzen.recruiter.co.kr/career/job"
+        }
+      ],
+      "source_class": "official_careers",
+      "status": "no_extractable_links",
+      "url": "https://webzen.recruiter.co.kr/career/job"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 2,
       "detail_verified": 1,
       "discovered": 2,
       "id": "nextorial",
       "last_detail_error": "robots_disallowed",
-      "last_detail_success": "2026-12-09T00:27:39.367507+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 1,
       "matched": 0,
       "mode": "html",
       "name": "넥토리얼 · 공식 프로그램",
@@ -2172,13 +2313,14 @@
       "url": "https://nexon-tutorial.com/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 1,
       "detail_verified": 1,
       "discovered": 1,
       "id": "com2us_genius",
-      "last_detail_success": "2026-12-09T00:27:39.367507+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "컴투스 GENIUS · 공식 프로그램",
@@ -2201,49 +2343,46 @@
       "url": "https://www.welcom2us.com/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 37,
-      "detail_verified": 37,
-      "discovered": 19,
-      "id": "incruit",
-      "last_detail_success": "2026-12-09T00:27:39.367507+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 8,
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 0,
+      "detail_verified": 0,
+      "discovered": 0,
+      "id": "smilegate_intern",
+      "last_detail_success": null,
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 1,
+      "matched": 0,
       "mode": "html",
-      "name": "인크루트 Incruit",
+      "name": "스마일게이트 · 공식 인턴십 안내",
       "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
       "pages": [
         {
-          "final_url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84",
+          "final_url": "https://rct.smilegate.com/student/internship?type=job",
           "rendered": false,
           "status": "html_received",
-          "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84"
+          "url": "https://rct.smilegate.com/student/internship?type=job"
         },
         {
-          "final_url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84&page=2",
+          "final_url": "https://rct.smilegate.com/",
           "rendered": false,
           "status": "html_received",
-          "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84&page=2"
-        },
-        {
-          "final_url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84&page=3",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84&page=3"
+          "url": "https://rct.smilegate.com/"
         }
       ],
-      "source_class": "job_board",
-      "status": "candidates_found",
-      "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84"
+      "render_status": "browser_render_incomplete",
+      "source_class": "official_program",
+      "status": "no_relevant_openings",
+      "url": "https://rct.smilegate.com/student/internship?type=job"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "jumpit",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "manual",
       "name": "점핏 Jumpit · 직접 확인",
@@ -2253,13 +2392,14 @@
       "url": "https://jumpit.saramin.co.kr/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "linkedin",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "authorized_only",
       "name": "LinkedIn · 허가된 연동/직접 확인",
@@ -2269,13 +2409,14 @@
       "url": "https://www.linkedin.com/jobs/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "rocketpunch",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "manual",
       "name": "로켓펀치 · 직접 확인",
@@ -2285,74 +2426,173 @@
       "url": "https://www.rocketpunch.com/jobs"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 39,
-      "detail_verified": 38,
-      "discovered": 28,
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 25,
+      "detail_verified": 24,
+      "discovered": 71,
       "id": "gamejob",
-      "last_detail_error": "browser_page_budget_reached",
-      "last_detail_success": "2026-12-09T00:27:39.367507+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 30,
+      "last_detail_error": "detail_unreadable",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 233,
+      "matched": 20,
       "mode": "html",
       "name": "게임잡 GameJob",
       "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
       "pages": [
         {
+          "final_url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1&career_stat=0,2",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1&career_stat=0,2"
+        },
+        {
+          "final_url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=2&career_stat=0,2",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=2&career_stat=0,2"
+        },
+        {
+          "final_url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=3&career_stat=0,2",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=3&career_stat=0,2"
+        },
+        {
+          "final_url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1&career=1_3",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1&career=1_3"
+        },
+        {
+          "final_url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=2&career=1_3",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=2&career=1_3"
+        },
+        {
           "final_url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=searchall",
           "rendered": false,
           "status": "html_received",
           "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=searchall"
-        },
-        {
-          "final_url": "https://www.gamejob.co.kr/Recruit/Main",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.gamejob.co.kr/Recruit/Main"
-        },
-        {
-          "final_url": "https://www.gamejob.co.kr/Recruit/joblist?divice=1&menucode=category",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.gamejob.co.kr/Recruit/joblist?divice=1&menucode=category"
         }
       ],
       "source_class": "job_board",
       "status": "candidates_found",
-      "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=searchall"
+      "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1&career_stat=0,2"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
-      "detail_attempts": 11,
-      "detail_verified": 11,
-      "discovered": 2,
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 9,
+      "detail_verified": 9,
+      "discovered": 93,
       "id": "jobkorea",
-      "last_detail_success": "2026-12-09T00:27:39.367507+09:00",
-      "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
-      "matched": 9,
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 167,
+      "matched": 6,
       "mode": "html",
       "name": "잡코리아 JobKorea",
       "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
       "pages": [
         {
-          "final_url": "https://www.jobkorea.co.kr/recruit/joblist",
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit",
           "rendered": false,
           "status": "html_received",
-          "url": "https://www.jobkorea.co.kr/recruit/joblist"
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit&careerType=1,3",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit&careerType=1,3"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit&careerType=1,3",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit&careerType=1,3"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EC%96%B8%EB%A6%AC%EC%96%BC&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EC%96%B8%EB%A6%AC%EC%96%BC&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EC%9C%A0%EB%8B%88%ED%8B%B0%20%EA%B2%8C%EC%9E%84&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EC%9C%A0%EB%8B%88%ED%8B%B0%20%EA%B2%8C%EC%9E%84&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%EC%84%9C%EB%B2%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%EC%84%9C%EB%B2%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%EA%B0%9C%EB%B0%9C&tabType=recruit&careerType=1,3",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%EA%B0%9C%EB%B0%9C&tabType=recruit&careerType=1,3"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A5%EC%8A%A8%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A5%EC%8A%A8%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A5%EC%8A%A8%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A5%EC%8A%A8%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EC%97%94%EC%94%A8%EC%86%8C%ED%94%84%ED%8A%B8%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EC%97%94%EC%94%A8%EC%86%8C%ED%94%84%ED%8A%B8%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EC%97%94%EC%94%A8%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EC%97%94%EC%94%A8%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A4%EC%98%A4%ED%94%8C%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A4%EC%98%A4%ED%94%8C%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A5%EC%8A%A8%EA%B2%8C%EC%9E%84%EC%A6%88%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EB%84%A5%EC%8A%A8%EA%B2%8C%EC%9E%84%EC%A6%88%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8&tabType=recruit"
+        },
+        {
+          "final_url": "https://www.jobkorea.co.kr/Search/?stext=%EC%97%91%EC%8A%A4%EC%97%98%EA%B2%8C%EC%9E%84%EC%A6%88&tabType=recruit",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.jobkorea.co.kr/Search/?stext=%EC%97%91%EC%8A%A4%EC%97%98%EA%B2%8C%EC%9E%84%EC%A6%88&tabType=recruit"
         }
       ],
       "source_class": "job_board",
       "status": "candidates_found",
-      "url": "https://www.jobkorea.co.kr/recruit/joblist"
+      "url": "https://www.jobkorea.co.kr/Search/?stext=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8&tabType=recruit"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "saramin",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "api",
       "name": "사람인 Saramin · 승인 API",
@@ -2362,13 +2602,14 @@
       "url": "https://oapi.saramin.co.kr/guide/job-search"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "indeed",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "authorized_only",
       "name": "Indeed Korea · 허가된 연동/직접 확인",
@@ -2378,161 +2619,243 @@
       "url": "https://kr.indeed.com/jobs?q=Unreal+game+developer&l=South+Korea"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "wanted",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-07T13:14:40.510253+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "원티드 Wanted",
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
       "pages": [
         {
+          "final_url": "https://www.wanted.co.kr/wdlist",
           "rendered": false,
-          "status": "http_403",
+          "status": "html_received",
           "url": "https://www.wanted.co.kr/wdlist"
         }
       ],
+      "render_status": "browser_render_incomplete",
       "source_class": "job_board",
-      "status": "http_403",
+      "status": "no_extractable_links",
       "url": "https://www.wanted.co.kr/wdlist"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
-      "detail_attempts": 0,
-      "detail_verified": 0,
-      "discovered": 0,
-      "id": "studio_809a31c7ffc2",
-      "last_detail_success": null,
-      "last_listing_success": null,
-      "matched": 0,
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 48,
+      "detail_verified": 48,
+      "discovered": 5,
+      "id": "incruit",
+      "last_detail_success": "2026-12-09T12:49:15.336977+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 33,
+      "matched": 45,
       "mode": "html",
-      "name": "넥써쓰 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
-      "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
-      "url": "https://www.to.nexus/"
+      "name": "인크루트 Incruit",
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8"
+        },
+        {
+          "final_url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84%20%ED%81%B4%EB%9D%BC%EC%9D%B4%EC%96%B8%ED%8A%B8"
+        },
+        {
+          "final_url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EC%96%B8%EB%A6%AC%EC%96%BC",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EC%96%B8%EB%A6%AC%EC%96%BC"
+        },
+        {
+          "final_url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EC%9C%A0%EB%8B%88%ED%8B%B0%20%EA%B2%8C%EC%9E%84",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EC%9C%A0%EB%8B%88%ED%8B%B0%20%EA%B2%8C%EC%9E%84"
+        }
+      ],
+      "source_class": "job_board",
+      "status": "candidates_found",
+      "url": "https://job.incruit.com/jobdb_list/searchjob.asp?col=all&kw=%EA%B2%8C%EC%9E%84%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_9e1f576c1c5d",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 1,
       "matched": 0,
       "mode": "html",
       "name": "넷마블몬스터 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://www.netmarble.net/",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.netmarble.net/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_relevant_openings",
       "url": "https://www.netmarble.net/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_66ce29635bd4",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "다날게임즈 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "pages": [
+        {
+          "rendered": false,
+          "status": "network_error",
+          "url": "https://www.danal.co.kr/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "network_error",
       "url": "https://www.danal.co.kr/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_ac3ef1d5f8cb",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "드래곤플라이 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://www.dragonflygame.com/",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.dragonflygame.com/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_extractable_links",
       "url": "https://www.dragonflygame.com/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_4ddcd3405c54",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "드림에이지 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://www.drimage.com/",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.drimage.com/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_extractable_links",
       "url": "https://www.drimage.com/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_6cc601e3c005",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "라이엇게임즈코리아 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://www.riotgames.com/ko",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.riotgames.com/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_extractable_links",
       "url": "https://www.riotgames.com/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_3b9a2c482193",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "라인게임즈 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://www.line.games/company",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.line.games/company/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_extractable_links",
       "url": "https://www.line.games/company/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_e4a28cbc35d3",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "레드브릭 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "pages": [
+        {
+          "rendered": false,
+          "status": "network_error",
+          "url": "https://www.redbrick.space/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "network_error",
       "url": "https://www.redbrick.space/"
     },
     {
@@ -2543,6 +2866,7 @@
       "id": "studio_4bb746a35c74",
       "last_detail_success": null,
       "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "링크드 · 홈페이지 경로 탐색",
@@ -2560,6 +2884,7 @@
       "id": "studio_fa3a4df2f49d",
       "last_detail_success": null,
       "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "무브인터렉티브 · 홈페이지 경로 탐색",
@@ -2577,6 +2902,7 @@
       "id": "studio_e943db4b249c",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "블리자드엔터테인먼트코리아 · 홈페이지 경로 탐색",
@@ -2594,6 +2920,7 @@
       "id": "studio_fa4f8647ea82",
       "last_detail_success": null,
       "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "소프톤엔터테인먼트 · 홈페이지 경로 탐색",
@@ -2611,6 +2938,7 @@
       "id": "studio_65472b8b7221",
       "last_detail_success": null,
       "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "소프트젠 · 홈페이지 경로 탐색",
@@ -2628,27 +2956,14 @@
       "id": "studio_68f64daed563",
       "last_detail_success": null,
       "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "스타코링크 · 홈페이지 경로 탐색",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://www.stacolink.com/",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.stacolink.com/"
-        },
-        {
-          "final_url": "https://www.stacolink.com/s5/s5_1.php",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.stacolink.com/s5/s5_1.php"
-        }
-      ],
-      "render_status": "browser_page_budget_reached",
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "no_extractable_links",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.stacolink.com/"
     },
     {
@@ -2659,18 +2974,14 @@
       "id": "studio_bea3507a76b4",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "애닉/베스파 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "network_error",
-          "url": "https://www.vespainc.com/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "network_error",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.vespainc.com/"
     },
     {
@@ -2682,27 +2993,14 @@
       "last_detail_error": "http_500",
       "last_detail_success": "2026-11-12T21:38:39.207625+09:00",
       "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "액토즈소프트 · 홈페이지 경로 탐색",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://www.actoz.com/",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.actoz.com/"
-        },
-        {
-          "final_url": "https://www.actoz.com/recruit/careers",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.actoz.com/recruit/careers"
-        }
-      ],
-      "render_status": "browser_page_budget_reached",
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "no_extractable_links",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.actoz.com/"
     },
     {
@@ -2713,21 +3011,14 @@
       "id": "studio_da27350262da",
       "last_detail_success": null,
       "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "앵커노드 · 홈페이지 경로 탐색",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://www.anchornode.io/",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.anchornode.io/"
-        }
-      ],
-      "render_status": "browser_page_budget_reached",
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "no_extractable_links",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.anchornode.io/"
     },
     {
@@ -2738,18 +3029,14 @@
       "id": "studio_82435798e40c",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "어썸코드 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "network_error",
-          "url": "https://www.awesomecode.co.kr/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "network_error",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.awesomecode.co.kr/"
     },
     {
@@ -2760,18 +3047,14 @@
       "id": "studio_da9b1fd3b0d9",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "에픽게임즈코리아 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "robots_unavailable",
-          "url": "https://www.epicgames.com/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "robots_unavailable",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.epicgames.com/"
     },
     {
@@ -2782,27 +3065,14 @@
       "id": "studio_670e4b85a4da",
       "last_detail_success": null,
       "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "엔엑스쓰리게임즈 · 홈페이지 경로 탐색",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://www.nx3games.com/",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.nx3games.com/"
-        },
-        {
-          "final_url": "https://www.nx3games.com/Talent",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.nx3games.com/Talent"
-        }
-      ],
-      "render_status": "browser_page_budget_reached",
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "no_extractable_links",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.nx3games.com/"
     },
     {
@@ -2813,18 +3083,14 @@
       "id": "studio_ae47536ec543",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "엠게임 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "robots_disallowed",
-          "url": "https://www.mgame.com/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "robots_disallowed",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.mgame.com/"
     },
     {
@@ -2835,18 +3101,14 @@
       "id": "studio_b62db0b43117",
       "last_detail_success": null,
       "last_listing_success": "2026-12-07T13:14:40.510253+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "워게이밍코리아 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "robots_unavailable",
-          "url": "https://worldoftanks.asia/ko/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "robots_unavailable",
+      "status": "scheduled_rotation_skip",
       "url": "https://worldoftanks.asia/ko/"
     },
     {
@@ -2857,18 +3119,14 @@
       "id": "studio_95d4c4b8a147",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "웹젠온네트 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "robots_unavailable",
-          "url": "https://www.onnet.co.kr/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "robots_unavailable",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.onnet.co.kr/"
     },
     {
@@ -2879,27 +3137,14 @@
       "id": "studio_afeaf38ec2e0",
       "last_detail_success": null,
       "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "위메이드맥스 · 홈페이지 경로 탐색",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://www.wemademax.com/",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.wemademax.com/"
-        },
-        {
-          "final_url": "https://www.wemademax.com/wemademax_recruit_jobs",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.wemademax.com/wemademax_recruit_jobs"
-        }
-      ],
-      "render_status": "browser_page_budget_reached",
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "no_extractable_links",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.wemademax.com/"
     },
     {
@@ -2910,21 +3155,14 @@
       "id": "studio_0156d6c0c2af",
       "last_detail_success": null,
       "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "이스트게임즈 · 홈페이지 경로 탐색",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://estgames.co.kr/company/",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://estgames.co.kr/company/"
-        }
-      ],
-      "render_status": "browser_page_budget_reached",
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "no_extractable_links",
+      "status": "scheduled_rotation_skip",
       "url": "https://estgames.co.kr/company/"
     },
     {
@@ -2935,27 +3173,14 @@
       "id": "studio_f13f1acb8aee",
       "last_detail_success": null,
       "last_listing_success": "2026-12-09T00:27:39.367507+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "이엔피게임즈 · 홈페이지 경로 탐색",
-      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
-      "pages": [
-        {
-          "final_url": "https://www.enpgames.co.kr/",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.enpgames.co.kr/"
-        },
-        {
-          "final_url": "https://www.enpgames.co.kr/recruit/recruit_welfare.html",
-          "rendered": false,
-          "status": "html_received",
-          "url": "https://www.enpgames.co.kr/recruit/recruit_welfare.html"
-        }
-      ],
-      "render_status": "browser_page_budget_reached",
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "no_extractable_links",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.enpgames.co.kr/"
     },
     {
@@ -2966,18 +3191,14 @@
       "id": "studio_f02a2b9c8d24",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "잼팟 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "robots_unavailable",
-          "url": "https://www.zempot.com/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "robots_unavailable",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.zempot.com/"
     },
     {
@@ -2988,18 +3209,14 @@
       "id": "studio_bbce097fd7a6",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "창유닷컴코리아 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "network_error",
-          "url": "https://www.cyougame.kr/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "network_error",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.cyougame.kr/"
     },
     {
@@ -3010,18 +3227,14 @@
       "id": "studio_e6a791eef42c",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "컴투스홀딩스 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "robots_unavailable",
-          "url": "https://com2us.com/holdings"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "robots_unavailable",
+      "status": "scheduled_rotation_skip",
       "url": "https://com2us.com/holdings"
     },
     {
@@ -3032,18 +3245,14 @@
       "id": "studio_c3af972fec56",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "텐센트코리아 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "network_error",
-          "url": "https://www.tencent.co.kr/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "network_error",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.tencent.co.kr/"
     },
     {
@@ -3054,198 +3263,288 @@
       "id": "studio_d05673dd9156",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "투빗 · 홈페이지 경로 탐색",
-      "pages": [
-        {
-          "rendered": false,
-          "status": "network_error",
-          "url": "https://www.tobeitcorp.com/"
-        }
-      ],
+      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
+      "pages": [],
       "source_class": "corporate_discovery",
-      "status": "network_error",
+      "status": "scheduled_rotation_skip",
       "url": "https://www.tobeitcorp.com/"
     },
     {
-      "checked_at": "2026-12-07T13:14:40.510253+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_ae0e33c874c5",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-07T13:14:40.510253+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 2,
       "matched": 0,
       "mode": "html",
       "name": "한빛소프트 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://www.hanbitsoft.co.kr/",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.hanbitsoft.co.kr/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_relevant_openings",
       "url": "https://www.hanbitsoft.co.kr/"
     },
     {
-      "checked_at": "2026-12-07T13:14:40.510253+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_0fbded68fe48",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "해긴 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "pages": [
+        {
+          "rendered": false,
+          "status": "robots_unavailable",
+          "url": "https://www.haegin.kr/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "robots_unavailable",
       "url": "https://www.haegin.kr/"
     },
     {
-      "checked_at": "2026-12-07T13:14:40.510253+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_9d9320fe457c",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "CCP Games · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "pages": [
+        {
+          "rendered": false,
+          "status": "robots_unavailable",
+          "url": "https://www.ccpgames.com/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "robots_unavailable",
       "url": "https://www.ccpgames.com/"
     },
     {
-      "checked_at": "2026-12-07T13:14:40.510253+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_b93caf95c99a",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-07T13:14:40.510253+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "HAEON STUDIO · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://www.haeon.io/",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.haeon.io/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_extractable_links",
       "url": "https://www.haeon.io/"
     },
     {
-      "checked_at": "2026-12-07T13:14:40.510253+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_f6dff0c4e611",
       "last_detail_success": null,
       "last_listing_success": "2026-12-06T12:55:03.612324+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "JUNEiNTER · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "pages": [
+        {
+          "rendered": false,
+          "status": "network_error",
+          "url": "https://portal.juneinter.com/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "network_error",
       "url": "https://portal.juneinter.com/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_77d29422b6a5",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "RING GAMES · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "pages": [
+        {
+          "rendered": false,
+          "status": "network_error",
+          "url": "https://www.ringgames.com/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "network_error",
       "url": "https://www.ringgames.com/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_c8df525c39c8",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "Yeop Studio · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://yeopstudio.my.canva.site/",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://yeopstudio.my.canva.site/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_extractable_links",
       "url": "https://yeopstudio.my.canva.site/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_141878b893ff",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "나딕게임즈 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "pages": [
+        {
+          "rendered": false,
+          "status": "network_error",
+          "url": "https://www.naddic.com/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "network_error",
       "url": "https://www.naddic.com/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_62f7ca91484d",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "네시삼십삼분 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://www.433.co.kr/",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.433.co.kr/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_extractable_links",
       "url": "https://www.433.co.kr/"
     },
     {
-      "checked_at": "2026-12-08T09:29:15.556474+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "studio_6847457fcf5b",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-08T09:29:15.556474+09:00",
+      "last_listing_success": "2026-12-09T12:49:15.336977+09:00",
+      "links_seen": 0,
       "matched": 0,
       "mode": "html",
       "name": "네오게임즈 · 홈페이지 경로 탐색",
-      "note": "Listed for broad discovery; scheduled for another rotation. NOT checked on this run.",
-      "pages": [],
+      "note": "Bounded public-root/portal/detail discovery; not full-site coverage. Zero links does not establish zero vacancies.",
+      "pages": [
+        {
+          "final_url": "https://www.neogames.co.kr/main.html.ko.php",
+          "rendered": false,
+          "status": "html_received",
+          "url": "https://www.neogames.co.kr/"
+        }
+      ],
       "source_class": "corporate_discovery",
-      "status": "scheduled_rotation_skip",
+      "status": "no_extractable_links",
       "url": "https://www.neogames.co.kr/"
     },
     {
-      "checked_at": "2026-12-09T00:27:39.367507+09:00",
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
+      "detail_attempts": 0,
+      "detail_verified": 0,
+      "discovered": 0,
+      "id": "studio_809a31c7ffc2",
+      "last_detail_success": null,
+      "last_listing_success": null,
+      "links_seen": 0,
+      "matched": 0,
+      "mode": "html",
+      "name": "넥써쓰 · 홈페이지 경로 탐색",
+      "pages": [
+        {
+          "rendered": false,
+          "status": "robots_unavailable",
+          "url": "https://www.to.nexus/"
+        }
+      ],
+      "source_class": "corporate_discovery",
+      "status": "robots_unavailable",
+      "url": "https://www.to.nexus/"
+    },
+    {
+      "checked_at": "2026-12-09T12:49:15.336977+09:00",
       "detail_attempts": 0,
       "detail_verified": 0,
       "discovered": 0,
       "id": "naver",
       "last_detail_success": null,
       "last_listing_success": null,
+      "links_seen": 0,
       "matched": 0,
       "mode": "api",
       "name": "네이버 웹문서 API · 발견만",
@@ -3256,7 +3555,7 @@
     }
   ],
   "unverified_candidates": [],
-  "verified_detail_records": 107,
+  "verified_detail_records": 131,
   "version": 4,
   "warning": "Broadened rotating discovery, NOT exhaustive market coverage. Only successful listing/detail checks count; check source failures."
 }

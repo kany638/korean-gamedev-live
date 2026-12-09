@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 import yaml
 from .collector import Lead, crawl_lists, configure_domains, source_host_allowed
 from .transport import PublicHTTP, FetchError, authorization_only
-from .classifier import analyze, CLASSIFIER_VERSION, register_game_companies, role_class, title_experience, tier_for, SENIOR, OTHER_ROLE, OTHER_ROLE_V51, PROGRAMMER, DEV_PHRASE, GENERAL_BOARDS, GAME, TRAINING, known_game_company, _company_key, page_company
+from .classifier import analyze, CLASSIFIER_VERSION, register_game_companies, role_class, title_experience, tier_for, SENIOR, OTHER_ROLE, OTHER_ROLE_V51, PROGRAMMER, DEV_PHRASE, GENERAL_BOARDS, GAME, TRAINING, known_game_company, _company_key, page_company, explicit_programming
 from .collector import jobkorea_canonical
 from .calendar_feed import make_ics
 from .browser import PublicRenderer
@@ -72,7 +72,7 @@ def title_out_of_scope(title,source='',company='',typ=''):
     has_role=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
     if SENIOR.search(title): return 'senior_title'
     if TRAINING.search(title): return 'training_not_job'
-    if (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not has_role: return 'non_programming_role'
+    if (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not explicit_programming(title): return 'non_programming_role'
     if has_role and role_class(title) is None: return 'non_programming_role'
     if ti['low'] is not None and ti['low']>3 and not (ti['entry'] or ti['none'] or ti['mixed']): return 'experience_over_3'
     if typ=='program' and source in GENERAL_BOARDS and not (GAME.search(title+' '+company) or known_game_company(company)):
@@ -266,7 +266,9 @@ def scan(config,state,now,http=None,env=None,renderer=None):
         if reason:
             state['rejected'][url]={'last_attempt':now.isoformat(),'reason':'title_'+reason}
             backlog.pop(url,None); del current[url]; title_rejected.add(url); title_filtered[reason]+=1
-    authoritative={s['id'] for s in config['sources'] if s.get('authoritative_list') or s.get('kind') in ('lever',)}
+    # A Greenhouse board or Lever site lists every job of that employer, so a
+    # posting missing from a list that was read successfully has been removed.
+    authoritative={s['id'] for s in config['sources'] if s.get('authoritative_list') or s.get('kind') in ('lever','greenhouse')}
     # An empty list may be an outage, not a hiring freeze: only a non-empty complete list can close postings.
     listed_ok={h['id'] for h in health if h.get('last_listing_ok') and h.get('links_seen',0)>0}
     seen_urls={lead.url for lead in leads}
@@ -356,7 +358,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
             if h: h['last_detail_error']=code
             if prev:
                 prev.update(last_attempt=now.isoformat(),last_error=code)
-                if code in ('http_404','http_410') and prev.get('status')!='closed':
+                if code in ('http_404','http_410','public_api_http_404','public_api_http_410') and prev.get('status')!='closed':
                     prev['not_found_count']=prev.get('not_found_count',0)+1
                     if prev['not_found_count']>=2:
                         prev.update(status='closed',closed_at=now.isoformat(),updated_at=now.isoformat(),revision=prev.get('revision',0)+1)

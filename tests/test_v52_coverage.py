@@ -168,3 +168,39 @@ def test_closed_posting_gets_its_company_without_resetting_closed_at():
     http2 = FakeHTTP({src['url']: '<table></table>'})
     scan({'sources': [src], 'max_details_per_scan': 5}, state, NOW + timedelta(hours=6), http2, env={})
     assert url not in http2.calls
+
+
+@pytest.mark.parametrize('title,reason', [
+    ('[DRIMAGE-K스튜디오] 게임 개발 PM(MMORPG)', 'non_programming_role'),
+    ('게임 개발 기획자 모집', 'non_programming_role'),
+    ('[넥슨게임즈] 기획, 프로그래밍, 아트 전분야, PM 모집', None),
+    ('[넥슨] 게임 개발 전 분야 모집 (게임기획/게임프로그래밍/게임아트)', None),
+    ('플래닛게임즈 게임 개발 풀스택 부문 신입, 경력직 채용', None),
+])
+def test_generic_game_development_does_not_outweigh_a_non_programming_role(title, reason):
+    assert title_out_of_scope(title) == reason
+
+
+def test_job_removed_from_a_greenhouse_board_is_closed():
+    import yaml, copy
+    from pathlib import Path
+    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / 'config.yaml').read_text())
+    s = copy.deepcopy(next(x for x in cfg['sources'] if x['id'] == 'krafton_bluehole'))
+    def row(i, title):
+        return {'id': i, 'title': title, 'absolute_url': f'https://job-boards.greenhouse.io/bluehole/jobs/{i}',
+                'content': '<p>게임 개발</p><p>경력: 신입</p><p>게임 서버 프로그래밍</p><p>근무지역: 서울</p>',
+                'location': {'name': '서울'}, 'updated_at': '2026-12-01T00:00:00Z'}
+    class GH:
+        requests_made = 0
+        def __init__(self, rows): self.rows = rows
+        def greenhouse_json(self, board, jobid=None):
+            self.requests_made += 1
+            if jobid is None: return {'jobs': self.rows}
+            return next(r for r in self.rows if str(r['id']) == str(jobid))
+    a, b = row(8511473002, '[Bluehole Studio] 서버 개발자 - Project V'), row(8511473003, '[Bluehole Studio] 클라이언트 프로그래머')
+    state, _ = scan({'sources': [s]}, {'jobs': {}}, NOW, GH([a, b]), env={})
+    url = a['absolute_url']
+    assert state['jobs'][url]['status'] == 'open'
+    state, _ = scan({'sources': [s]}, state, NOW + timedelta(hours=5), GH([b]), env={})
+    assert state['jobs'][url]['status'] == 'closed' and state['jobs'][url]['last_error'] == 'removed_from_official_list'
+    assert state['jobs'][b['absolute_url']]['status'] == 'open'

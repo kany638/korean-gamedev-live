@@ -22,7 +22,7 @@ PROGRAM=re.compile(r'인턴십|인턴|공채|채용연계|넥토리얼|NexTorial
 TRAINING=re.compile(r'국비|아카데미|교육생|부트캠프|강사|튜터|교육과정',re.I)
 FULLDATE=r'(20\d{2})\s*(?:[./-]|년\s*)\s*(\d{1,2})\s*(?:[./-]|월\s*)\s*(\d{1,2})(?:일)?'
 DATE_RE=re.compile(FULLDATE)
-CLASSIFIER_VERSION=6
+CLASSIFIER_VERSION=7
 # Art/content titles that slipped through V5 (animation, 2D/3D character art,
 # "game art AI" internships, stylists, creators, UX research). A title that also
 # names programming work (e.g. "애니메이션 프로그래머") is still kept.
@@ -45,6 +45,18 @@ ADJACENT_STRONG=re.compile(r'데이터|(?<![A-Za-z])data(?![A-Za-z])|웹|(?<![A-
 GENERAL_BOARDS={'incruit','jobkorea','saramin','wanted','jumpit','indeed','linkedin','rocketpunch'}
 GAME_CONTEXT=re.compile(r'게임\s*(?:개발|프로그래|클라이언트|서버|엔진|회사|스튜디오|퍼블리|타이틀|프로젝트|콘텐츠|컨텐츠)|언리얼|unreal\s*engine|유니티|unity\s*(?:engine|엔진)|game\s*(?:development|studio|engine|programm)|MMORPG|RPG',re.I)
 FILTER_CHIPS=re.compile(r'(?:신입|경력[ \t]*무관|경력)(?:(?:[ \t]*[·ㆍ/,|][ \t]*|[ \t]+)(?:신입|경력[ \t]*무관|경력)){2,}')
+
+
+GENERIC_GAME_DEV=re.compile(r'(?:게임|game)\s*(?:개발|development)',re.I)
+
+
+def explicit_programming(title):
+    """Programming named by role (프로그래머/개발자/엔지니어/TA …) or by a specific
+    phrase (클라이언트 개발, 서버 개발 …). The generic "게임 개발" alone does not
+    count, so "게임 개발 PM" is not taken for a programming job."""
+    title=title or ''
+    if PROGRAMMER.search(title): return True
+    return bool(DEV_PHRASE.search(GENERIC_GAME_DEV.sub(' ',title)))
 
 
 KNOWN_GAME_COMPANIES=set()
@@ -441,7 +453,7 @@ def analyze(lead:Lead,html:str|None,asof:date):
     if SENIOR.search(title): return None,'senior_title'
     has_programmer=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
     # Unreal artist/QA != Unreal programmer. Include QA automation only as secondary.
-    if (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not has_programmer:
+    if (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not explicit_programming(title):
         return None,'non_programming_role'
     category=(lead.metadata.get('_list_hints') or {}).get('category','')
     if category and re.search(r'기획|그래픽|아트|사운드|(?<![A-Za-z])QA(?![A-Za-z])|사업|마케팅|경영|재무|회계|인사|지원|매니지먼트|운영',category) and not STRONG_PROGRAMMING.search(title):

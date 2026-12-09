@@ -90,3 +90,5 @@ for a detail check, most of them copies of the same JobKorea posting.
 | A removed GameJob posting ("존재하지 않는 공고…" script alert) stayed on the calendar as "재확인" | Treated as closed | `classifier.GONE_PAGE` |
 | Netmarble's security job appeared twice ("[넷마블] 게임보안 개발자 모집" vs "게임 보안 개발자 모집") | A leading bracket that repeats the company is ignored when merging | `monitor._title_key` |
 | Closed GameJob postings kept "회사 원문 확인" | Each gets one look at its page to read the employer; its closing date is not reset | `monitor.choose_queue`, `monitor.scan` |
+| A job removed from a Greenhouse board (e.g. Bluehole "서버 개발자 - Project V") stayed open: the not-found code was never matched | Greenhouse boards count as complete lists, so a job missing from a board that was read is closed; the API's 404 also counts as not found | `monitor.scan` |
+| "게임 개발 PM" was taken for a programming job because of the generic phrase "게임 개발" | A non-programming role word wins unless programming is named explicitly (프로그래밍, 개발자, 클라이언트 개발 …); `CLASSIFIER_VERSION` 7 re-applies the title rules | `classifier.explicit_programming` |

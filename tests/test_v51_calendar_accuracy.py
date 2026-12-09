@@ -153,6 +153,37 @@ def test_open_copy_beats_closed_repost_and_spacing_is_ignored():
     assert [j['url'] for j in out] == ['new']
 
 
+def test_short_title_merges_when_company_is_exactly_the_same():
+    a = _job('a', title='[부산] 게임 서버 프로그래머', company='㈜마상소프트', dl='2026-12-30')
+    b = _job('b', title='[부산] 게임 서버 프로그래머', company='마상소프트', dl='2026-12-30')
+    old = _job('o', title='DevOps 엔지니어', company='㈜위메이드', status='closed')
+    new = _job('n', title='DevOps 엔지니어', company='㈜위메이드', dl='2026-12-15')
+    out = merge_duplicates([a, b, old, new], NOW)
+    assert sorted(j['url'] for j in out) == ['a', 'n']
+
+
+def _jobkorea(text, valid_through):
+    return ('<html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"JobPosting",'
+            f'"title":"[빈딕투스: 디파잉 페이트] 서버 프로그래머","validThrough":"{valid_through}",'
+            '"hiringOrganization":{"name":"㈜넥슨"}}</script></head><body><main><h1>[빈딕투스: 디파잉 페이트] 서버 프로그래머</h1>'
+            '<p>경력<br>경력무관</p><p>근무지역<br>경기 > 성남시</p><section>게임 개발</section></main>'
+            f'<div>접수기간 · 방법 시작일 2026.11.02(월) {text}</div></body></html>')
+
+
+def test_jobkorea_rolling_posting_ignores_placeholder_valid_through():
+    lead = Lead('[빈딕투스: 디파잉 페이트] 서버 프로그래머', 'https://www.jobkorea.co.kr/Recruit/GI_Read/50280920',
+                '㈜넥슨', 'jobkorea', {})
+    job, reason = analyze(lead, _jobkorea('마감일 상시채용', '2027-11-01T15:00'), TODAY)
+    assert reason == 'matched' and job['deadline'] is None and job['until_filled'] is True
+
+
+def test_jobkorea_real_valid_through_is_kept():
+    lead = Lead('[빈딕투스: 디파잉 페이트] 서버 프로그래머', 'https://www.jobkorea.co.kr/Recruit/GI_Read/50280921',
+                '㈜넥슨', 'jobkorea', {})
+    job, reason = analyze(lead, _jobkorea('', '2026-12-31T23:59'), TODAY)
+    assert reason == 'matched' and job['deadline'] == '2026-12-31'
+
+
 def test_different_jobs_are_not_merged():
     jobs = [_job('a', title='서버 프로그래머', company='넥슨'),
             _job('b', title='서버 프로그래머', company='엔씨'),

@@ -341,6 +341,11 @@ def extract_posting(html):
     return raw[:30000],title,structured
 
 
+# JobKorea states "마감일 상시채용" on the page while its JobPosting data carries a
+# placeholder validThrough about a year out; that date is not a deadline.
+ROLLING_ON_PAGE=re.compile(r'마감일\s*(?:상시\s*채용|채용\s*시\s*마감)')
+
+
 CLOSED_NOTICE=re.compile(r'채용이\s*마감|접수가\s*종료|모집이\s*종료|마감\s*되었습니다|no longer accepting applications|position has been filled',re.I)
 # Whole-page banners a job board puts on a closed posting. Incruit shows
 # "스크랩 마감된 공고 / 본 채용정보는 마감 되었습니다" beside the title, and
@@ -458,6 +463,8 @@ def analyze(lead:Lead,html:str|None,asof:date):
     grad,eligible=graduate_eligibility(raw,is_intern)
     if not eligible: return None,'students_only'
     close=deadline(raw,structured)
+    if close['deadline_basis']=='공고 JobPosting.validThrough' and html and ROLLING_ON_PAGE.search(re.sub(r'\s+',' ',BeautifulSoup(html,'html.parser').get_text(' '))):
+        close={'deadline':None,'deadline_at':None,'deadline_basis':'공고 원문: 상시채용/채용시 마감 · JobPosting 날짜는 자리표시값','until_filled':True}
     if lead.metadata.get('_discovery_kind')=='dated_program_page' and not close['deadline']:
         return None,'program_dates_unconfirmed'
     if close['deadline'] and close['deadline']<asof.isoformat():

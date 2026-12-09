@@ -67,6 +67,8 @@ three times, and some art internships and company names were wrong.
 | Animation, 2D/3D character, game-art-AI internships, stylist/creator/UX research titles | Excluded unless the title also names programming work | `classifier.OTHER_ROLE_V51` |
 | "회사 원문 확인" instead of the company | Read the company from GameJob's company box | `classifier.page_company` |
 | Closing times dropped ("11시 00분", Incruit "마감 2027.01.03 (일) 23:59") | Parsed into an exact time; the event shows at that time | `classifier.deadline` |
+| JobKorea "마감일 상시채용" posting shown with a fake deadline a year out (its JobPosting data carries a placeholder validThrough) | The page's own "상시채용/채용시 마감" wins over validThrough | `classifier.ROLLING_ON_PAGE` |
+| Same short title at the same company (e.g. "[부산] 게임 서버 프로그래머") not merged | Exact company match merges any title of 4+ characters; similar names still need 12+ | `monitor.merge_duplicates` |
 
 `CLASSIFIER_VERSION` is 6, so the first V5.1 run re-applies the title rules to stored
 postings and queues all of them for a fresh detail check.

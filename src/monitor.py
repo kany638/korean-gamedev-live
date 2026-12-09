@@ -332,16 +332,19 @@ def _title_key(title):
 
 
 def _same_company(a,b):
+    """'exact', 'similar' (one name contains the other, e.g. 넷마블/넷마블컴퍼니) or None."""
     a,b=_company_key(a),_company_key(b)
-    if not a or not b or '회사원문확인' in (a,b): return False
-    return a==b or (min(len(a),len(b))>=2 and (a in b or b in a))
+    if not a or not b or '회사원문확인' in (a,b): return None
+    if a==b: return 'exact'
+    return 'similar' if min(len(a),len(b))>=2 and (a in b or b in a) else None
 
 
 def merge_duplicates(jobs,now):
     """One event per job. The same posting listed on several boards, or re-posted
     under a new URL, is merged: the open, verified copy with the soonest real
-    deadline wins and the other links go in its notice. Short generic titles
-    ("서버 프로그래머") are never merged, so different jobs are not folded together."""
+    deadline wins and the other links go in its notice. When the company names
+    only resemble each other (넷마블/넷마블컴퍼니), short generic titles
+    ("서버 프로그래머") are not merged, so different employers' jobs stay apart."""
     today=now.date().isoformat()
     def rank(j):
         dl=j.get('deadline')
@@ -352,7 +355,8 @@ def merge_duplicates(jobs,now):
     for j in jobs:
         key=_title_key(j.get('title'))
         for g in groups:
-            if len(key)>=12 and g['key']==key and _same_company(g['jobs'][0].get('company'),j.get('company')):
+            same=_same_company(g['jobs'][0].get('company'),j.get('company')) if g['key']==key else None
+            if (same=='exact' and len(key)>=4) or (same=='similar' and len(key)>=12):
                 g['jobs'].append(j); break
         else:
             groups.append({'key':key,'jobs':[j]})

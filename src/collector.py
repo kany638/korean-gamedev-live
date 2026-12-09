@@ -423,10 +423,32 @@ def json_list_records(data, source):
             if fields.get(key) and row.get(fields[key]):
                 hints[key] = str(row[fields[key]])[:80]
         end = str(row.get(fields.get('deadline', ''), '') or '')
-        if re.fullmatch(r'20\d{6}', end):
-            hints['deadline'] = f'{end[:4]}-{end[4:6]}-{end[6:]}'
+        unlimited = fields.get('unlimited') and str(row.get(fields['unlimited'], '')).lower() in ('true', 'y', '1')
+        m = re.match(r'(20\d{2})-?(\d{2})-?(\d{2})', end)
+        if m and not unlimited:
+            hints['deadline'] = f'{m[1]}-{m[2]}-{m[3]}'
         company = str(row.get(fields.get('company', ''), '') or source.get('company', '회사 원문 확인'))
-        found.append(Lead(title[:180], url, company[:90], source['id'], {'_list_hints': hints}))
+        meta = {'_list_hints': hints}
+        if api.get('detail') == 'list_only':
+            # Detail pages are script-only; the employer's own list is the record.
+            meta['_trusted_adapter'] = 'official_list_api'
+        found.append(Lead(title[:180], url, company[:90], source['id'], meta))
+    return found
+
+
+def lever_records(data, source):
+    if not isinstance(data, list):
+        raise FetchError('official_api_schema_changed')
+    found = []
+    for row in data[:1000]:
+        if not isinstance(row, dict):
+            continue
+        title = clean_text(str(row.get('text', '')))
+        url = normalized_url(str(row.get('hostedUrl', '')))
+        if not url or not candidate_title(title) or not source_host_allowed(url, source):
+            continue
+        found.append(Lead(title[:180], url, source.get('company', '회사 원문 확인'), source['id'],
+                          {'_trusted_adapter': 'lever_public_api', 'record': row, 'site': source['lever_site']}))
     return found
 
 
@@ -510,11 +532,24 @@ def crawl_lists(config: dict,http,env=None,renderer=None,run_index=0):
             except FetchError as e: h['status']=e.code
             except Exception: h['status']='official_api_schema_error'
             continue
+        if mode=='public_api' and s.get('kind')=='lever':
+            try:
+                data=http.lever_json(s['lever_site'])
+                h['links_seen']=len(data) if isinstance(data,list) else 0
+                store(lever_records(data,s),h)
+                h.update(status='candidates_found' if h['discovered'] else 'no_relevant_openings' if h['links_seen'] else 'official_api_empty',
+                         records_returned=h['links_seen'])
+                h['last_listing_ok']=True
+            except FetchError as e: h['status']=e.code
+            except Exception: h['status']='official_api_schema_error'
+            continue
         if mode=='public_api' and s.get('kind')=='greenhouse':
             try:
                 data=http.greenhouse_json(s['board_token'])
                 store(greenhouse_records(data,s),h)
-                h.update(status='official_api_response_received',records_returned=len(data['jobs']))
+                h['links_seen']=len(data['jobs'])
+                h.update(status='candidates_found' if h['discovered'] else 'no_relevant_openings' if data['jobs'] else 'official_api_empty',records_returned=len(data['jobs']))
+                h['last_listing_ok']=True
             except FetchError as e: h['status']=e.code
             except Exception: h['status']='official_api_schema_error'
             continue

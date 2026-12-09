@@ -26,7 +26,7 @@ def main():
         page.wait_for_function("document.querySelectorAll('#sources tr').length>=43")
         assert '배포' in page.locator('#banner').inner_text();results.append({'test':'undeployed_warning_visible','passed':True})
         assert page.locator('#sources tr').count()==44;results.append({'test':'all_43_registry_entries_plus_optional_search_visible','passed':True})
-        page.select_option('#source-filter','official_careers');assert page.locator('#sources tr').count()==31;results.append({'test':'official_company_filter_31','passed':True})
+        page.select_option('#source-filter','official_careers');assert page.locator('#sources tr').count()==37;results.append({'test':'official_company_filter_37','passed':True})
         page.select_option('#source-filter','official_program');assert page.locator('#sources tr').count()==3;results.append({'test':'official_program_filter_3','passed':True})
         page.select_option('#source-filter','job_board');assert page.locator('#sources tr').count()==9;results.append({'test':'jobboard_filter_9','passed':True})
         assert '채용시장이 비어' in page.locator('#jobs').inner_text();results.append({'test':'empty_results_not_zero_vacancies','passed':True})

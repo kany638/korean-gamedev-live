@@ -127,3 +127,76 @@ def test_page_with_postings_but_no_programming_roles_is_reported_honestly():
     assert health[0]['status'] == 'no_relevant_openings' and health[0]['links_seen'] == 1
     _, health2 = crawl_lists({'sources': [s]}, HTTP(pages={url: '<div id="root"></div>'}), env={})
     assert health2[0]['status'] == 'no_extractable_links'
+
+
+# ---- Legal routes for sites that block or disallow automated reading ----
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+from src.monitor import scan
+from src.collector import lever_records
+
+NOW = datetime(2026, 12, 9, 13, 0, tzinfo=ZoneInfo('Asia/Seoul'))
+NETMARBLE_JSON = {'content': [
+    {'carAnnoId': 1910, 'companyNm': '넷마블넥서스', 'annoSubject': '[세븐나이츠] 클라이언트 프로그래머', 'reqTypeNm': '신입',
+     'carJobGroupNm': '게임프로그래밍', 'entTypeNm': '정규직', 'endDate': '2026-12-31 23:59:59', 'isUnlimitedEndDate': False},
+    {'carAnnoId': 1911, 'companyNm': '넷마블', 'annoSubject': '레이븐Ⅱ 이펙트 담당', 'reqTypeNm': '경력',
+     'carJobGroupNm': '아트', 'entTypeNm': '정규직', 'endDate': '', 'isUnlimitedEndDate': True},
+], 'page': {}}
+
+
+class FullHTTP(HTTP):
+    def __init__(self, pages=None, json=None, lever=None):
+        super().__init__(pages, json); self.lever = lever or {}
+    def lever_json(self, site):
+        self.requests_made += 1; return self.lever[site]
+    def greenhouse_json(self, *a, **k): raise FetchError('network_error')
+
+
+def test_netmarble_official_list_published_without_script_page_and_closed_when_removed():
+    s = src('netmarble')
+    cfg = {'sources': [s], 'max_details_per_scan': 10}
+    http = FullHTTP(json={s['api']['url']: NETMARBLE_JSON})
+    state, health = scan(cfg, {'jobs': {}}, NOW, http, env={})
+    url = 'https://career.netmarble.com/announce/view?anno_id=1910'
+    job = state['jobs'][url]
+    assert job['tier'] == 'primary' and job['verification'] == 'official_list_metadata'
+    assert job['deadline'] == '2026-12-31' and job['company'] == '넷마블넥서스'
+    assert not any(isinstance(c, str) and 'announce/view' in c for c in http.calls)  # no script-only page fetched
+    later = NOW + timedelta(hours=5)
+    state2, _ = scan(cfg, state, later, FullHTTP(json={s['api']['url']: {'content': [NETMARBLE_JSON['content'][1]]}}), env={})
+    state3, _ = scan(cfg, copy.deepcopy(state), later, FullHTTP(json={s['api']['url']: {'content': []}}), env={})
+    assert state3['jobs'][url]['status'] == 'open'  # an empty list never closes postings
+    assert state2['jobs'][url]['status'] == 'closed'
+    assert state2['jobs'][url]['last_error'] == 'removed_from_official_list'
+
+
+def test_neowiz_lever_public_postings_api():
+    s = src('neowiz')
+    rows = [{'id': 'abc', 'text': '[NOUGH Studio] P의 거짓 차기작 클라이언트 프로그래머 (신입)', 'hostedUrl': 'https://jobs.lever.co/neowiz/abc',
+             'categories': {'location': 'NEOWIZ', 'commitment': '정규직', 'team': 'Game Programming'},
+             'descriptionPlain': '언리얼 엔진 기반 게임 클라이언트 개발', 'lists': [{'text': '자격요건', 'content': '<li>C++</li>'}]},
+            {'id': 'def', 'text': '[NOUGH Studio] P의 거짓 차기작 3D 애니메이터', 'hostedUrl': 'https://jobs.lever.co/neowiz/def',
+             'categories': {}, 'descriptionPlain': ''}]
+    assert [l.url for l in lever_records(rows, s)] == ['https://jobs.lever.co/neowiz/abc']
+    state, health = scan({'sources': [s], 'max_details_per_scan': 5}, {'jobs': {}}, NOW, FullHTTP(lever={'neowiz': rows}), env={})
+    job = state['jobs']['https://jobs.lever.co/neowiz/abc']
+    assert job['tier'] == 'primary' and job['verification'] == 'official_public_api'
+    assert health['sources'][0]['status'] == 'candidates_found' and health['sources'][0]['links_seen'] == 2
+
+
+def test_krafton_group_boards_use_documented_greenhouse_api():
+    tokens = {s['board_token'] for s in CFG['sources'] if s.get('kind') == 'greenhouse'}
+    assert {'krafton', 'bluehole', 'pubgcorporation', 'loonshotgames', '5minlab'} <= tokens
+
+
+def test_robots_4xx_means_no_rules_not_a_site_block():
+    class Resp:
+        def __init__(self, code, text=''): self.status_code = code; self.text = text; self.headers = {'Content-Type': 'text/html'}; self.encoding = 'utf-8'
+        def iter_content(self, n): yield self.text.encode()
+    class Session:
+        headers = {}
+        def get(self, url, **k):
+            return Resp(401, '{"msg":"login"}') if url.endswith('/robots.txt') else Resp(200, '<html>ok</html>')
+    http = PublicHTTP(session=Session(), delay=0)
+    assert http.get('https://career.netmarble.com/announce') == '<html>ok</html>'
+    assert 'career.netmarble.com' not in http.blocked

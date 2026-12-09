@@ -50,7 +50,7 @@ def fingerprint(job):
     return json.dumps({k:v for k,v in job.items() if k not in ignored},sort_keys=True,ensure_ascii=False)
 
 
-def choose_queue(leads,state,now,cap):
+def choose_queue(leads,state,now,cap,skip_sources=frozenset()):
     known=state['jobs']; cache=state.setdefault('rejected',{})
     new=[]; revisit={}
     for lead in leads:
@@ -61,6 +61,8 @@ def choose_queue(leads,state,now,cap):
     # Crucial: direct re-checking is not dependent on still appearing on page 1.
     for url,j in known.items():
         if j.get('status')=='closed': continue
+        # Complete official lists are re-read every run; their script-only pages are not.
+        if j.get('source') in skip_sources: continue
         revisit.setdefault(url,Lead(j['title'],url,j['company'],j['source'],
             {'_trusted_adapter':'greenhouse_recheck','board_token':j['public_api_board'],'id':j['public_api_job_id']} if j.get('public_api_board') and j.get('public_api_job_id') else {'_discovery_kind':'dated_program_page'} if j.get('source_class')=='official_program' and j.get('type')=='program' else {}))
     old=[x for x in revisit.values() if hours(known[x.url].get('last_attempt'),now)>=4]
@@ -164,6 +166,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
     if isinstance(http,PublicHTTP):
         http.allowed_greenhouse_boards={s['board_token'] for s in config['sources'] if s.get('kind')=='greenhouse'}
         http.approved_json_endpoints={s['api']['url'] for s in config['sources'] if s.get('kind')=='json_list' and s.get('api',{}).get('url')}
+        http.allowed_lever_sites={s['lever_site'] for s in config['sources'] if s.get('kind')=='lever' and s.get('lever_site')}
     # Broaden beyond the fixed V3 company list without discarding any earlier
     # verified posting state. Roster/homepage entries are never job postings.
     config, expansion_health = broaden_config(config,state,now,http,int(state.get('run_count',0)))
@@ -192,7 +195,15 @@ def scan(config,state,now,http=None,env=None,renderer=None):
         source=next((s for s in config['sources'] if s['id']==item.get('source')),None)
         if source and source.get('mode') not in ('manual','authorized_only','api'):
             current.setdefault(url,Lead(item['title'],url,item.get('company','회사 원문 확인'),item['source']))
-    queue=choose_queue(list(current.values()),state,now,int(config.get('max_details_per_scan',72)))
+    authoritative={s['id'] for s in config['sources'] if s.get('authoritative_list') or s.get('kind') in ('lever',)}
+    # An empty list may be an outage, not a hiring freeze: only a non-empty complete list can close postings.
+    listed_ok={h['id'] for h in health if h.get('last_listing_ok') and h.get('links_seen',0)>0}
+    seen_urls={lead.url for lead in leads}
+    for url,j in list(state['jobs'].items()):
+        if j.get('source') in authoritative and j.get('source') in listed_ok and j.get('status')!='closed' and url not in seen_urls:
+            j.update(status='closed',closed_at=now.isoformat(),updated_at=now.isoformat(),last_attempt=now.isoformat(),
+                     revision=j.get('revision',0)+1,last_error='removed_from_official_list')
+    queue=choose_queue(list(current.values()),state,now,int(config.get('max_details_per_scan',72)),skip_sources=frozenset(authoritative))
     chosen={x.url for x in queue}
     for lead in usable:
         if lead.url not in state['jobs'] and lead.url not in chosen and not lead.metadata:
@@ -215,7 +226,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
                 lead=Lead(lead.title,lead.url,lead.company,lead.source,{'_trusted_adapter':'greenhouse_public_api',
                     'board_token':lead.metadata['board_token'],'record':record})
                 html=None
-            elif lead.metadata.get('_trusted_adapter')=='saramin_api':
+            elif lead.metadata.get('_trusted_adapter') in ('saramin_api','lever_public_api','official_list_api'):
                 html=None
             else:
                 html=http.get(lead.url)

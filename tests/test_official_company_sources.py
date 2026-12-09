@@ -22,8 +22,9 @@ def src(id): return next(copy.deepcopy(s) for s in CFG['sources'] if s['id']==id
 
 def test_registry_separates_companies_programs_boards():
     from collections import Counter
-    assert Counter(s['source_class'] for s in CFG['sources'])=={'official_careers':31,'official_program':3,'job_board':9}
-    assert len({s['id'] for s in CFG['sources']})==43
+    # V5: Krafton group boards are separate official sources (one per Greenhouse board).
+    assert Counter(s['source_class'] for s in CFG['sources'])=={'official_careers':37,'official_program':3,'job_board':9}
+    assert len({s['id'] for s in CFG['sources']})==49
 
 @pytest.mark.parametrize('source',OFFICIAL,ids=[s['id'] for s in OFFICIAL])
 def test_every_official_source_has_exact_route_and_provenance(source):

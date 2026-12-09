@@ -61,8 +61,9 @@ class PublicHTTP:
         self.final_urls = {}
         self.allowed_greenhouse_boards = set()
         self.approved_json_endpoints = set()
+        self.allowed_lever_sites = set()
 
-    def _one(self, url, params=None, headers=None, method='GET', json_body=None):
+    def _one(self, url, params=None, headers=None, method='GET', json_body=None, robots_fetch=False):
         host = public_https(url)
         if time.monotonic() - self.started > self.max_seconds:
             raise FetchError('runtime_budget_reached')
@@ -83,6 +84,9 @@ class PublicHTTP:
             else:
                 r = self.session.get(url, params=params, headers=headers,
                                      timeout=self.timeout, allow_redirects=False, stream=True)
+            if robots_fetch and 400 <= r.status_code < 500 and r.status_code != 429:
+                # RFC 9309: a 4xx robots.txt means "no rules"; it is not a block of the site.
+                return r
             if r.status_code in (401, 403, 429):
                 self.blocked.add(host)
                 raise FetchError(f'http_{r.status_code}')
@@ -99,9 +103,9 @@ class PublicHTTP:
     def _robots_allowed(self, url):
         host = public_https(url)
         if host not in self.robots:
-            r = self._one('https://' + host + '/robots.txt')
+            r = self._one('https://' + host + '/robots.txt', robots_fetch=True)
             # Do not follow robots redirects to unrelated domains.
-            if r.status_code == 404:
+            if 400 <= r.status_code < 500 and r.status_code != 429:
                 self.robots[host] = None
             elif r.status_code == 200 and not r.text.lstrip().lower().startswith(('<!doctype', '<html')):
                 robot = RobotFileParser()
@@ -184,3 +188,15 @@ class PublicHTTP:
             return r.json()
         except ValueError:
             raise FetchError('public_json_invalid') from None
+
+    def lever_json(self, site):
+        """Lever's documented public Postings API (read-only), for approved sites."""
+        if site not in self.allowed_lever_sites or not re.fullmatch(r'[A-Za-z0-9_-]+', site):
+            raise FetchError('public_api_site_not_approved')
+        r = self._one('https://api.lever.co/v0/postings/' + site, params={'mode': 'json'})
+        if r.status_code != 200:
+            raise FetchError('public_api_http_' + str(r.status_code))
+        try:
+            return r.json()
+        except ValueError:
+            raise FetchError('public_api_invalid_json') from None

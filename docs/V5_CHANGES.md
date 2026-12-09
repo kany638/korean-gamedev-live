@@ -37,12 +37,16 @@ client/server programmer posts sat in the secondary or review feeds.
 - Health rows now include `links_seen` and distinguish `no_relevant_openings`
   (posting links read, none relevant) from `no_extractable_links` (nothing read).
 
-## Not changed / still blocked
-- Nexon and XL Games disallow automated access in robots.txt; Krafton, Neople and
-  Devcat refuse requests from the GitHub runner; Netmarble requires login.
-- NC's list loads through a protected request; it remains a reported gap.
-- Saramin and Naver stay disabled until API keys are added as repository secrets.
-- Indeed, LinkedIn, Jumpit and RocketPunch stay manual-check only.
+## Legal routes for sites that block automated reading (second V5 commit)
+| Employer / board | Problem in V4 | Route in V5 |
+| --- | --- | --- |
+| Krafton group | recruit.krafton.com refused the runner (403) | Its own careers pages embed official Greenhouse boards; read through the documented public Greenhouse Job Board API: krafton, bluehole, pubgcorporation, loonshotgames, omnicraftlabs, risingwings, olivetreegames (plus 5minlab) |
+| NEOWIZ (ROUND8, NOUGH Studio) | careers page rendered nothing | Official Lever site `neowiz`, read through Lever's documented public Postings API |
+| Netmarble group | robots.txt answered 401 and V4 treated that as a block | RFC 9309: a 4xx robots.txt means "no rules". The careers page's own public list JSON (no login) is read; detail pages are script-only, so the list record is published with a "check the original" note and closed when it leaves the list |
+| Nexon, Nexon Games, Neople, NC, XL Games | robots.txt disallows (Nexon, XL Games); protected request (NC); runner refused (Neople) | Their own sites are still not read. They also advertise on JobKorea and GameJob, so company-name searches on JobKorea were added; GameJob's programming lists already include them when they post there. The Saramin API (free key) adds more |
+| Devcat | runner refused (403) | Postings appear on GameJob/JobKorea (e.g. 마비노기 모바일 programmer roles) |
+| Indeed, LinkedIn | no public job-search API; terms forbid scraping | Not read. Korean postings on them are syndicated from the boards above. A LinkedIn or Indeed job-alert email is the legal manual channel |
+| Saramin, Naver | disabled | Unchanged: add the free API keys as repository secrets to enable |
 
 ## Schedule (.github/workflows/update-live-calendar.yml)
 - Six cron slots a day instead of three; the feed commit rebases if main moved;

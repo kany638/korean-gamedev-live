@@ -349,6 +349,19 @@ def analyze(lead:Lead,html:str|None,asof:date):
             structured_job['validThrough']=gh['application_deadline']
         location=gh.get('location',{}).get('name','')
         html='<main><h1>'+html_lib.escape(str(structured_job['title']))+'</h1><p>근무지역<br>'+html_lib.escape(str(location))+'</p>'+structured_job['description']+'</main><script type="application/ld+json">'+json.dumps(structured_job,ensure_ascii=False).replace('</',r'<\/')+'</script>'
+    lv=lead.metadata.get('record') if lead.metadata.get('_trusted_adapter')=='lever_public_api' else None
+    if lv is not None:
+        cats=lv.get('categories') or {}
+        parts=[html_lib.escape(str(lv.get('descriptionPlain') or ''))]
+        for block in lv.get('lists') or []:
+            if isinstance(block,dict):
+                parts.append('<h2>'+html_lib.escape(str(block.get('text','')))+'</h2>'+str(block.get('content','')))
+        parts.append(html_lib.escape(str(lv.get('additionalPlain') or '')))
+        html=('<main><h1>'+html_lib.escape(str(lv.get('text',lead.title)))+'</h1><p>근무지역<br>'+html_lib.escape(str(cats.get('location','')))+
+              '</p><p>고용형태<br>'+html_lib.escape(str(cats.get('commitment','')))+'</p><p>직무<br>'+html_lib.escape(str(cats.get('team','')))+'</p>'+'\n'.join(parts)+'</main>')
+    listed=lead.metadata.get('_trusted_adapter')=='official_list_api'
+    if listed:
+        html='<main><h1>'+html_lib.escape(lead.title)+'</h1><p>공식 채용 목록 · '+html_lib.escape(lead.company)+'</p><p>상세 자격요건은 원문 공고에서 확인</p></main>'
     structured=None
     title=lead.title
     company=lead.company
@@ -444,8 +457,10 @@ def analyze(lead:Lead,html:str|None,asof:date):
     if tier=='review': score=min(score,60)
     elif tier=='stretch': score=min(score,80)
     # General API metadata may omit the actual detailed required qualifications.
-    verification='official_public_api' if gh is not None else 'authorized_api_metadata' if api else 'direct_page_parsed'
-    note='API 요약 필드만 확인. 상세 지원조건/포트폴리오/졸업자 제한은 원문 검토.' if api else '자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.'
+    verification='official_public_api' if (gh is not None or lv is not None) else 'official_list_metadata' if listed else 'authorized_api_metadata' if api else 'direct_page_parsed'
+    note=('API 요약 필드만 확인. 상세 지원조건/포트폴리오/졸업자 제한은 원문 검토.' if api else
+          '공식 채용 목록의 제목·경력구분·직무·마감일만 확인. 상세 자격요건은 원문 검토.' if listed else
+          '자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.')
     job=dict(title=normalize(title)[:180],company=normalize(company)[:90],url=lead.url,
         source=lead.source,location=normalize(location) or '근무지 확인 필요',
         employment=normalize(employment) or ('인턴 · 전환 여부 확인' if is_intern else '고용형태 확인 필요'),

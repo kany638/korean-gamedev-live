@@ -191,3 +191,31 @@ def test_robots_server_error_still_keeps_the_site_closed():
     h = _http({'https://www.example.com/robots.txt': _Resp('', 503)})
     with pytest.raises(FetchError, match='robots_unavailable'):
         h._robots_allowed('https://www.example.com/jobs')
+
+
+def test_jobkorea_company_page_card_title():
+    import yaml, copy
+    from pathlib import Path
+    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / 'config.yaml').read_text())
+    configure_domains(cfg)
+    s = copy.deepcopy(next(x for x in cfg['sources'] if x['id'] == 'jobkorea_companies'))
+    html = ('<a href="/Recruit/GI_Read/50442776?Oem_Code=C1&sc=225" class="AgiLink"><dl class="booth">'
+            '<dt class="tit"> [넥슨] 게임 개발 전 분야 모집 (게임기획/게임프로그래밍/게임아트) </dt>'
+            '<dd class="trm"><span class="cell add">경력</span><span class="cell">경기</span></dd>'
+            '<dd class="func clear"><span class="day tahoma">상시채용</span></dd>'
+            '<dd class="sub tahoma"><span class="cell">웹기획,게임개발자</span></dd></dl></a>')
+    leads = extract_list(html, s, 'https://www.jobkorea.co.kr/company/1882711/Recruit')
+    assert [(l.url, l.title) for l in leads] == [('https://www.jobkorea.co.kr/Recruit/GI_Read/50442776',
+                                                  '[넥슨] 게임 개발 전 분야 모집 (게임기획/게임프로그래밍/게임아트)')]
+
+
+def test_company_page_sources_are_configured():
+    import yaml
+    from pathlib import Path
+    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / 'config.yaml').read_text())
+    srcs = {s['id']: s for s in cfg['sources']}
+    jk = [srcs['jobkorea_companies']['url']] + srcs['jobkorea_companies']['entry_points']
+    assert 'https://www.jobkorea.co.kr/company/1882711/Recruit' in jk      # 넥슨코리아
+    assert 'https://www.jobkorea.co.kr/company/1926620/Recruit' in jk      # 엔씨
+    gj = [srcs['gamejob_companies']['url']] + srcs['gamejob_companies']['entry_points']
+    assert any('M=32636212' in u for u in gj)                                  # 데브캣

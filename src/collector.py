@@ -253,6 +253,12 @@ def extract_list(html: str, source: dict, page_url=None) -> list[Lead]:
         title = a.get_text(' ',strip=True)
         if kind == 'gamejob':
             title = gamejob_full_title(a) or title
+        elif kind == 'jobkorea':
+            # Company-page cards wrap title, experience, place and deadline in
+            # one link; the title has its own element.
+            tit = a.select_one('.tit')
+            if tit:
+                title = tit.get_text(' ', strip=True) or title
         title = TITLE_TAIL.sub('', title).strip()
         if kind == 'official' and not candidate_title(title):
             title = nearby_title(a) or title

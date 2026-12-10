@@ -316,7 +316,8 @@ def scan(config,state,now,http=None,env=None,renderer=None):
                 html=None
             else:
                 html=http.get(lead.url)
-            lead=Lead(lead.title,lead.url,lead.company,lead.source,{**lead.metadata,'_source_class':src.get('source_class','job_board')})
+            lead=Lead(lead.title,lead.url,lead.company,lead.source,{**lead.metadata,'_source_class':src.get('source_class','job_board'),
+                                                                  '_game_company_source':bool(src.get('game_companies_only'))})
             job,reason=analyze(lead,html,now.date())
             if reason=='unreadable' and html and src.get('render_js'):
                 html=renderer.render(lead.url,src,html)
@@ -439,9 +440,17 @@ def _title_key(title,company=''):
     return re.sub(r'[\s\[\]\(\)\{\}<>·ㆍ:;,./\\_|~!?"\'’+&-]+','',t).lower()
 
 
+# Latin and Hangul names of the same studios as job boards print them.
+COMPANY_ALIASES={'nc':'엔씨','ncsoft':'엔씨','엔씨소프트':'엔씨','nexon':'넥슨','넥슨코리아':'넥슨','nexonkorea':'넥슨',
+                 'com2us':'컴투스','krafton':'크래프톤','smilegate':'스마일게이트','netmarble':'넷마블','pearlabyss':'펄어비스',
+                 'gravity':'그라비티','webzen':'웹젠','wemade':'위메이드','nhn':'엔에이치엔','shiftup':'시프트업',
+                 'devsisters':'데브시스터즈','kakaogames':'카카오게임즈','neowiz':'네오위즈','neople':'네오플','devcat':'데브캣'}
+
+
 def _same_company(a,b):
     """'exact', 'similar' (one name contains the other, e.g. 넷마블/넷마블컴퍼니) or None."""
     a,b=_company_key(a),_company_key(b)
+    a,b=COMPANY_ALIASES.get(a,a),COMPANY_ALIASES.get(b,b)
     if not a or not b or '회사원문확인' in (a,b): return None
     if a==b: return 'exact'
     return 'similar' if min(len(a),len(b))>=2 and (a in b or b in a) else None

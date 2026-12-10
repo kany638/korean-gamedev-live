@@ -219,3 +219,24 @@ def test_company_page_sources_are_configured():
     assert 'https://www.jobkorea.co.kr/company/1926620/Recruit' in jk      # 엔씨
     gj = [srcs['gamejob_companies']['url']] + srcs['gamejob_companies']['entry_points']
     assert any('M=32636212' in u for u in gj)                                  # 데브캣
+
+
+def test_company_page_postings_count_as_game_companies():
+    page = ('<html><head><title>(주)넥슨코리아 채용 - [기술본부] 클라우드 시스템 엔지니어 | 잡코리아</title></head><body><main>'
+            '<h1>[기술본부] 클라우드 시스템 엔지니어</h1><p>경력<br>경력무관</p><p>근무지역<br>경기 > 성남시</p>'
+            '<p>클라우드 인프라 설계와 운영 자동화, 서비스 안정성 개선 업무를 담당합니다.</p></main></body></html>')
+    url = 'https://www.jobkorea.co.kr/Recruit/GI_Read/50400001'
+    plain = Lead('[기술본부] 클라우드 시스템 엔지니어', url, '회사 원문 확인', 'jobkorea_companies', {})
+    assert analyze(plain, page, NOW.date())[1] == 'not_game_development'
+    curated = Lead('[기술본부] 클라우드 시스템 엔지니어', url, '회사 원문 확인', 'jobkorea_companies', {'_game_company_source': True})
+    job, reason = analyze(curated, page, NOW.date())
+    assert reason == 'matched' and job['tier'] == 'secondary' and job['company'] == '(주)넥슨코리아'
+
+
+def test_latin_and_hangul_company_names_merge():
+    from src.monitor import merge_duplicates
+    base = dict(status='open', first_seen='2026-12-01T00:00:00+09:00', deadline='2026-12-26', deadline_at=None,
+                last_verified='2026-12-10T12:00:00+09:00', tier='review', revision=0, notice='', source='x')
+    a = dict(base, url='https://job.incruit.com/jobdb_info/jobpost.asp?job=2610270004514', title='[리니지 클래식] 서버 프로그래머 모집', company='엔씨')
+    b = dict(base, url='https://www.jobkorea.co.kr/Recruit/GI_Read/50262160', title='[NC][리니지 클래식] 서버 프로그래머 모집', company='NC')
+    assert len(merge_duplicates([a, b], NOW)) == 1

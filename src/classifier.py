@@ -22,7 +22,7 @@ PROGRAM=re.compile(r'인턴십|인턴|공채|채용연계|넥토리얼|NexTorial
 TRAINING=re.compile(r'국비|아카데미|교육생|부트캠프|강사|튜터|교육과정',re.I)
 FULLDATE=r'(20\d{2})\s*(?:[./-]|년\s*)\s*(\d{1,2})\s*(?:[./-]|월\s*)\s*(\d{1,2})(?:일)?'
 DATE_RE=re.compile(FULLDATE)
-CLASSIFIER_VERSION=9
+CLASSIFIER_VERSION=10
 # Art/content titles that slipped through V5 (animation, 2D/3D character art,
 # "game art AI" internships, stylists, creators, UX research). A title that also
 # names programming work (e.g. "애니메이션 프로그래머") is still kept.
@@ -504,7 +504,11 @@ def analyze(lead:Lead,html:str|None,asof:date):
         return None,'role_unclear_or_not_programming'
     general_board=lead.source in GENERAL_BOARDS
     labels=' '.join(label_value(raw,x) for x in ('업종','산업','직종','모집분야','직무','회사소개'))
-    if program:
+    if lead.metadata.get('_game_company_source'):
+        # A curated list of game studios' own postings (job-board company pages):
+        # the employer is a game company by construction.
+        pass
+    elif program:
         # A generic internship/공채 on a general job board needs game evidence in
         # the title, company or labelled fields; page navigation does not count.
         if (general_board or lead.metadata.get('_require_game_evidence')) and not (GAME.search(title+' '+company+' '+labels) or known_game_company(company)):

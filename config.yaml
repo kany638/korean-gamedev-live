@@ -949,6 +949,7 @@ sources:
     bot check, NC session-only list, Neople/Gravity challenges) or render only in a browser. Company pages list
     all of a company's postings, not just keyword hits; pages 2+ are followed. robots.txt allows /company/.
     In order (url first) — 넥슨코리아, 엔씨, 네오플, 그라비티, 웹젠, 위메이드, 엔에이치엔, 컴투스, 엔픽셀, 시프트업, 데브시스터즈.
+  game_companies_only: true
   source_class: job_board
   priority: 2
   render_js: false
@@ -975,6 +976,7 @@ sources:
   note: Newest GameJob postings (first page) of studios whose own careers sites cannot be read automatically,
     as a safety net for programming jobs filed outside GameJob's programming categories, in order (url first) — 넥슨,
     넥슨게임즈, 엔씨, 네오플, 데브캣, 그라비티, 라이온하트스튜디오, 시프트업, 웹젠, 위메이드.
+  game_companies_only: true
   source_class: job_board
   priority: 2
   render_js: false

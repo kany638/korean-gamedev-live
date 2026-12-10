@@ -111,6 +111,7 @@ class PublicHTTP:
         self.last = {}
         self.robots = {}
         self.blocked = set()
+        self.network_failures = Counter()
         self.final_urls = {}
         self.allowed_greenhouse_boards = set()
         self.approved_json_endpoints = set()
@@ -152,8 +153,15 @@ class PublicHTTP:
                 if len(data) > 4_000_000:
                     raise FetchError('page_too_large')
             r._content = bytes(data)
+            self.network_failures[host] = 0
             return r
         except requests.RequestException:
+            # After three failures in a row the host is left alone for the rest
+            # of the run: waiting out a timeout per request would use up the
+            # run's time budget and starve every other source.
+            self.network_failures[host] += 1
+            if self.network_failures[host] >= 3:
+                self.blocked.add(host)
             raise FetchError('network_error') from None
 
     def _robots_allowed(self, url):

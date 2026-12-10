@@ -263,3 +263,22 @@ def test_gamejob_company_page_row_is_not_taken_as_company():
             '<td><a href="/Recruit/GI_Read/View?GI_No=287058">DevOps 엔지니어</a></td></tr></table>')
     leads = extract_list(html, s, 'https://www.gamejob.co.kr/Company/Detail?tabcode=3&M=11525585')
     assert leads[0].company == '회사 원문 확인'
+
+
+def test_host_is_skipped_after_three_network_failures():
+    import requests
+    from src.transport import PublicHTTP
+    class Down:
+        headers = {}
+        calls = 0
+        def get(self, url, **kw):
+            Down.calls += 1
+            raise requests.ConnectionError('timeout')
+    h = PublicHTTP(delay=0, session=Down())
+    h.robots['www.gamejob.co.kr'] = None
+    for _ in range(3):
+        with pytest.raises(FetchError, match='network_error'):
+            h.get('https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=1')
+    with pytest.raises(FetchError, match='host_blocked_this_run'):
+        h.get('https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=2')
+    assert Down.calls == 3

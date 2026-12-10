@@ -94,3 +94,17 @@ for a detail check, most of them copies of the same JobKorea posting.
 | "게임 개발 PM" was taken for a programming job because of the generic phrase "게임 개발" | A non-programming role word wins unless programming is named explicitly (프로그래밍, 개발자, 클라이언트 개발 …); `CLASSIFIER_VERSION` 7 re-applies the title rules | `classifier.explicit_programming` |
 | Postings titled with the bare role noun ("클라이언트", "서버", "(클라이언트/서버)", "게임 클라이언트 모집"; e.g. KOG, 피닉스다트, 이스트게임즈 산업기능요원) were rejected as "role unclear" | A bare client/server noun with no art, planning, sales or operations word counts as a programming role; on a rule change, earlier classifier rejections get a fresh look; `CLASSIFIER_VERSION` 8 | `classifier.bare_programming_role`, `monitor.reclassify_stored` |
 | A scan that ran 2–3 h after the previous one checked nothing (4 h re-check wait) and the site called it "degraded" | Open postings are re-checked after 3 h; a run with nothing due is reported as `nothing_due`, not as a failure | `monitor.choose_queue`, `site/dashboard.js` |
+
+## V5.2 follow-up: the remaining limits (2026-12-10)
+
+| Limit | What was found | Fix |
+| --- | --- | --- |
+| XL Games, Neptune and others reported as blocked by robots.txt | Python's robots parser (3.12 in CI) applies the first matching rule, so "Disallow: / … Allow: /app/jobnotice/" blocked XL Games' job pages; robots.txt redirects (www → bare domain, renamed company domains) were never followed; a robots.txt that is really a web page (Gravity) was read as "stay out" | robots.txt evaluated per RFC 9309 (own group, longest match, Allow wins ties, `*`/`$`); up to five HTTPS redirects followed; a page without rule lines means no rules; server errors still keep a site closed (`transport.Robots`) |
+| Actoz posting stuck as "재확인" | Actoz answers removed postings with HTTP 500, which never counted as removed | A posting not verified for 3+ days whose page now returns a server error is closed (`monitor.scan`) |
+| KOG listed twice | The same opening linked as `/recruit/apply?uid=N` and `/recruit/notice/N`; titles carried list metadata ("… 인턴직 \| 상시채용중") | One URL per opening (stored copies merged once, `url_scheme` 3); list metadata stripped from titles (`collector.kog_canonical`, `collector.TITLE_TAIL`) |
+| JobKorea headhunting ad shown as a programming job | The list split "중견 게임사 신규 플젝 시니어부터 리더급까지" into the company field, so the senior rule never saw it | JobKorea's own page title decides title and company (`classifier.jobkorea_page_title`); the stored record removed |
+| Factory digital-twin / sensor-simulation Unreal jobs | Passed as game work because they mention Unreal | Excluded as `not_game_development` (`classifier.NON_GAME_INDUSTRY`); `CLASSIFIER_VERSION` 9 |
+| Three closed GameJob postings without a company | GameJob deleted the pages before their company was read | Filled from the pages saved on 2026-12-09; GameJob rows now take the company from the row's click handler (`collector.gamejob_company`) |
+| NC | The list is filled by a POST that refuses requests without a browser session | Left as is: the renderer does not POST or keep cookies by design; NC postings arrive through job boards |
+| Nexon | careers.nexon.com shows a bot security check | Left as is (no bypass); Nexon postings arrive through job boards |
+| Saramin | Needs a free API key | `saramin.enabled: true`; used as soon as the repository secret `SARAMIN_ACCESS_KEY` exists |

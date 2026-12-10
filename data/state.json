@@ -2717,8 +2717,9 @@
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=271753": {
       "closed_at": "2026-12-09T12:49:15.336977+09:00",
-      "company": "회사 원문 확인",
+      "company": "데브캣",
       "company_backfill_tried": true,
+      "company_source": "GameJob page saved 2026-12-09",
       "deadline": null,
       "deadline_at": null,
       "deadline_basis": "마감일 미확인",
@@ -3154,8 +3155,9 @@
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=283339": {
       "closed_at": "2026-12-09T12:49:15.336977+09:00",
-      "company": "회사 원문 확인",
+      "company": "데브캣",
       "company_backfill_tried": true,
+      "company_source": "GameJob page saved 2026-12-09",
       "deadline": null,
       "deadline_at": null,
       "deadline_basis": "마감일 미확인",
@@ -5465,8 +5467,9 @@
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286531": {
       "closed_at": "2026-12-09T12:49:15.336977+09:00",
-      "company": "회사 원문 확인",
+      "company": "빅게임스튜디오",
       "company_backfill_tried": true,
+      "company_source": "GameJob page saved 2026-12-09",
       "deadline": null,
       "deadline_at": null,
       "deadline_basis": "마감일 미확인",
@@ -7484,39 +7487,6 @@
       "until_filled": true,
       "updated_at": "2026-12-10T13:12:07.691559+09:00",
       "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287758",
-      "verification": "direct_page_parsed"
-    },
-    "https://www.jobkorea.co.kr/Recruit/GI_Read/50102122": {
-      "company": "중견 게임사 신규 플젝 시니어부터 리더급까지(00명)",
-      "deadline": null,
-      "deadline_at": null,
-      "deadline_basis": "마감일 미확인",
-      "employment": "· 정규직",
-      "experience": "신입 표시와 경력 필수요건 충돌 · 확인 필요",
-      "experience_bucket": "unknown",
-      "experience_evidence": "10년",
-      "first_seen": "2026-12-09T16:05:10.300777+09:00",
-      "fit": "게임 클라이언트/엔진/프로그래밍 · 스택 확인",
-      "graduate_eligibility": "재학생 전용 제한 미발견 · 학위/비자 등은 원문 확인",
-      "last_attempt": "2026-12-10T13:12:07.691559+09:00",
-      "last_error": null,
-      "last_seen": "2026-12-10T13:12:07.691559+09:00",
-      "last_verified": "2026-12-10T13:12:07.691559+09:00",
-      "location": "근무지 확인 필요",
-      "max_years": null,
-      "min_years": 10,
-      "notice": "자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.",
-      "revision": 0,
-      "score": 60,
-      "source": "jobkorea",
-      "source_class": "job_board",
-      "status": "open",
-      "tier": "review",
-      "title": "500여명의 직원의 게임개발사",
-      "type": "job",
-      "until_filled": false,
-      "updated_at": "2026-12-09T16:05:10.300777+09:00",
-      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50102122",
       "verification": "direct_page_parsed"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50201372": {
@@ -9725,6 +9695,10 @@
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287750": {
       "last_attempt": "2026-12-10T13:12:07.691559+09:00",
       "reason": "title_training_not_job"
+    },
+    "https://www.jobkorea.co.kr/Recruit/GI_Read/50102122": {
+      "last_attempt": "2026-12-10T15:00:00+09:00",
+      "reason": "title_senior_title"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50143325": {
       "last_attempt": "2026-12-09T12:49:15.336977+09:00",

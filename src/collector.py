@@ -87,7 +87,7 @@ def normalized_url(url: str) -> str:
         number = next((v for k,v in pairs if k.lower() == 'rec_idx' and v.isdigit()), None)
         if number:
             return 'https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=' + number
-    canonical = jobkorea_canonical(url)
+    canonical = canonical_posting_url(url)
     if canonical:
         return canonical
     # Keep meaningful query identifiers/filters; stripping corpCodes or gh_jid can
@@ -101,6 +101,22 @@ def normalized_url(url: str) -> str:
     return urlunparse(('https',host,path,'',urlencode(sorted(keep)),fragment))
 
 
+def canonical_posting_url(url: str) -> str | None:
+    """One URL per posting where a site links the same posting several ways."""
+    return jobkorea_canonical(url) or kog_canonical(url)
+
+
+def kog_canonical(url: str) -> str | None:
+    """KOG links each opening both as its application form (/recruit/apply?uid=N)
+    and as its posting (/recruit/notice/N); the posting page is the one kept."""
+    p = urlparse(url)
+    if (p.hostname or '').lower().endswith('kog.co.kr') and p.path.rstrip('/') == '/recruit/apply':
+        uid = next((v for k, v in parse_qsl(p.query) if k.lower() == 'uid' and v.isdigit()), None)
+        if uid:
+            return 'https://www.kog.co.kr/recruit/notice/' + uid
+    return None
+
+
 def jobkorea_canonical(url: str) -> str | None:
     """One URL per JobKorea posting. Search results append per-search tracking
     (Oem_Code, listno, logpath, sc, stext, traceId), which made the same posting
@@ -111,6 +127,17 @@ def jobkorea_canonical(url: str) -> str | None:
         if m:
             return 'https://www.jobkorea.co.kr/Recruit/GI_Read/' + m.group(1)
     return None
+
+
+def gamejob_company(anchor) -> str | None:
+    """Employer from the same GameJob click handler (its 5th argument)."""
+    m = re.search(r"GA_Application_Prdt\(\s*'[^']*'\s*,\s*'[^']*'\s*,\s*'(?:[^'\\]|\\.)+'\s*,\s*'[^']*'\s*,\s*'((?:[^'\\]|\\.)+)'", anchor.get('onclick') or '')
+    return clean_text(m.group(1)) if m else None
+
+
+# List metadata some careers pages append to the title ("… 정규직(수습 3개월) |
+# 신입 및 경력 | 상시채용중"); the posting's own page states these separately.
+TITLE_TAIL = re.compile(r'\s*(?:정규직\s*\(수습\s*\d+\s*개월\)|정규직|인턴직|계약직)?\s*(?:\|\s*(?:신입\s*및\s*경력|신입|경력|상시채용중|접수중|채용시\s*마감)\s*)+$')
 
 
 def gamejob_full_title(anchor) -> str | None:
@@ -196,7 +223,12 @@ def template_leads(soup, source, origin):
             hints = {}
             for key, sel in (tpl.get('hints') or {}).items():
                 hn = el.select_one(sel)
-                if hn: hints[key] = hn.get_text(' ', strip=True)[:80]
+                if hn:
+                    text = hn.get_text(' ', strip=True)
+                    # A card's "start ~ end" period: the end is the deadline.
+                    if key == 'deadline' and '~' in text:
+                        text = text.split('~')[-1].strip()
+                    hints[key] = text[:80]
             found[url] = Lead(title[:180], url, source.get('company', '회사 원문 확인'), source['id'],
                               {'_list_hints': hints} if hints else {})
     return list(found.values())
@@ -221,6 +253,7 @@ def extract_list(html: str, source: dict, page_url=None) -> list[Lead]:
         title = a.get_text(' ',strip=True)
         if kind == 'gamejob':
             title = gamejob_full_title(a) or title
+        title = TITLE_TAIL.sub('', title).strip()
         if kind == 'official' and not candidate_title(title):
             title = nearby_title(a) or title
         if not candidate_title(title):
@@ -246,6 +279,8 @@ def extract_list(html: str, source: dict, page_url=None) -> list[Lead]:
         if not url or url==normalized_url(origin):
             continue
         company=source.get('company') or '회사 원문 확인'
+        if company=='회사 원문 확인' and kind=='gamejob':
+            company=gamejob_company(a) or company
         if company=='회사 원문 확인':
             names=[t for t in anchor_text.get(url,[]) if t!=title and not candidate_title(t) and 2<=len(t)<=40]
             if names: company=names[0]

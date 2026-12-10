@@ -9,6 +9,7 @@ from src.collector import (Lead, crawl_lists, extract_list, normalized_url, jobk
 from src.classifier import analyze
 from src.transport import PublicHTTP, FetchError
 from src.monitor import scan, rekey_jobkorea, title_out_of_scope, merge_duplicates
+from src.classifier import CLASSIFIER_VERSION
 from bs4 import BeautifulSoup
 
 KST = ZoneInfo('Asia/Seoul')
@@ -159,8 +160,8 @@ def test_closed_posting_gets_its_company_without_resetting_closed_at():
                last_attempt='2026-12-05T10:00:00+09:00', tier='primary', revision=1)
     src = dict(SOURCE, url='https://www.gamejob.co.kr/Recruit/joblist?x=2')
     http = FakeHTTP({src['url']: '<table></table>', url: closed_page})
-    state, _ = scan({'sources': [src], 'max_details_per_scan': 5}, {'jobs': {url: job}, 'classifier_version': 6,
-                                                                    'url_scheme': 2}, NOW, http, env={})
+    state, _ = scan({'sources': [src], 'max_details_per_scan': 5}, {'jobs': {url: job}, 'classifier_version': CLASSIFIER_VERSION,
+                                                                    'url_scheme': 3}, NOW, http, env={})
     j = state['jobs'][url]
     assert j['company'] == '(주)무브인터렉티브' and j['closed_at'] == '2026-12-05T10:00:00+09:00'
     assert j['company_backfill_tried'] is True and j['status'] == 'closed'
@@ -247,7 +248,7 @@ def test_run_with_nothing_due_is_not_reported_as_degraded():
     state = {'jobs': {url: {'url': url, 'title': '게임 클라이언트 프로그래머', 'company': 'T', 'source': 'gamejob', 'status': 'open',
                             'first_seen': NOW.isoformat(), 'last_attempt': NOW.isoformat(), 'last_verified': NOW.isoformat(),
                             'tier': 'primary', 'revision': 0}},
-             'rejected': {}, 'classifier_version': 8, 'url_scheme': 2}
+             'rejected': {}, 'classifier_version': CLASSIFIER_VERSION, 'url_scheme': 3}
     src = dict(SOURCE, url='https://www.gamejob.co.kr/Recruit/joblist?x=3')
     _, health = scan({'sources': [src], 'max_details_per_scan': 5}, state, NOW + timedelta(hours=1),
                      FakeHTTP({src['url']: '<table></table>'}), env={})

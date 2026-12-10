@@ -178,10 +178,20 @@ sources:
   max_pages: 3
   max_portals: 2
   reference_url: https://careers.ncsoft.com/apply/list
-  reference_checked: '2026-10-08'
+  reference_checked: '2026-12-10'
   reference_status: javascript_or_shell
-  note: Official employer route; HTML/embedded JSON first, bounded JS fallback. Runtime success is not implied
-    by registration. Targets are a watchlist, not proof of every subsidiary being scanned.
+  note: Official employer route. Its job list is filled by a POST to /interface/apply/list, which refuses
+    requests without a browser session (403); the renderer sends no POST and keeps no cookies, so the list
+    stays unreadable here by design and NC postings arrive through GameJob/JobKorea/Incruit. The template
+    below turns NC's job cards (data-index, no href) into /apply/view links if a rendered list ever has them.
+  link_templates:
+  - selector: a.applyDetailBtn[data-index]
+    url: /apply/view/{data_index}?companyId={data_regopid}
+    title_selector: p.subject
+    hints:
+      career: strong.career
+      category: span.field
+      deadline: span.term
 - id: shiftup
   name: 시프트업
   url: https://shiftup.co.kr/recruit/recruit.php
@@ -625,7 +635,7 @@ sources:
   board_token: 5minlab
 - id: xlgames
   name: 엑스엘게임즈
-  url: https://xlgames.recruiter.co.kr/appsite/company/index
+  url: https://xlgames.recruiter.co.kr/app/jobnotice/list
   source_class: official_careers
   mode: html
   kind: official
@@ -1058,7 +1068,9 @@ sources:
   max_portals: 0
   max_pages: 2
 saramin:
-  enabled: false
+  # On: used as soon as the repository secret SARAMIN_ACCESS_KEY exists
+  # (without it the source reports not_configured_api_key_required).
+  enabled: true
   max_records_per_run: 120
   keywords:
   - 언리얼

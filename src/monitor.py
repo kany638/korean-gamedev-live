@@ -13,8 +13,8 @@ from zoneinfo import ZoneInfo
 import yaml
 from .collector import Lead, crawl_lists, configure_domains, source_host_allowed
 from .transport import PublicHTTP, FetchError, authorization_only
-from .classifier import analyze, CLASSIFIER_VERSION, register_game_companies, role_class, title_experience, tier_for, SENIOR, OTHER_ROLE, OTHER_ROLE_V51, PROGRAMMER, DEV_PHRASE, GENERAL_BOARDS, GAME, TRAINING, known_game_company, _company_key, page_company, explicit_programming
-from .collector import jobkorea_canonical
+from .classifier import analyze, CLASSIFIER_VERSION, register_game_companies, role_class, title_experience, tier_for, SENIOR, OTHER_ROLE, OTHER_ROLE_V51, PROGRAMMER, DEV_PHRASE, GENERAL_BOARDS, GAME, TRAINING, NON_GAME_INDUSTRY, known_game_company, _company_key, page_company, explicit_programming
+from .collector import canonical_posting_url
 from .calendar_feed import make_ics
 from .browser import PublicRenderer
 from .industry_expansion import broaden_config, base_registry
@@ -72,6 +72,7 @@ def title_out_of_scope(title,source='',company='',typ=''):
     has_role=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
     if SENIOR.search(title): return 'senior_title'
     if TRAINING.search(title): return 'training_not_job'
+    if NON_GAME_INDUSTRY.search(title): return 'not_game_development'
     if (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not explicit_programming(title): return 'non_programming_role'
     if has_role and role_class(title) is None: return 'non_programming_role'
     if ti['low'] is not None and ti['low']>3 and not (ti['entry'] or ti['none'] or ti['mixed']): return 'experience_over_3'
@@ -139,23 +140,24 @@ def migrate_state(state,now):
         j.setdefault('experience_bucket','unknown')
         j.setdefault('verification','legacy_unverified')
         j.setdefault('notice','기존 버전에서 이전된 기록. 상세페이지 재확인 전 신뢰하지 마세요.')
-    if state.get('url_scheme',1)<2:
+    if state.get('url_scheme',1)<3:
         rekey_jobkorea(state)
-        state['url_scheme']=2
+        state['url_scheme']=3
     if state.get('classifier_version')!=CLASSIFIER_VERSION:
         reclassify_stored(state,now)
     return state
 
 
 def rekey_jobkorea(state):
-    """One-time move to one URL per JobKorea posting (tracking parameters gone).
+    """One-time move to one URL per posting: JobKorea tracking parameters gone
+    (scheme 2), KOG application-form links folded into posting links (scheme 3).
     Copies of a posting collapse into one record (open over closed, then the most
     recently verified; the earliest first-seen time is kept), and every JobKorea
     record is re-checked on the next run."""
     def rank(j): return (j.get('status')!='closed', j.get('last_verified') or '')
     jobs={}
     for url,j in state['jobs'].items():
-        new=jobkorea_canonical(url) or url
+        new=canonical_posting_url(url) or url
         if new!=url:
             j=dict(j,url=new,last_attempt=None)
         if new in jobs:
@@ -168,7 +170,7 @@ def rekey_jobkorea(state):
     for key in ('pending','rejected'):
         out={}
         for url,v in state.get(key,{}).items():
-            new=jobkorea_canonical(url) or url
+            new=canonical_posting_url(url) or url
             if key=='pending' and new in jobs: continue
             out.setdefault(new,v)
         state[key]=out
@@ -366,6 +368,12 @@ def scan(config,state,now,http=None,env=None,renderer=None):
             if h: h['last_detail_error']=code
             if prev:
                 prev.update(last_attempt=now.isoformat(),last_error=code)
+                # A page that has not been verified for 3+ days and now answers
+                # with a server error (Actoz returns 500 for removed postings)
+                # is closed instead of lingering as "재확인" for 30 days.
+                if code.startswith('http_5') and prev.get('status')!='closed' and hours(prev.get('last_verified'),now)>=72:
+                    prev.update(status='closed',closed_at=now.isoformat(),updated_at=now.isoformat(),
+                                revision=prev.get('revision',0)+1,last_error='page_error_for_3_days')
                 if code in ('http_404','http_410','public_api_http_404','public_api_http_410') and prev.get('status')!='closed':
                     prev['not_found_count']=prev.get('not_found_count',0)+1
                     if prev['not_found_count']>=2:

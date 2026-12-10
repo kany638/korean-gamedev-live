@@ -6,7 +6,6 @@ import re
 import time
 from collections import Counter
 from urllib.parse import urlparse, urljoin
-from urllib.robotparser import RobotFileParser
 import requests
 
 UA = 'KoreanGameDevLiveCalendar/3.0 (personal vacancy metadata monitor)'
@@ -14,6 +13,58 @@ UA = 'KoreanGameDevLiveCalendar/3.0 (personal vacancy metadata monitor)'
 AUTH_ONLY = ('indeed.com', 'linkedin.com', 'saramin.co.kr')
 # Public list pagination endpoints a site's own list page calls (read-only).
 APPROVED_FORM_ENDPOINTS = frozenset({'https://www.gamejob.co.kr/Recruit/_GI_Job_List/'})
+
+
+class Robots:
+    """robots.txt evaluated as RFC 9309 specifies.
+
+    Python's urllib.robotparser (3.12, which the scanner runs on) applies the
+    first rule that matches, so "Disallow: /" followed by "Allow: /appsite/"
+    blocked a whole site that only meant to keep crawlers out of everything
+    except its job pages. RFC 9309: the group for this crawler's product token
+    (else "*") applies, the longest matching path wins, and on a tie Allow
+    wins. "*" matches any characters and "$" anchors the end."""
+
+    def __init__(self, text: str, agent: str):
+        token = agent.split('/')[0].strip().lower()
+        groups, agents, rules, in_rules = [], [], [], False
+        for raw in text.splitlines():
+            line = raw.split('#', 1)[0].strip()
+            if ':' not in line:
+                continue
+            key, value = (x.strip() for x in line.split(':', 1))
+            key = key.lower()
+            if key == 'user-agent':
+                if in_rules:
+                    groups.append((agents, rules)); agents, rules, in_rules = [], [], False
+                agents.append(value.lower())
+            elif key in ('allow', 'disallow'):
+                in_rules = True
+                if value:
+                    rules.append((key == 'allow', value))
+        if agents:
+            groups.append((agents, rules))
+        mine = [r for a, r in groups if any(x != '*' and x in token for x in a)]
+        anyone = [r for a, r in groups if '*' in a]
+        chosen = mine or anyone
+        self.rules = [rule for group in chosen for rule in group]
+
+    @staticmethod
+    def _matches(pattern: str, path: str) -> bool:
+        end = pattern.endswith('$')
+        body = re.escape(pattern[:-1] if end else pattern).replace(r'\*', '.*')
+        return re.match(body + ('$' if end else ''), path) is not None
+
+    def can_fetch(self, url: str) -> bool:
+        p = urlparse(url)
+        path = (p.path or '/') + ('?' + p.query if p.query else '')
+        best = None
+        for allow, pattern in self.rules:
+            if self._matches(pattern, path):
+                length = len(pattern)
+                if best is None or length > best[0] or (length == best[0] and allow):
+                    best = (length, allow)
+        return True if best is None else best[1]
 
 
 class FetchError(RuntimeError):
@@ -108,18 +159,29 @@ class PublicHTTP:
     def _robots_allowed(self, url):
         host = public_https(url)
         if host not in self.robots:
-            r = self._one('https://' + host + '/robots.txt', robots_fetch=True)
-            # Do not follow robots redirects to unrelated domains.
-            if 400 <= r.status_code < 500 and r.status_code != 429:
-                self.robots[host] = None
-            elif r.status_code == 200 and not r.text.lstrip().lower().startswith(('<!doctype', '<html')):
-                robot = RobotFileParser()
-                robot.parse(r.text.splitlines())
-                self.robots[host] = robot
+            # RFC 9309: follow up to five HTTPS redirects (www -> bare domain, a
+            # renamed company's new domain); a 4xx means no
+            # rules; a 200 that is a web page rather than rules has no rule lines,
+            # which also means no rules; only server errors keep the site closed.
+            target = 'https://' + host + '/robots.txt'
+            for _ in range(6):
+                r = self._one(target, robots_fetch=True)
+                if r.status_code in (301, 302, 303, 307, 308) and r.headers.get('Location'):
+                    target = urljoin(target, r.headers['Location'])
+                    public_https(target)   # a non-HTTPS or private target is not followed
+                    continue
+                if 400 <= r.status_code < 500 and r.status_code != 429:
+                    self.robots[host] = None
+                elif r.status_code == 200:
+                    text = r.text
+                    self.robots[host] = None if text.lstrip().lower().startswith(('<!doctype', '<html')) else Robots(text, UA)
+                else:
+                    raise FetchError('robots_unavailable')
+                break
             else:
                 raise FetchError('robots_unavailable')
         rp = self.robots[host]
-        if rp is not None and not rp.can_fetch(UA, url):
+        if rp is not None and not rp.can_fetch(url):
             raise FetchError('robots_disallowed')
 
     def get(self, url: str, allowed_domains=None) -> str:

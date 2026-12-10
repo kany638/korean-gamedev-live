@@ -22,7 +22,7 @@ PROGRAM=re.compile(r'인턴십|인턴|공채|채용연계|넥토리얼|NexTorial
 TRAINING=re.compile(r'국비|아카데미|교육생|부트캠프|강사|튜터|교육과정',re.I)
 FULLDATE=r'(20\d{2})\s*(?:[./-]|년\s*)\s*(\d{1,2})\s*(?:[./-]|월\s*)\s*(\d{1,2})(?:일)?'
 DATE_RE=re.compile(FULLDATE)
-CLASSIFIER_VERSION=8
+CLASSIFIER_VERSION=9
 # Art/content titles that slipped through V5 (animation, 2D/3D character art,
 # "game art AI" internships, stylists, creators, UX research). A title that also
 # names programming work (e.g. "애니메이션 프로그래머") is still kept.
@@ -56,6 +56,25 @@ BARE_ROLE=re.compile(r'(?<![가-힣A-Za-z])(?:클라이언트|서버)(?![가-힣
 def bare_programming_role(title):
     title=title or ''
     return bool(BARE_ROLE.search(title)) and not (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title))
+
+
+# Unreal/Unity work outside games: factory digital twins, process or sensor
+# simulation, BIM/construction, autonomous driving. Not game development.
+NON_GAME_INDUSTRY=re.compile(r'디지털\s*트윈|digital\s*twin|공정\s*시뮬레이션|제조(?:업)?\s*(?:AI|시뮬레이션)|센서\s*시뮬레이션|자율\s*주행|스마트\s*팩토리|(?<![A-Za-z])BIM(?![A-Za-z])|건설|건축',re.I)
+
+
+def jobkorea_page_title(html):
+    """(title, company) from a JobKorea page's <title>. Regular postings read
+    "<company> 채용 - <title> | 잡코리아"; headhunting ones read "<kind> : <title>
+    | 잡코리아 헤드헌팅", whose layout the list parser split wrongly."""
+    m=re.search(r'<title>(.*?)</title>',html or '',re.S|re.I)
+    if not m: return None,None
+    t=html_lib.unescape(re.sub(r'\s+',' ',m.group(1))).strip()
+    hh=re.match(r'(.{1,30}?)\s*:\s*(.+?)\s*\|\s*잡코리아\s*헤드헌팅',t)
+    if hh: return hh.group(2).strip(),'헤드헌팅 · '+hh.group(1).strip()
+    rg=re.match(r'(.{1,60}?)\s*채용\s*-\s*(.+?)\s*\|\s*잡코리아',t)
+    if rg: return rg.group(2).strip(),rg.group(1).strip()
+    return None,None
 
 
 GENERIC_GAME_DEV=re.compile(r'(?:게임|game)\s*(?:개발|development)',re.I)
@@ -450,6 +469,13 @@ def analyze(lead:Lead,html:str|None,asof:date):
             raw=prefix+'\n'+raw
         if actual_title and (PROGRAMMER.search(actual_title) or PROGRAM.search(actual_title)):
             title=actual_title[:180]
+        # JobKorea's own page title is authoritative (the list splits headhunting
+        # rows into the wrong title/company).
+        if 'jobkorea.co.kr' in (lead.url or ''):
+            jt,jc=jobkorea_page_title(html)
+            if jt:
+                title=jt[:180]
+                if jc and (jc.startswith('헤드헌팅') or company=='회사 원문 확인'): company=jc
         if len(raw)<40:
             return None,'unreadable'
         if posting_explicitly_closed(html):
@@ -461,6 +487,7 @@ def analyze(lead:Lead,html:str|None,asof:date):
         if company=='회사 원문 확인':
             company=page_company(html) or company
     if TRAINING.search(title): return None,'training_not_job'
+    if NON_GAME_INDUSTRY.search(title): return None,'not_game_development'
     if SENIOR.search(title): return None,'senior_title'
     has_programmer=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title) or bare_programming_role(title))
     # Unreal artist/QA != Unreal programmer. Include QA automation only as secondary.

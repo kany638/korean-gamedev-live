@@ -97,7 +97,7 @@
     "id": "nc",
     "mode": "html",
     "name": "NC · 그룹 채용",
-    "note": "Official employer route; HTML/embedded JSON first, bounded JS fallback. Runtime success is not implied by registration. Targets are a watchlist, not proof of every subsidiary being scanned.",
+    "note": "Official employer route. Its job list is filled by a POST to /interface/apply/list, which refuses requests without a browser session (403); the renderer sends no POST and keeps no cookies, so the list stays unreadable here by design and NC postings arrive through GameJob/JobKorea/Incruit. The template below turns NC's job cards (data-index, no href) into /apply/view links if a rendered list ever has them.",
     "reference_status": "javascript_or_shell",
     "reference_url": "https://careers.ncsoft.com/apply/list",
     "render_js": true,
@@ -408,7 +408,7 @@
     "targets": [
       "엑스엘게임즈"
     ],
-    "url": "https://xlgames.recruiter.co.kr/appsite/company/index"
+    "url": "https://xlgames.recruiter.co.kr/app/jobnotice/list"
   },
   {
     "id": "kog",

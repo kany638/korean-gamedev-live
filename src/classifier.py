@@ -22,7 +22,7 @@ PROGRAM=re.compile(r'인턴십|인턴|공채|채용연계|넥토리얼|NexTorial
 TRAINING=re.compile(r'국비|아카데미|교육생|부트캠프|강사|튜터|교육과정',re.I)
 FULLDATE=r'(20\d{2})\s*(?:[./-]|년\s*)\s*(\d{1,2})\s*(?:[./-]|월\s*)\s*(\d{1,2})(?:일)?'
 DATE_RE=re.compile(FULLDATE)
-CLASSIFIER_VERSION=7
+CLASSIFIER_VERSION=8
 # Art/content titles that slipped through V5 (animation, 2D/3D character art,
 # "game art AI" internships, stylists, creators, UX research). A title that also
 # names programming work (e.g. "애니메이션 프로그래머") is still kept.
@@ -45,6 +45,17 @@ ADJACENT_STRONG=re.compile(r'데이터|(?<![A-Za-z])data(?![A-Za-z])|웹|(?<![A-
 GENERAL_BOARDS={'incruit','jobkorea','saramin','wanted','jumpit','indeed','linkedin','rocketpunch'}
 GAME_CONTEXT=re.compile(r'게임\s*(?:개발|프로그래|클라이언트|서버|엔진|회사|스튜디오|퍼블리|타이틀|프로젝트|콘텐츠|컨텐츠)|언리얼|unreal\s*engine|유니티|unity\s*(?:engine|엔진)|game\s*(?:development|studio|engine|programm)|MMORPG|RPG',re.I)
 FILTER_CHIPS=re.compile(r'(?:신입|경력[ \t]*무관|경력)(?:(?:[ \t]*[·ㆍ/,|][ \t]*|[ \t]+)(?:신입|경력[ \t]*무관|경력)){2,}')
+
+
+# Korean game postings often name the role by the bare noun: "클라이언트",
+# "서버", "(클라이언트/서버)", "게임 클라이언트 모집". On their own (no art,
+# planning, sales or operations word) these mean client/server programming.
+BARE_ROLE=re.compile(r'(?<![가-힣A-Za-z])(?:클라이언트|서버)(?![가-힣A-Za-z])')
+
+
+def bare_programming_role(title):
+    title=title or ''
+    return bool(BARE_ROLE.search(title)) and not (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title))
 
 
 GENERIC_GAME_DEV=re.compile(r'(?:게임|game)\s*(?:개발|development)',re.I)
@@ -82,7 +93,7 @@ def role_class(title):
     t=title or ''
     if NONPROG_ENGINEER.search(t) and not STRONG_PROGRAMMING.search(t):
         return None
-    if not (PROGRAMMER.search(t) or DEV_PHRASE.search(t)):
+    if not (PROGRAMMER.search(t) or DEV_PHRASE.search(t) or bare_programming_role(t)):
         return None
     if re.search(r'프로그래머|프로그래밍|programmer',t,re.I) and not ADJACENT_STRONG.search(t):
         return 'core'
@@ -451,7 +462,7 @@ def analyze(lead:Lead,html:str|None,asof:date):
             company=page_company(html) or company
     if TRAINING.search(title): return None,'training_not_job'
     if SENIOR.search(title): return None,'senior_title'
-    has_programmer=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title))
+    has_programmer=bool(PROGRAMMER.search(title) or DEV_PHRASE.search(title) or bare_programming_role(title))
     # Unreal artist/QA != Unreal programmer. Include QA automation only as secondary.
     if (OTHER_ROLE.search(title) or OTHER_ROLE_V51.search(title)) and not explicit_programming(title):
         return None,'non_programming_role'

@@ -2,6 +2,7 @@
 version: 5
 timezone: Asia/Seoul
 max_details_per_scan: 180
+recheck_after_hours: 3
 max_listing_pages_per_source: 3
 max_requests_per_run: 1300
 max_requests_per_domain: 200

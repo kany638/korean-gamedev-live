@@ -80,7 +80,7 @@ def title_out_of_scope(title,source='',company='',typ=''):
     return None
 
 
-def choose_queue(leads,state,now,cap,skip_sources=frozenset()):
+def choose_queue(leads,state,now,cap,skip_sources=frozenset(),recheck_hours=3):
     known=state['jobs']; cache=state.setdefault('rejected',{})
     new=[]; revisit={}
     for lead in leads:
@@ -100,7 +100,9 @@ def choose_queue(leads,state,now,cap,skip_sources=frozenset()):
         if j.get('source') in skip_sources: continue
         revisit.setdefault(url,Lead(j['title'],url,j['company'],j['source'],
             {'_trusted_adapter':'greenhouse_recheck','board_token':j['public_api_board'],'id':j['public_api_job_id']} if j.get('public_api_board') and j.get('public_api_job_id') else {'_discovery_kind':'dated_program_page'} if j.get('source_class')=='official_program' and j.get('type')=='program' else {}))
-    old=[x for x in revisit.values() if hours(known[x.url].get('last_attempt'),now)>=4]
+    # Open postings are re-checked once they were last tried recheck_hours ago
+    # (3 h: GitHub's six daily slots land roughly 3-4 h apart).
+    old=[x for x in revisit.values() if hours(known[x.url].get('last_attempt'),now)>=recheck_hours]
     old.sort(key=lambda x:(0 if known[x.url].get('deadline') and known[x.url]['deadline'] <= (now.date()+timedelta(days=7)).isoformat() else 1,
                            known[x.url].get('last_verified','')))
     # Interleave sources so one large board cannot monopolize all new slots.
@@ -200,6 +202,11 @@ def reclassify_stored(state,now):
         j['tier']=tier_for(role or 'core',bucket,j.get('type')=='program')
         # Re-check soon with the new rules; keep last_verified untouched.
         j['last_attempt']=None
+    # Postings rejected by earlier classifier rules get a fresh look under the
+    # new ones (e.g. bare "클라이언트" titles once read as "role unclear").
+    for url,r in list(state.get('rejected',{}).items()):
+        if r.get('reason') in ('role_unclear_or_not_programming','non_programming_role','not_game_development'):
+            del state['rejected'][url]
     state['classifier_version']=CLASSIFIER_VERSION
     state['reclassified']={'version':CLASSIFIER_VERSION,'at':now.isoformat(),'removed':removed}
 
@@ -276,7 +283,8 @@ def scan(config,state,now,http=None,env=None,renderer=None):
         if j.get('source') in authoritative and j.get('source') in listed_ok and j.get('status')!='closed' and url not in seen_urls:
             j.update(status='closed',closed_at=now.isoformat(),updated_at=now.isoformat(),last_attempt=now.isoformat(),
                      revision=j.get('revision',0)+1,last_error='removed_from_official_list')
-    queue=choose_queue(list(current.values()),state,now,int(config.get('max_details_per_scan',72)),skip_sources=frozenset(authoritative))
+    queue=choose_queue(list(current.values()),state,now,int(config.get('max_details_per_scan',72)),skip_sources=frozenset(authoritative),
+                     recheck_hours=float(config.get('recheck_after_hours',3)))
     chosen={x.url for x in queue}
     for lead in usable:
         if lead.url not in state['jobs'] and lead.url not in chosen and lead.url not in title_rejected and not lead.metadata:
@@ -382,13 +390,18 @@ def scan(config,state,now,http=None,env=None,renderer=None):
         if hours(r.get('last_attempt'),now)>24*14: del state['rejected'][url]
     for url,r in list(state['jobs'].items()):
         if r.get('status')=='closed' and hours(r.get('closed_at'),now)>24*90: del state['jobs'][url]
+    # Nothing was due: every open posting was tried within the re-check window
+    # (not the same as a run that verified nothing because sources failed).
+    recheck_hours=float(config.get('recheck_after_hours',3))
+    open_jobs=[j for j in state['jobs'].values() if j.get('status')!='closed']
+    nothing_due=not queue and bool(open_jobs) and all(hours(j.get('last_attempt'),now)<recheck_hours+1 for j in open_jobs)
     health_out=dict(version=state['version'],industry_expansion=expansion_health,
                    expanded_source_catalog=[{k:v for k,v in x.items() if k in ('id','name','url','mode','note','source_class','targets','reference_url','reference_status','entry_points','render_js')} for x in config['sources']],last_scan_kst=now.isoformat(),last_verified_scan_kst=state.get('last_verified_scan'),
                    sources=health,candidate_links=len(leads),unverified_candidates=pending[:150],
                    detail_attempts=len(queue),deferred_detail_links=len(state['pending']),source_class_counts=dict(Counter(s.get('source_class','job_board') for s in config['sources'])),verified_detail_records=verified,new_matches=created,changed_matches=changed,
                    detail_errors=errors,request_count=http.requests_made,classification_counts=dict(reasons),
                    title_filtered=dict(title_filtered),
-                   run_status='records_verified' if verified else 'degraded_no_verified_details',
+                   run_status='records_verified' if verified else 'nothing_due' if nothing_due else 'degraded_no_verified_details',
                    warning='Broadened rotating discovery, NOT exhaustive market coverage. Only successful listing/detail checks count; check source failures.')
     return state,health_out
 

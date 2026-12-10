@@ -204,3 +204,51 @@ def test_job_removed_from_a_greenhouse_board_is_closed():
     state, _ = scan({'sources': [s]}, state, NOW + timedelta(hours=5), GH([b]), env={})
     assert state['jobs'][url]['status'] == 'closed' and state['jobs'][url]['last_error'] == 'removed_from_official_list'
     assert state['jobs'][b['absolute_url']]['status'] == 'open'
+
+
+def _bare_page(title, exp='신입'):
+    return (f'<html><body><main><h1>{title}</h1><p>경력<br>{exp}</p><p>고용형태<br>정규직</p>'
+            f'<p>근무지역<br>서울</p><p>마감일<br>채용시 마감</p><section>게임 개발 스튜디오</section></main></body></html>')
+
+
+@pytest.mark.parametrize('title,src,kept', [
+    ('[피닉스다트 게임스튜디오] 신입 게임 클라이언트 모집', 'gamejob', True),
+    ('[신입] 산업기능요원 보충역 (클라이언트/서버)', 'gamejob', True),
+    ('클라이언트 정규직(수습 3개월) | 신입 및 경력 | 상시채용중', 'kog', True),
+    ('전문연구요원 서버', 'kog', True),
+    ('클라이언트 영업 담당자', 'gamejob', False),
+    ('게임 서버 운영 담당자', 'gamejob', False),
+])
+def test_bare_client_and_server_titles_are_programming_roles(title, src, kept):
+    lead = Lead(title, GJ.format(990000 + len(title)), '테스트 게임즈', src, {'_source_class': 'official_careers' if src == 'kog' else 'job_board'})
+    job, reason = analyze(lead, _bare_page(title), NOW.date())
+    assert (job is not None) == kept, reason
+
+
+def test_rule_change_gives_classifier_rejections_a_fresh_look():
+    from src.monitor import reclassify_stored
+    state = {'jobs': {}, 'rejected': {'a': {'reason': 'role_unclear_or_not_programming'}, 'b': {'reason': 'experience_over_3'},
+                                      'c': {'reason': 'request_budget_reached'}}}
+    reclassify_stored(state, NOW)
+    assert sorted(state['rejected']) == ['b', 'c']
+
+
+def test_open_postings_are_rechecked_after_three_hours():
+    from src.monitor import choose_queue
+    url = GJ.format(1)
+    state = {'jobs': {url: {'url': url, 'title': '게임 클라이언트 프로그래머', 'company': 'T', 'source': 'gamejob',
+                            'status': 'open', 'last_attempt': NOW.isoformat(), 'last_verified': NOW.isoformat()}}, 'rejected': {}}
+    assert choose_queue([], state, NOW + timedelta(hours=2), 10) == []
+    assert [l.url for l in choose_queue([], state, NOW + timedelta(hours=3), 10)] == [url]
+
+
+def test_run_with_nothing_due_is_not_reported_as_degraded():
+    url = GJ.format(2)
+    state = {'jobs': {url: {'url': url, 'title': '게임 클라이언트 프로그래머', 'company': 'T', 'source': 'gamejob', 'status': 'open',
+                            'first_seen': NOW.isoformat(), 'last_attempt': NOW.isoformat(), 'last_verified': NOW.isoformat(),
+                            'tier': 'primary', 'revision': 0}},
+             'rejected': {}, 'classifier_version': 8, 'url_scheme': 2}
+    src = dict(SOURCE, url='https://www.gamejob.co.kr/Recruit/joblist?x=3')
+    _, health = scan({'sources': [src], 'max_details_per_scan': 5}, state, NOW + timedelta(hours=1),
+                     FakeHTTP({src['url']: '<table></table>'}), env={})
+    assert health['run_status'] == 'nothing_due' and health['detail_attempts'] == 0

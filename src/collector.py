@@ -295,7 +295,9 @@ def extract_list(html: str, source: dict, page_url=None) -> list[Lead]:
             cells=row.find_all('td',recursive=False)
             if cells:
                 name=cells[0].get_text(' ',strip=True)
-                if name and len(name)<80 and name!=title:
+                # GameJob company pages put the posting itself in the first cell
+                # ("DevOps 엔지니어 채용공고 스크랩 경력3년↑ …"): not a company name.
+                if name and len(name)<=40 and name!=title and not re.search(r'채용공고|스크랩|학력무관|경력\s*\d',name):
                     company=name
         found[url]=Lead(title[:180],url,company,source['id'])
     if kind in ('official','pearlabyss'):

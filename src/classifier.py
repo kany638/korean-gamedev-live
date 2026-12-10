@@ -22,7 +22,7 @@ PROGRAM=re.compile(r'인턴십|인턴|공채|채용연계|넥토리얼|NexTorial
 TRAINING=re.compile(r'국비|아카데미|교육생|부트캠프|강사|튜터|교육과정',re.I)
 FULLDATE=r'(20\d{2})\s*(?:[./-]|년\s*)\s*(\d{1,2})\s*(?:[./-]|월\s*)\s*(\d{1,2})(?:일)?'
 DATE_RE=re.compile(FULLDATE)
-CLASSIFIER_VERSION=10
+CLASSIFIER_VERSION=11
 # Art/content titles that slipped through V5 (animation, 2D/3D character art,
 # "game art AI" internships, stylists, creators, UX research). A title that also
 # names programming work (e.g. "애니메이션 프로그래머") is still kept.
@@ -37,7 +37,7 @@ CORE_SPECIFIC=re.compile(r'클라이언트|client|게임\s*플레이|gameplay|�
     r'게임\s*서버|서버\s*(?:프로그래머|개발)|server\s*(?:programmer|developer)|게임\s*AI|game\s*AI|AI\s*프로그래머|물리|physics|툴\s*프로그래머|tools?\s*programmer|'
     r'테크니컬\s*아티스트|technical\s*artist|(?<![A-Za-z])TA(?![A-Za-z])|애니메이션\s*프로그래머|(?:콘|컨)텐츠\s*프로그래머|전투\s*프로그래머|게임\s*(?:프로그래머|개발자|프로그래밍)|game\s*(?:programmer|developer)',re.I)
 # Other technical work at game companies: published in the secondary feed.
-ADJACENT=re.compile(r'데이터|(?<![A-Za-z])data(?![A-Za-z])|머신\s*러닝|machine\s*learning|(?<![A-Za-z])ML(?![A-Za-z])|AI\s*(?:엔지니어|engineer|연구|research|응용|서비스|플랫폼|inference)|'
+ADJACENT=re.compile(r'시스템\s*엔지니어|system\s*engineer|네트워크\s*엔지니어|network\s*engineer|데이터|(?<![A-Za-z])data(?![A-Za-z])|머신\s*러닝|machine\s*learning|(?<![A-Za-z])ML(?![A-Za-z])|AI\s*(?:엔지니어|engineer|연구|research|응용|서비스|플랫폼|inference)|'
     r'research|리서치|연구|백엔드|backend|back-end|웹|(?<![A-Za-z])web(?![A-Za-z])|프론트|front|플랫폼|platform|devops|(?<![A-Za-z])SRE(?![A-Za-z])|인프라|infra|클라우드|cloud|'
     r'보안|security|(?<![A-Za-z])DBA(?![A-Za-z])|데이터베이스|빌드|(?<![A-Za-z])build(?![A-Za-z])|자동화|automation|SDET|앱\s*개발|iOS|안드로이드|android|ERP|정보\s*시스템',re.I)
 DEV_PHRASE=re.compile(r'(?:클라이언트|client|서버|server|엔진|engine(?!er)|언리얼|unreal|유니티|unity|C\+\+|C#|게임\s*플레이|gameplay|게임|game)\s*(?:개발|development|프로그래밍)|개발\s*[\(\[]?\s*(?:클라이언트|서버|언리얼|유니티)|[\(\[]\s*(?:클라이언트|서버|프로그래밍|프로그래머)\s*[\)\]]|AI\s*(?:응용\s*)?개발',re.I)

@@ -240,3 +240,26 @@ def test_latin_and_hangul_company_names_merge():
     a = dict(base, url='https://job.incruit.com/jobdb_info/jobpost.asp?job=2610270004514', title='[리니지 클래식] 서버 프로그래머 모집', company='엔씨')
     b = dict(base, url='https://www.jobkorea.co.kr/Recruit/GI_Read/50262160', title='[NC][리니지 클래식] 서버 프로그래머 모집', company='NC')
     assert len(merge_duplicates([a, b], NOW)) == 1
+
+
+@pytest.mark.parametrize('title,role', [
+    ('[그라비티] 시스템 엔지니어 채용', 'adjacent'),
+    ('[웹젠] 네트워크엔지니어(경력)', 'adjacent'),
+    ('[AION2] 게임 시스템 프로그래머', 'core'),
+    ('게임 클라이언트 프로그래머', 'core'),
+])
+def test_infrastructure_engineers_are_adjacent_roles(title, role):
+    from src.classifier import role_class
+    assert role_class(title) == role
+
+
+def test_gamejob_company_page_row_is_not_taken_as_company():
+    import yaml, copy
+    from pathlib import Path
+    cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / 'config.yaml').read_text())
+    configure_domains(cfg)
+    s = copy.deepcopy(next(x for x in cfg['sources'] if x['id'] == 'gamejob_companies'))
+    html = ('<table><tr><td>DevOps 엔지니어 채용공고 스크랩 경력3년↑ 학력무관 경기 > 성남시 온라인PC게임, 모바일게임</td>'
+            '<td><a href="/Recruit/GI_Read/View?GI_No=287058">DevOps 엔지니어</a></td></tr></table>')
+    leads = extract_list(html, s, 'https://www.gamejob.co.kr/Company/Detail?tabcode=3&M=11525585')
+    assert leads[0].company == '회사 원문 확인'

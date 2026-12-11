@@ -22,7 +22,7 @@ PROGRAM=re.compile(r'인턴십|인턴|공채|채용연계|넥토리얼|NexTorial
 TRAINING=re.compile(r'국비|아카데미|교육생|부트캠프|강사|튜터|교육과정',re.I)
 FULLDATE=r'(20\d{2})\s*(?:[./-]|년\s*)\s*(\d{1,2})\s*(?:[./-]|월\s*)\s*(\d{1,2})(?:일)?'
 DATE_RE=re.compile(FULLDATE)
-CLASSIFIER_VERSION=11
+CLASSIFIER_VERSION=12
 # Art/content titles that slipped through V5 (animation, 2D/3D character art,
 # "game art AI" internships, stylists, creators, UX research). A title that also
 # names programming work (e.g. "애니메이션 프로그래머") is still kept.

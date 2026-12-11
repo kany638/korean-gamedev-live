@@ -137,3 +137,5 @@ Three 스타픽시스튜디오 postings were closed early on GameJob but stayed 
 programming lists, JobKorea company pages) now trigger an immediate re-check of any stored posting that drops
 off them (once per disappearance). The Mac trigger also starts a new scan 45 minutes after one that could not
 reach JobKorea/GameJob, instead of waiting three hours.
+- When one board's copy of a job is found closed after another copy was last checked, the open copy is
+  re-checked in the next run (the same 스타픽시스튜디오 job closed early on JobKorea too).

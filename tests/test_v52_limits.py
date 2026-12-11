@@ -318,3 +318,27 @@ def test_posting_that_drops_off_a_complete_list_is_rechecked_at_once():
     state, _ = scan({'sources': [src], 'max_details_per_scan': 5, 'recheck_after_hours': 6},
                     {'jobs': {url: job}, 'classifier_version': CLASSIFIER_VERSION, 'url_scheme': 3}, later, H(), env={})
     assert url in H.calls and state['jobs'][url]['status'] == 'closed'
+
+
+def test_open_copy_is_rechecked_when_another_copy_was_closed_later():
+    from datetime import timedelta
+    from src.monitor import choose_queue
+    gj = 'https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287135'
+    jk = 'https://www.jobkorea.co.kr/Recruit/GI_Read/50393457'
+    state = {'jobs': {
+        gj: dict(url=gj, title='[메이플스타/MSW] 게임 플레이 프로그래머', company='스타픽시스튜디오', source='gamejob', status='closed',
+                 closed_at=(NOW + timedelta(hours=1)).isoformat(), last_attempt=(NOW + timedelta(hours=1)).isoformat()),
+        jk: dict(url=jk, title='[메이플스타/MSW] 게임 플레이 프로그래머', company='㈜스타픽시스튜디오', source='jobkorea', status='open',
+                 first_seen=NOW.isoformat(), last_attempt=NOW.isoformat(), last_verified=NOW.isoformat(), tier='primary', revision=0)},
+        'rejected': {}, 'classifier_version': CLASSIFIER_VERSION, 'url_scheme': 3}
+    page = ('<html><head><title>㈜스타픽시스튜디오 채용 - [메이플스타/MSW] 게임 플레이 프로그래머 | 잡코리아</title></head><body><main>'
+            '<h1>[메이플스타/MSW] 게임 플레이 프로그래머</h1><p>접수기간 · 방법 마감되었습니다. 시작일 2026.11.18(수) 마감일 2026.12.18(금)</p>'
+            '</main></body></html>')
+    src = {'id': 'jobkorea', 'name': '잡코리아', 'mode': 'html', 'kind': 'jobkorea', 'url': 'https://www.jobkorea.co.kr/Search/?x=1',
+           'domains': ['jobkorea.co.kr'], 'source_class': 'job_board'}
+    class H:
+        requests_made = 0
+        def get(self, u):
+            return {src['url']: '<main></main>', jk: page}[u]
+    out, _ = scan({'sources': [src], 'max_details_per_scan': 5, 'recheck_after_hours': 6}, state, NOW + timedelta(hours=2), H(), env={})
+    assert out['jobs'][jk]['status'] == 'closed'

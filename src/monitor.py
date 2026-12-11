@@ -301,6 +301,20 @@ def scan(config,state,now,http=None,env=None,renderer=None):
             j.pop('left_list_at',None)
         elif not j.get('left_list_at'):
             j['left_list_at']=now.isoformat(); j['last_attempt']=None
+    # The same job posted on several boards is usually closed on all of them: when
+    # one copy was found closed after another copy was last checked, re-check
+    # that open copy now instead of at its next scheduled re-check.
+    closed_copies={}
+    for j in state['jobs'].values():
+        if j.get('status')=='closed' and j.get('closed_at'):
+            closed_copies.setdefault(_title_key(j.get('title'),j.get('company')),[]).append(j)
+    for url,j in state['jobs'].items():
+        if j.get('status')=='closed' or j.get('verification')=='email_alert_metadata': continue
+        key=_title_key(j.get('title'),j.get('company'))
+        if len(key)<4: continue
+        for c in closed_copies.get(key,[]):
+            if c.get('url')!=url and _same_company(c.get('company'),j.get('company')) and (c.get('closed_at') or '')>(j.get('last_attempt') or ''):
+                j['last_attempt']=None; break
     queue=choose_queue(list(current.values()),state,now,int(config.get('max_details_per_scan',72)),skip_sources=frozenset(authoritative),
                      recheck_hours=float(config.get('recheck_after_hours',3)))
     chosen={x.url for x in queue}

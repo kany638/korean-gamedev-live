@@ -15,9 +15,14 @@ class PublicRenderer:
         self.http=http; self.config=config; self.used=0
         self._pw=None; self._browser=None; self.blocked_resources=0
 
-    def render(self,url,source,initial_html):
+    def render(self,url,source,initial_html,purpose='list'):
         if not self.config.get('enabled',False): raise FetchError('browser_disabled')
-        if self.used>=int(self.config.get('max_pages_per_run',24)):
+        limit=int(self.config.get('max_pages_per_run',24))
+        # Listing pages are rendered first in a run; keep some pages for
+        # re-checking known postings whose pages need a browser (KOG), or
+        # those postings are never re-verified.
+        reserve=int(self.config.get('detail_reserve',0)) if purpose=='list' else 0
+        if self.used>=limit-reserve:
             raise FetchError('browser_page_budget_reached')
         self.used+=1
         allowed=list(source.get('domains',[]))+list(source.get('browser_resource_domains',[]))

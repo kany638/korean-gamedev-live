@@ -1226,7 +1226,10 @@ max_runtime_seconds: 1320
 max_listing_runtime_seconds: 720
 browser:
   enabled: true
-  max_pages_per_run: 24
+  # 24 pages for listings as before, plus 8 kept for re-checking postings whose
+  # pages need a browser (listings used to take all 24; KOG went unverified).
+  max_pages_per_run: 32
+  detail_reserve: 8
   timeout_ms: 18000
   settle_ms: 1800
 max_pending_leads: 1800

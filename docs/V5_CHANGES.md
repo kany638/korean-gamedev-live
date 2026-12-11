@@ -170,3 +170,5 @@ Nexon, Neople and Gravity serve bot checks and NC's list is script-only, so the 
   is the event's link and the captured page is listed as another posting place.
 - After the scan `tools/capture_issues.py report` comments each posting's result on the issue (on the
   calendar with its tier and deadline, or the reason it was left out) and closes it.
+- The browser renderer keeps 8 of its now 32 pages per run for re-checking postings whose pages need a
+  browser: listing pages used to take all 24, so KOG's postings went a day without being re-verified.

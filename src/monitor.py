@@ -356,7 +356,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
                 '_game_company_source':bool(src.get('game_companies_only') or lead.metadata.get('_game_company_source'))})
             job,reason=analyze(lead,html,now.date())
             if reason=='unreadable' and html and src.get('render_js'):
-                html=renderer.render(lead.url,src,html)
+                html=renderer.render(lead.url,src,html,'detail')
                 job,reason=analyze(lead,html,now.date())
             reasons[reason]+=1
             # A page fetched successfully but unparsable is not a verified listing.

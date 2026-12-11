@@ -355,3 +355,23 @@ def test_jobkorea_closed_status_outside_the_main_section_is_seen():
     open_page = page.replace('마감되었습니다. ', '남은기간 D-7 ')
     assert analyze(Lead('[메이플스타/MSW] 게임 플레이 프로그래머', 'https://www.jobkorea.co.kr/Recruit/GI_Read/50393457',
                         '㈜스타픽시스튜디오', 'jobkorea'), open_page, NOW.date())[1] == 'matched'
+
+
+def test_browser_keeps_pages_for_rechecking_postings():
+    import pytest
+    from src.browser import PublicRenderer
+    from src.transport import FetchError
+    r = PublicRenderer(None, {'enabled': True, 'max_pages_per_run': 32, 'detail_reserve': 8})
+    r.used = 24
+    with pytest.raises(FetchError) as e:
+        r.render('https://www.kog.co.kr/recruit/info', {'domains': ['kog.co.kr']}, '', 'list')
+    assert e.value.code == 'browser_page_budget_reached'
+    # A posting re-check may still use the reserved pages (this one stops at the
+    # domain check, after the budget check passed).
+    with pytest.raises(FetchError) as e:
+        r.render('https://elsewhere.example/1', {'domains': ['kog.co.kr']}, '', 'detail')
+    assert e.value.code == 'browser_domain_not_approved'
+    r.used = 32
+    with pytest.raises(FetchError) as e:
+        r.render('https://www.kog.co.kr/recruit/notice/1', {'domains': ['kog.co.kr']}, '', 'detail')
+    assert e.value.code == 'browser_page_budget_reached'

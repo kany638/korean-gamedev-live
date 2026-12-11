@@ -282,3 +282,13 @@ def test_host_is_skipped_after_three_network_failures():
     with pytest.raises(FetchError, match='host_blocked_this_run'):
         h.get('https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=2')
     assert Down.calls == 3
+
+
+def test_posting_text_stored_as_company_is_replaced_from_the_page():
+    page = ('<main><h1>DevOps 엔지니어</h1><p>경력<br>경력무관</p><p>근무지역<br>경기 > 성남시</p>'
+            '<p>게임 서비스 인프라 자동화와 배포 파이프라인 운영 업무를 맡습니다.</p></main>'
+            '<div>기업정보 기업정보 상세보기 ㈜위메이드 연봉정보 대표자명</div>')
+    junk = 'DevOps 엔지니어 채용공고 스크랩 경력3년↑ 학력무관 경기 > 성남시 온라인PC게임, 모바일게임'
+    job, reason = analyze(Lead('DevOps 엔지니어', 'https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287058', junk,
+                               'gamejob_companies', {'_game_company_source': True}), page, NOW.date())
+    assert reason == 'matched' and job['company'] == '㈜위메이드'

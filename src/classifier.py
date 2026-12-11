@@ -410,6 +410,11 @@ def posting_explicitly_closed(html):
     return bool(CLOSED_BANNER.search(page))
 
 
+# A list row's text mistaken for a company ("DevOps 엔지니어 채용공고 스크랩
+# 경력3년↑ 학력무관 …") counts as no company, so the posting page fills it.
+POSTING_TEXT_AS_COMPANY=re.compile(r'채용공고|스크랩|학력무관|경력\s*\d+\s*년|^.{41,}$')
+
+
 def page_company(html):
     """Employer name from a GameJob detail page's company box
     ("기업정보 상세보기 (주)웹젠 연봉정보"), for postings whose list row had none."""
@@ -484,7 +489,7 @@ def analyze(lead:Lead,html:str|None,asof:date):
             org=structured.get('hiringOrganization',{})
             if isinstance(org,dict) and org.get('name'):
                 company=plain(org['name'])
-        if company=='회사 원문 확인':
+        if company=='회사 원문 확인' or POSTING_TEXT_AS_COMPANY.search(company or ''):
             company=page_company(html) or company
     if TRAINING.search(title): return None,'training_not_job'
     if NON_GAME_INDUSTRY.search(title): return None,'not_game_development'

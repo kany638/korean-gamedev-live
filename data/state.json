@@ -6106,7 +6106,8 @@
       "verification": "direct_page_parsed"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287058": {
-      "company": "DevOps 엔지니어 채용공고 스크랩 경력3년↑ 학력무관 경기 > 성남시 온라인PC게임, 모바일게임",
+      "company": "㈜위메이드",
+      "company_source": "GameJob posting page 2026-12-11",
       "deadline": "2026-12-15",
       "deadline_at": null,
       "deadline_basis": "공고의 명시적 마감일 · 시각 미확인",

@@ -180,6 +180,76 @@ FETCHABLE_EMAIL_HOSTS = ('gamejob.co.kr', 'jobkorea.co.kr', 'job.incruit.com')
 EMAIL_LEADS_PATH = Path(__file__).resolve().parent.parent / 'data' / 'email_leads.json'
 
 
+CAPTURE_LEADS_PATH = Path(__file__).resolve().parent.parent / 'data' / 'capture_leads.json'
+# Careers sites that open only in a person's browser (bot checks or script-only
+# pages). The owner's "캘린더로 보내기" capture of the job cards is the record.
+CAPTURE_SITES = {
+    'careers.nexon.com': '넥슨', 'nexon.com': '넥슨', 'careers.ncsoft.com': 'NC',
+    'neople.co.kr': '네오플', 'gravity.co.kr': '그라비티', 'devcat.com': '데브캣',
+}
+NEXON_GROUP = re.compile(r'넥슨게임즈|넥슨코리아|네오플|데브캣|니트로\s*스튜디오|엔엑스씨|넥슨네트웍스|넥슨스페이스|띵소프트|'
+                         r'엠바크\s*스튜디오|민트로켓|넥슨유니버스|오렌지\s*스튜디오')
+# NC cards start with the company: "NC 경력 …", "NC AI 단기 …", "퍼스트스파크게임즈 경력 …".
+CARD_COMPANY = re.compile(r'^\s*(\S+(?:\s+AI)?)\s+(?:경력|신입|인턴|단기|계약|전환형|경력무관|무관)\b')
+CAPTURE_QUERY_KEEP = re.compile(r'^(?:no|seq|idx|uid|id|jobid|job_id|recruitno|recruit_no|annoid|anno_id|noticeid|notice_id|rno|'
+                                r'companyid|corpcode|gi_no|rec_idx)$', re.I)
+CARD_RANGE_END = re.compile(r'~\s*(20\d\d)[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})')
+
+
+def capture_url(url: str) -> str:
+    """The posting link as stored: https only, no fragment, only id-like query fields."""
+    p = urlparse(str(url or '').strip())
+    if p.scheme != 'https' or not p.hostname or p.username or p.password or p.port not in (None, 443):
+        return ''
+    query = urlencode([(k, v) for k, v in parse_qsl(p.query) if CAPTURE_QUERY_KEEP.match(k)])
+    return urlunparse(('https', p.hostname.lower(), p.path or '/', '', query, ''))
+
+
+def capture_site(host: str) -> str | None:
+    return next((d for d in CAPTURE_SITES if host == d or host.endswith('.' + d)), None)
+
+
+def capture_company(host: str, text: str, site_title: str = '') -> str:
+    site = capture_site(host)
+    if site in ('careers.nexon.com', 'nexon.com'):
+        m = NEXON_GROUP.search(text)
+        return m.group(0) if m else CAPTURE_SITES[site]
+    m = CARD_COMPANY.match(text)
+    if site == 'careers.ncsoft.com' and m:
+        return m.group(1)
+    if site:
+        return CAPTURE_SITES[site]
+    return clean_text(re.split(r'\s[|·\-–]\s', site_title or '')[0])[:60] or '회사 원문 확인'
+
+
+def capture_records(rows, source) -> list[Lead]:
+    """Leads from data/capture_leads.json (owner captures, written by tools/capture_issues.py)."""
+    out = []
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict):
+            continue
+        url = capture_url(r.get('url'))
+        title = clean_text(str(r.get('title') or ''))[:180]
+        text = clean_text(str(r.get('text') or ''))[:200]
+        if not url or len(title) < 3:
+            continue
+        host = urlparse(url).hostname or ''
+        company = capture_company(host, text, str(r.get('site') or ''))
+        if host.endswith(FETCHABLE_EMAIL_HOSTS):
+            # A board the scanner can open: the normal detail check decides.
+            out.append(Lead(title, url, company, source['id']))
+            continue
+        end = CARD_RANGE_END.search(text)
+        studio = capture_site(host) is not None and not re.search(r'(?<![A-Za-z])AI$', company)
+        out.append(Lead(title, url, company, source['id'], {
+            '_trusted_adapter': 'owner_capture', 'capture_seen_at': r.get('last_seen'), 'capture_text': text,
+            'capture_deadline': f'{end.group(1)}-{int(end.group(2)):02d}-{int(end.group(3)):02d}' if end else None,
+            # A studio's own careers site lists that studio's jobs; any other page
+            # (or NC AI, an AI company) needs game evidence like a job board.
+            '_game_company_source': studio, '_source_class': 'official_careers' if studio else 'job_board'}))
+    return out
+
+
 def email_relay_records(rows, source) -> list[Lead]:
     """Leads from data/email_leads.json, written by tools/mac_email_relay.py."""
     out = []
@@ -656,6 +726,16 @@ def crawl_lists(config: dict,http,env=None,renderer=None,run_index=0):
             continue
         if mode in ('manual','authorized_only'):
             h['status']='manual_or_authorized_source_required'; continue
+        if mode=='capture_relay':
+            path=Path(s['path']) if s.get('path') else CAPTURE_LEADS_PATH
+            try:
+                rows=json.loads(path.read_text('utf-8')) if path.exists() else []
+            except (OSError,ValueError):
+                h['status']='captures_unreadable'; continue
+            store(capture_records(rows,s),h)
+            h.update(status='candidates_found' if h['discovered'] else 'no_captures',records_returned=len(rows),links_seen=len(rows))
+            h['last_listing_ok']=True
+            continue
         if mode=='email_relay':
             path=Path(s['path']) if s.get('path') else EMAIL_LEADS_PATH
             try:

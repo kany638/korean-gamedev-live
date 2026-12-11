@@ -142,3 +142,31 @@ reach JobKorea/GameJob, instead of waiting three hours.
 - JobKorea prints "마감되었습니다. 시작일 … 마감일 …" outside the posting's main section, so an early-closed
   JobKorea posting was re-checked but read as open. That status line now counts on the whole page (checked
   against 144 saved real pages: every closed page detected, no open page misread).
+
+## V5.3 — "캘린더로 보내기" capture button (2026-12-11)
+
+Nexon, Neople and Gravity serve bot checks and NC's list is script-only, so the scanner cannot read them
+(and does not try to get around that). The owner can, in their own browser:
+
+- `site/capture.html` (link on the dashboard) installs a bookmarklet built from `tools/capture_bookmarklet.js`
+  by `tools/build_capture_page.py` (a test keeps the page and the source in step).
+- On a careers list the bookmarklet scrolls until every card has loaded, reads the visible job cards (link,
+  title, card text such as company, 신입/경력 and the application period), keeps development-related ones, and
+  shows a small panel. Its button opens a pre-filled GitHub issue (payload: deflate + base64url JSON, about
+  80 postings per issue; bigger lists are split into 1/2, 2/3 …). Nothing is sent until the owner submits.
+  On a single posting's page it sends that posting. Tested on careers.ncsoft.com: all 68 cards loaded,
+  10 development-related sent, including the one programming job (리니지 클래식 서버 프로그래머).
+- The issue starts a scan at once (`issues: opened`). Only issues the repository owner opened with the
+  capture marker are read, by the workflow condition and again by `tools/capture_issues.py`; any other
+  issue runs nothing and is kept out of the scan queue. Issue text never reaches a shell command.
+- `tools/capture_issues.py fetch` decodes the owner's issues into `data/capture_leads.json` (link, title,
+  card text, capture time; 30 days). The `owner_captures` source turns them into leads: studio pages get the
+  studio as employer (Nexon subsidiaries and NC's companies read from the card; NC AI needs game evidence
+  like a job board), the card's period end becomes the deadline, and the usual classifier rules apply.
+  Captured pages are never fetched. Links on boards the scanner can open (GameJob/JobKorea/Incruit) get the
+  normal detail check instead.
+- Records are marked `owner_capture_metadata`, count as current for ten days after the last capture (then
+  "재확인"), and drop after 30 days. When the same job is also on a board the scanner re-checks, that copy
+  is the event's link and the captured page is listed as another posting place.
+- After the scan `tools/capture_issues.py report` comments each posting's result on the issue (on the
+  calendar with its tier and deadline, or the reason it was left out) and closes it.

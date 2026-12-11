@@ -454,6 +454,14 @@ def analyze(lead:Lead,html:str|None,asof:date):
     if email_alert:
         html=('<main><h1>'+html_lib.escape(lead.title)+'</h1><p>채용 알림 메일 · '+html_lib.escape(lead.company)+
               '</p><p>메일에 담긴 제목·회사·링크만 확인. 경력·마감일·자격요건은 원문 공고에서 확인</p></main>')
+    capture=lead.metadata.get('_trusted_adapter')=='owner_capture'
+    if capture:
+        # The job card the owner captured on a careers page that opens only in a
+        # browser: title, company, 신입/경력 and the application period.
+        end=lead.metadata.get('capture_deadline')
+        card=re.sub(r'\d{4}[./-]\s*\d{1,2}[./-]\s*\d{1,2}\s*~\s*\d{4}[./-]\s*\d{1,2}[./-]\s*\d{1,2}','',str(lead.metadata.get('capture_text') or ''))
+        html=('<main><h1>'+html_lib.escape(lead.title)+'</h1><p>직접 연 채용 페이지의 공고 카드 · '+html_lib.escape(lead.company)+'</p><p>'+
+              html_lib.escape(card)+'</p>'+('<p>마감일 '+html_lib.escape(end.replace('-','.'))+'</p>' if end else '')+'</main>')
     structured=None
     title=lead.title
     company=lead.company
@@ -567,10 +575,11 @@ def analyze(lead:Lead,html:str|None,asof:date):
     if tier=='review': score=min(score,60)
     elif tier=='stretch': score=min(score,80)
     # General API metadata may omit the actual detailed required qualifications.
-    verification='official_public_api' if (gh is not None or lv is not None) else 'official_list_metadata' if listed else 'email_alert_metadata' if email_alert else 'authorized_api_metadata' if api else 'direct_page_parsed'
+    verification='official_public_api' if (gh is not None or lv is not None) else 'official_list_metadata' if listed else 'email_alert_metadata' if email_alert else 'owner_capture_metadata' if capture else 'authorized_api_metadata' if api else 'direct_page_parsed'
     note=('API 요약 필드만 확인. 상세 지원조건/포트폴리오/졸업자 제한은 원문 검토.' if api else
           '공식 채용 목록의 제목·경력구분·직무·마감일만 확인. 상세 자격요건은 원문 검토.' if listed else
           '채용 알림 메일의 제목·회사·링크만 확인(이 사이트는 자동 확인 불가). 경력·마감일·자격요건은 원문 공고에서 확인.' if email_alert else
+          '직접 연 채용 페이지의 공고 카드(제목·회사·경력 구분·접수기간)만 확인(이 사이트는 자동 확인 불가). 자격요건은 원문 공고에서 확인.' if capture else
           '자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.')
     job=dict(title=normalize(title)[:180],company=normalize(company)[:90],url=lead.url,
         source=lead.source,location=normalize(location) or '근무지 확인 필요',

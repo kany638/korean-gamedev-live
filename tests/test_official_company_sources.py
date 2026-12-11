@@ -24,8 +24,9 @@ def test_registry_separates_companies_programs_boards():
     from collections import Counter
     # V5: Krafton group boards are separate official sources (one per Greenhouse board).
     # V5.2: + JobKorea and GameJob company-page sources and the email-alert relay (job boards).
-    assert Counter(s['source_class'] for s in CFG['sources'])=={'official_careers':37,'official_program':3,'job_board':12}
-    assert len({s['id'] for s in CFG['sources']})==52
+    # V5.3: + the owner's careers-page captures (listed with the boards).
+    assert Counter(s['source_class'] for s in CFG['sources'])=={'official_careers':37,'official_program':3,'job_board':13}
+    assert len({s['id'] for s in CFG['sources']})==53
 
 @pytest.mark.parametrize('source',OFFICIAL,ids=[s['id'] for s in OFFICIAL])
 def test_every_official_source_has_exact_route_and_provenance(source):

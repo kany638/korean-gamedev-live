@@ -939,6 +939,21 @@ sources:
   - https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1,2,3,16,18&career=1_3
   - https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=12&career_stat=0,2
   - https://www.gamejob.co.kr/Recruit/joblist?menucode=searchall
+- id: owner_captures
+  name: 직접 보낸 채용 페이지 (넥슨·NC·네오플·그라비티 등, 캘린더로 보내기 버튼)
+  url: https://kany638.github.io/korean-gamedev-live/capture.html
+  mode: capture_relay
+  kind: capture_relay
+  domains: []
+  note: Job cards the owner sends with the capture bookmarklet from careers sites that open only in a person's
+    browser (bot checks or script-only pages). Each capture is a GitHub issue the owner submits;
+    tools/capture_issues.py copies its postings (link, title, card text) into data/capture_leads.json and
+    reports the result on the issue. Published from the card, marked as such, and current for ten days after
+    the last capture unless the card's application period ends first. Listed with the boards, while each captured
+    studio posting is marked as that studio's own careers page.
+  source_class: job_board
+  priority: 2
+  render_js: false
 - id: email_alerts
   name: 채용 알림 메일 (Mac Mail에서 공고 링크만 전달)
   url: https://github.com/kany638/korean-gamedev-live/blob/main/data/email_leads.json

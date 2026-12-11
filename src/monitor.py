@@ -81,6 +81,10 @@ def title_out_of_scope(title,source='',company='',typ=''):
     return None
 
 
+# Postings the scanner cannot open itself; only a new alert email or capture refreshes them.
+UNCHECKABLE=('email_alert_metadata','owner_capture_metadata')
+
+
 def choose_queue(leads,state,now,cap,skip_sources=frozenset(),recheck_hours=3):
     known=state['jobs']; cache=state.setdefault('rejected',{})
     new=[]; revisit={}
@@ -97,8 +101,9 @@ def choose_queue(leads,state,now,cap,skip_sources=frozenset(),recheck_hours=3):
             # to read the employer from its page.
             if not (j.get('company')=='회사 원문 확인' and j.get('source')=='gamejob' and not j.get('company_backfill_tried')):
                 continue
-        # Email-alert postings are only refreshed by a new alert email.
-        if j.get('verification')=='email_alert_metadata': continue
+        # Email-alert and owner-captured postings are only refreshed by a new
+        # alert email or a new capture: the scanner cannot open those pages.
+        if j.get('verification') in UNCHECKABLE: continue
         # Complete official lists are re-read every run; their script-only pages are not.
         if j.get('source') in skip_sources: continue
         revisit.setdefault(url,Lead(j['title'],url,j['company'],j['source'],
@@ -309,7 +314,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
         if j.get('status')=='closed' and j.get('closed_at'):
             closed_copies.setdefault(_title_key(j.get('title'),j.get('company')),[]).append(j)
     for url,j in state['jobs'].items():
-        if j.get('status')=='closed' or j.get('verification')=='email_alert_metadata': continue
+        if j.get('status')=='closed' or j.get('verification') in UNCHECKABLE: continue
         key=_title_key(j.get('title'),j.get('company'))
         if len(key)<4: continue
         for c in closed_copies.get(key,[]):
@@ -342,12 +347,13 @@ def scan(config,state,now,http=None,env=None,renderer=None):
                 lead=Lead(lead.title,lead.url,lead.company,lead.source,{'_trusted_adapter':'greenhouse_public_api',
                     'board_token':lead.metadata['board_token'],'record':record})
                 html=None
-            elif lead.metadata.get('_trusted_adapter') in ('saramin_api','lever_public_api','official_list_api','email_alert'):
+            elif lead.metadata.get('_trusted_adapter') in ('saramin_api','lever_public_api','official_list_api','email_alert','owner_capture'):
                 html=None
             else:
                 html=http.get(lead.url)
-            lead=Lead(lead.title,lead.url,lead.company,lead.source,{**lead.metadata,'_source_class':src.get('source_class','job_board'),
-                                                                  '_game_company_source':bool(src.get('game_companies_only'))})
+            lead=Lead(lead.title,lead.url,lead.company,lead.source,{**lead.metadata,
+                '_source_class':lead.metadata.get('_source_class') or src.get('source_class','job_board'),
+                '_game_company_source':bool(src.get('game_companies_only') or lead.metadata.get('_game_company_source'))})
             job,reason=analyze(lead,html,now.date())
             if reason=='unreadable' and html and src.get('render_js'):
                 html=renderer.render(lead.url,src,html)
@@ -394,6 +400,10 @@ def scan(config,state,now,http=None,env=None,renderer=None):
             if lead.metadata.get('_trusted_adapter')=='email_alert' and lead.metadata.get('email_seen_at'):
                 # Only the alert email vouches for this posting: its age is the record's age.
                 job['last_verified']=lead.metadata['email_seen_at']
+            if lead.metadata.get('_trusted_adapter')=='owner_capture' and lead.metadata.get('capture_seen_at'):
+                # Likewise the owner's capture: the record is as old as the capture.
+                job['last_verified']=lead.metadata['capture_seen_at']
+                job['source_class']=lead.metadata.get('_source_class') or job['source_class']
             state['jobs'][lead.url]=job
         except Exception as exc:
             errors+=1
@@ -457,8 +467,10 @@ def published_jobs(state,now,cfg):
             continue
         if j.get('deadline') and j['deadline']<(now.date()-timedelta(days=14)).isoformat(): continue
         # Email-alert postings cannot be re-checked; they count as current for
-        # three weeks after the last email that mentioned them.
-        limit=24*21 if j.get('verification')=='email_alert_metadata' else float(cfg.get('stale_after_hours',48))
+        # three weeks after the last email that mentioned them, and owner
+        # captures for ten days (the capture page asks for a weekly capture).
+        limit=(24*21 if j.get('verification')=='email_alert_metadata' else 24*10 if j.get('verification')=='owner_capture_metadata'
+               else float(cfg.get('stale_after_hours',48)))
         j['stale']=hours(j.get('last_verified'),now)>limit
         if j['stale'] and hours(j.get('last_verified'),now)>24*30: continue
         out.append(j)
@@ -502,8 +514,10 @@ def merge_duplicates(jobs,now):
     def rank(j):
         dl=j.get('deadline')
         # A copy that states the exact closing time beats one with the date only.
+        # A copy the scanner re-checks (and can close) beats an alert-email or
+        # captured copy of the same job, which only the owner can refresh.
         return (j.get('status')=='closed', bool(j.get('stale')), bool(dl and dl<today), dl is None,
-                dl or '', not j.get('deadline_at'), hours(j.get('last_verified'),now))
+                j.get('verification') in UNCHECKABLE, dl or '', not j.get('deadline_at'), hours(j.get('last_verified'),now))
     groups=[]
     for j in jobs:
         key=_title_key(j.get('title'),j.get('company'))

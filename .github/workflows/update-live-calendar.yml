@@ -15,6 +15,9 @@ on:
       - 'site/index.html'
       - 'site/dashboard.js'
       - 'site/style.css'
+  # The owner's "캘린더로 보내기" capture (site/capture.html) opens an issue: scan right away.
+  issues:
+    types: [opened]
   schedule:
     # UTC: 23:12 / 04:12 / 11:12 = KST 08:12 / 13:12 / 20:12 (the original three).
     - cron: '12 4,11,23 * * *'
@@ -27,13 +30,18 @@ permissions:
   pages: write
   id-token: write
   actions: write   # only for the keep-alive step below
+  issues: write    # only to report on and close the owner's capture issues
 
 concurrency:
-  group: korean-gamedev-live
+  # An issue that is not the owner's capture issue runs nothing: it gets its own
+  # group so it cannot displace a scan waiting in the queue.
+  group: ${{ (github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && contains(github.event.issue.body, 'calendar-capture v1'))) && 'korean-gamedev-live' || format('issue-{0}', github.event.issue.number) }}
   cancel-in-progress: false
 
 jobs:
   scan:
+    # Issue events start a scan only for the owner's own capture issues.
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && contains(github.event.issue.body, 'calendar-capture v1'))
     runs-on: ubuntu-latest
     timeout-minutes: 32
     steps:
@@ -52,6 +60,11 @@ jobs:
         run: python -m playwright install --with-deps chromium
       - name: Unit and simulated integration tests
         run: python -m pytest -q
+      - name: Read the owner's careers-page captures (issues)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/capture_issues.py fetch
       - name: Scan public and optionally approved API sources
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
@@ -66,7 +79,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/state.json site/*.ics site/jobs.json site/health.json site/source_catalog.json
+          git add data/state.json data/capture_leads.json site/*.ics site/jobs.json site/health.json site/source_catalog.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update public vacancy feed [skip ci]'
             # A code change may have landed on main during this scan; replay the
@@ -76,6 +89,11 @@ jobs:
               git pull --rebase origin main
             done
           fi
+      - name: Report capture results on the issues and close them
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/capture_issues.py report
       - name: Keep the schedule alive (public repos pause cron after 60 quiet days)
         continue-on-error: true
         env:

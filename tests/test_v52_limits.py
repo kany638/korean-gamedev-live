@@ -292,3 +292,29 @@ def test_posting_text_stored_as_company_is_replaced_from_the_page():
     job, reason = analyze(Lead('DevOps 엔지니어', 'https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287058', junk,
                                'gamejob_companies', {'_game_company_source': True}), page, NOW.date())
     assert reason == 'matched' and job['company'] == '㈜위메이드'
+
+
+def test_posting_that_drops_off_a_complete_list_is_rechecked_at_once():
+    from datetime import timedelta
+    url = 'https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287038'
+    other = 'https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287999'
+    job = dict(url=url, title='[메이플스타/MSW] 플랫폼 엔지니어', company='스타픽시스튜디오', source='gamejob', status='open',
+               deadline='2026-12-18', first_seen='2026-11-20T00:00:00+09:00', last_verified=NOW.isoformat(),
+               last_attempt=NOW.isoformat(), tier='primary', revision=0)
+    src = {'id': 'gamejob', 'name': '게임잡', 'mode': 'html', 'kind': 'gamejob', 'url': 'https://www.gamejob.co.kr/Recruit/joblist?x=9',
+           'domains': ['gamejob.co.kr'], 'source_class': 'job_board', 'lists_all_open': True}
+    listing = ('<table><tr><td>테스트</td><td><a href="/Recruit/GI_Read/View?GI_No=287999">게임 서버 프로그래머</a></td></tr></table>')
+    closed_page = ('<main><h1>[메이플스타/MSW] 플랫폼 엔지니어</h1><p>접수안내 남은기간 마감되었습니다. 시작일 2026-11-18(수) '
+                   '마감일 2026-12-10(목)</p></main>')
+    open_page = ('<main><h1>게임 서버 프로그래머</h1><p>경력<br>신입</p><p>근무지역<br>서울</p><p>마감일<br>2027-01-10</p>'
+                 '<p>게임 개발</p></main>')
+    class H:
+        requests_made = 0
+        calls = []
+        def get(self, u):
+            H.calls.append(u)
+            return {src['url']: listing, url: closed_page, other: open_page}[u]
+    later = NOW + timedelta(hours=1)          # inside the 6 h re-check window
+    state, _ = scan({'sources': [src], 'max_details_per_scan': 5, 'recheck_after_hours': 6},
+                    {'jobs': {url: job}, 'classifier_version': CLASSIFIER_VERSION, 'url_scheme': 3}, later, H(), env={})
+    assert url in H.calls and state['jobs'][url]['status'] == 'closed'

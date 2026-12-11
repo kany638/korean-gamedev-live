@@ -287,6 +287,20 @@ def scan(config,state,now,http=None,env=None,renderer=None):
         if j.get('source') in authoritative and j.get('source') in listed_ok and j.get('status')!='closed' and url not in seen_urls:
             j.update(status='closed',closed_at=now.isoformat(),updated_at=now.isoformat(),last_attempt=now.isoformat(),
                      revision=j.get('revision',0)+1,last_error='removed_from_official_list')
+    # Lists that show every open posting in scope (GameJob's programming lists,
+    # read to the last page; JobKorea company pages): a posting that drops off
+    # one was usually closed early, so it is re-checked in this run instead of
+    # waiting for its next scheduled re-check. Once per disappearance.
+    complete_lists={h['id'] for h in health
+                    if next((s for s in config['sources'] if s['id']==h['id'] and s.get('lists_all_open')),None)
+                    and h.get('pages') and all(p.get('status') in ('html_received','rendered_received') for p in h['pages'])
+                    and all(p.get('status')=='html_received' for p in h.get('list_pages',[]))}
+    for url,j in state['jobs'].items():
+        if j.get('status')=='closed' or j.get('source') not in complete_lists: continue
+        if url in seen_urls:
+            j.pop('left_list_at',None)
+        elif not j.get('left_list_at'):
+            j['left_list_at']=now.isoformat(); j['last_attempt']=None
     queue=choose_queue(list(current.values()),state,now,int(config.get('max_details_per_scan',72)),skip_sources=frozenset(authoritative),
                      recheck_hours=float(config.get('recheck_after_hours',3)))
     chosen={x.url for x in queue}

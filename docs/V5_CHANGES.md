@@ -129,3 +129,11 @@ reach the calendar through job-alert emails the owner subscribes to.
   check. Others are published from the alert (`verification: email_alert_metadata`) if the title and
   company pass the usual rules (programming role, game company); they count as current for three weeks after
   the last alert that mentioned them and leave the calendar after 30 days.
+
+## Faster early-closure detection (2026-12-11)
+
+Three 스타픽시스튜디오 postings were closed early on GameJob but stayed open on the calendar until their next
+6-hourly re-check. Sources whose lists show every open posting in scope (`lists_all_open`: GameJob's
+programming lists, JobKorea company pages) now trigger an immediate re-check of any stored posting that drops
+off them (once per disappearance). The Mac trigger also starts a new scan 45 minutes after one that could not
+reach JobKorea/GameJob, instead of waiting three hours.

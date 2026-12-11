@@ -1,5 +1,167 @@
 [
  {
+  "url": "https://www.gravity.co.kr/ko/recruit/jobopening/view/834b0398-a75d-4a0a-8fcb-de8637e102ae",
+  "title": "[그라비티/본사] 플랫폼 서비스 클라이언트 개발자 채용",
+  "text": "시스템 경력 정규 서울근무 2027.01.08 마감",
+  "site": "GRAVITY | Global Playground",
+  "last_seen": "2026-12-11T15:35:39.406000+09:00",
+  "issue": 4,
+  "first_seen": "2026-12-11T15:35:39.406000+09:00"
+ },
+ {
+  "url": "https://www.gravity.co.kr/ko/recruit/jobopening/view/7cef4d85-8c0c-4f5e-8fe0-2b6052233bef",
+  "title": "[그라비티/본사] 풀스텍 개발자 경력 채용",
+  "text": "게임 경력 정규 - 2027.01.08 마감",
+  "site": "GRAVITY | Global Playground",
+  "last_seen": "2026-12-11T15:35:39.406000+09:00",
+  "issue": 4,
+  "first_seen": "2026-12-11T15:35:39.406000+09:00"
+ },
+ {
+  "url": "https://www.gravity.co.kr/ko/recruit/jobopening/view/5294fe7f-b87d-4f24-8c19-f038b06f28df",
+  "title": "[그라비티/본사] 시스템 엔지니어 채용",
+  "text": "게임 경력 정규 서울근무 2027.01.09 마감",
+  "site": "GRAVITY | Global Playground",
+  "last_seen": "2026-12-11T15:35:39.406000+09:00",
+  "issue": 4,
+  "first_seen": "2026-12-11T15:35:39.406000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10719",
+  "title": "D-10",
+  "text": "네오플2026.12.01 ~ 2026.12.21 [던전앤파이터] AI 엔지니어 (AI 기반 제작 생산성 R&D) (근무지: 제주본사) 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:35:19.706000+09:00",
+  "issue": 3,
+  "first_seen": "2026-12-11T15:35:19.706000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10716",
+  "title": "D-10",
+  "text": "네오플2026.12.01 ~ 2026.12.21 [던전앤파이터] 서버 프로그래머 (근무지: 제주본사) 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:35:19.706000+09:00",
+  "issue": 3,
+  "first_seen": "2026-12-11T15:35:19.706000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10704",
+  "title": "D-10",
+  "text": "네오플2026.12.01 ~ 2026.12.21 [던전앤파이터] 클라이언트 프로그래머 (근무지: 제주본사) 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:35:19.706000+09:00",
+  "issue": 3,
+  "first_seen": "2026-12-11T15:35:19.706000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10683",
+  "title": "[던파모바일2D] 클라이언트 프로그래머 (근무지: 서울지사)",
+  "text": "네오플채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:35:19.706000+09:00",
+  "issue": 3,
+  "first_seen": "2026-12-11T15:35:19.706000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10557",
+  "title": "[PM실] 신규 프로젝트 개발 PM (근무지: 서울지사)",
+  "text": "네오플채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:35:19.706000+09:00",
+  "issue": 3,
+  "first_seen": "2026-12-11T15:35:19.706000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10362",
+  "title": "[인프라기술실] 네트워크 엔지니어 (근무지: 서울지사)",
+  "text": "네오플채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:35:19.706000+09:00",
+  "issue": 3,
+  "first_seen": "2026-12-11T15:35:19.706000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10316",
+  "title": "[Overkill] 언리얼엔진 프로그래머 (근무지: 서울지사)",
+  "text": "네오플채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:35:19.706000+09:00",
+  "issue": 3,
+  "first_seen": "2026-12-11T15:35:19.706000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10242",
+  "title": "[개발전략지원실] Senior CEO Staff (근무지: 서울지사)",
+  "text": "네오플채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:35:19.706000+09:00",
+  "issue": 3,
+  "first_seen": "2026-12-11T15:35:19.706000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10742",
+  "title": "[AI본부] 게임 아트 어시스턴트 (원화/픽셀/애니메이션) (인턴)",
+  "text": "넥슨코리아채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:34:32.547000+09:00",
+  "issue": 2,
+  "first_seen": "2026-12-11T15:34:32.547000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10738",
+  "title": "[메이플스토리] 모바일 UI 디자이너 (계약직)",
+  "text": "넥슨코리아채용 완료 시 Adobe Photoshop GUI 디자이너 Unity NGUI 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:34:32.547000+09:00",
+  "issue": 2,
+  "first_seen": "2026-12-11T15:34:32.547000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10737",
+  "title": "[미디어커넥티드본부] 모션캡쳐 스튜디오 어시스턴트 (인턴)",
+  "text": "넥슨코리아채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:34:32.547000+09:00",
+  "issue": 2,
+  "first_seen": "2026-12-11T15:34:32.547000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10736",
+  "title": "[미디어커넥티드본부] 라이브 방송 스튜디오 어시스턴트 (인턴)",
+  "text": "넥슨코리아채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:34:32.547000+09:00",
+  "issue": 2,
+  "first_seen": "2026-12-11T15:34:32.547000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10707",
+  "title": "[AI본부] 게임 도메인 AI 라벨링/평가 담당자 (인턴)",
+  "text": "넥슨코리아채용 완료 시 LLM 데이터 분석 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:34:32.547000+09:00",
+  "issue": 2,
+  "first_seen": "2026-12-11T15:34:32.547000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10700",
+  "title": "[빅게임본부] 프로덕션실 Generative AI 캐릭터 모델러 (계약직)",
+  "text": "넥슨코리아채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:34:32.547000+09:00",
+  "issue": 2,
+  "first_seen": "2026-12-11T15:34:32.547000+09:00"
+ },
+ {
+  "url": "https://careers.nexon.com/recruit/10686",
+  "title": "[빅게임본부] 게임검증실 UI/UX 기획자 (인턴)",
+  "text": "넥슨코리아채용 완료 시 관심 공고",
+  "site": "NEXON COMPANY Careers",
+  "last_seen": "2026-12-11T15:34:32.547000+09:00",
+  "issue": 2,
+  "first_seen": "2026-12-11T15:34:32.547000+09:00"
+ },
+ {
   "url": "https://careers.ncsoft.com/apply/view/101532?companyId=NCAI",
   "title": "[단기계약직] AI SaaS UI/UX 기획 및 디자인 담당자 모집 (충원시 마감)",
   "text": "NC AI 단기 Development D-20 2026.12.03 ~ 2026.12.31",

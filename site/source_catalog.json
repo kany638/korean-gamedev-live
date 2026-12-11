@@ -599,6 +599,15 @@
     "url": "https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1,2,3,16,18&career_stat=0,2"
   },
   {
+    "id": "email_alerts",
+    "mode": "email_relay",
+    "name": "채용 알림 메일 (Mac Mail에서 공고 링크만 전달)",
+    "note": "Postings from job-alert emails (Saramin company alerts, Wanted, LinkedIn, studio alerts) that the owner's Mac copies into data/email_leads.json with tools/mac_email_relay.py — links, titles and companies only, never email content. GameJob/JobKorea/Incruit links get the normal detail check; others are published from the alert, marked as such, and count as current for three weeks after the last alert.",
+    "render_js": false,
+    "source_class": "job_board",
+    "url": "https://github.com/kany638/korean-gamedev-live/blob/main/data/email_leads.json"
+  },
+  {
     "entry_points": [
       "https://www.jobkorea.co.kr/company/1926620/Recruit",
       "https://www.jobkorea.co.kr/company/1713050/Recruit",

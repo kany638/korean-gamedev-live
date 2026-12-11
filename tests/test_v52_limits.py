@@ -342,3 +342,16 @@ def test_open_copy_is_rechecked_when_another_copy_was_closed_later():
             return {src['url']: '<main></main>', jk: page}[u]
     out, _ = scan({'sources': [src], 'max_details_per_scan': 5, 'recheck_after_hours': 6}, state, NOW + timedelta(hours=2), H(), env={})
     assert out['jobs'][jk]['status'] == 'closed'
+
+
+def test_jobkorea_closed_status_outside_the_main_section_is_seen():
+    page = ('<html><head><title>㈜스타픽시스튜디오 채용 - [메이플스타/MSW] 게임 플레이 프로그래머 | 잡코리아</title></head><body>'
+            '<main><h1>[메이플스타/MSW] 게임 플레이 프로그래머</h1><p>지원자격 경력 신입 학력 학력무관 게임 개발</p><p>근무지역<br>서울</p></main>'
+            '<section>접수기간 · 방법 마감일은 기업의 사정으로 인해 조기 마감 또는 변경될 수 있습니다 마감되었습니다. '
+            '시작일 2026.11.18(수) 마감일 2026.12.18(금)</section></body></html>')
+    job, reason = analyze(Lead('[메이플스타/MSW] 게임 플레이 프로그래머', 'https://www.jobkorea.co.kr/Recruit/GI_Read/50393457',
+                               '㈜스타픽시스튜디오', 'jobkorea'), page, NOW.date())
+    assert job is None and reason == 'closed'
+    open_page = page.replace('마감되었습니다. ', '남은기간 D-7 ')
+    assert analyze(Lead('[메이플스타/MSW] 게임 플레이 프로그래머', 'https://www.jobkorea.co.kr/Recruit/GI_Read/50393457',
+                        '㈜스타픽시스튜디오', 'jobkorea'), open_page, NOW.date())[1] == 'matched'

@@ -395,11 +395,12 @@ ROLLING_ON_PAGE=re.compile(r'마감일\s*(?:상시\s*채용|채용\s*시\s*마�
 
 
 CLOSED_NOTICE=re.compile(r'채용이\s*마감|접수가\s*종료|모집이\s*종료|마감\s*되었습니다|no longer accepting applications|position has been filled',re.I)
-# Whole-page banners a job board puts on a closed posting. Incruit shows
+# Whole-page banners a job board puts on a closed posting (JobKorea/GameJob:
+# "… 마감되었습니다. 시작일 … 마감일 …" outside the posting's main section). Incruit shows
 # "스크랩 마감된 공고 / 본 채용정보는 마감 되었습니다" beside the title, and
 # extract_posting() deliberately cuts the text at "본 채용정보는", so these are
 # looked for in the full page text instead.
-CLOSED_BANNER=re.compile(r'본\s*채용정보는\s*마감\s*되었습니다|스크랩\s*마감된\s*공고')
+CLOSED_BANNER=re.compile(r'본\s*채용정보는\s*마감\s*되었습니다|스크랩\s*마감된\s*공고|마감\s*되었습니다\.?\s*시작일')
 
 
 def posting_explicitly_closed(html):

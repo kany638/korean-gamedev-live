@@ -139,3 +139,6 @@ off them (once per disappearance). The Mac trigger also starts a new scan 45 min
 reach JobKorea/GameJob, instead of waiting three hours.
 - When one board's copy of a job is found closed after another copy was last checked, the open copy is
   re-checked in the next run (the same 스타픽시스튜디오 job closed early on JobKorea too).
+- JobKorea prints "마감되었습니다. 시작일 … 마감일 …" outside the posting's main section, so an early-closed
+  JobKorea posting was re-checked but read as open. That status line now counts on the whole page (checked
+  against 144 saved real pages: every closed page detected, no open page misread).

@@ -10,6 +10,7 @@ import json
 import time
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 from urllib.parse import urlparse, urlunparse, urljoin, parse_qsl, urlencode
 from bs4 import BeautifulSoup
 from .transport import PublicHTTP, FetchError, authorization_only
@@ -170,6 +171,31 @@ def gamejob_list_form(html: str):
     flat('condition', cond)
     fields += [('pagesize', str(GAMEJOB_PAGE_SIZE)), ('order', '1'), ('tabcode', '1'), ('direct', '0')]
     return fields, total
+
+
+# Email-alert postings on these boards get the normal detail check; others
+# (Saramin, Wanted, LinkedIn, Nexon, NC ...) cannot be opened and are
+# published from the alert's title/company/link.
+FETCHABLE_EMAIL_HOSTS = ('gamejob.co.kr', 'jobkorea.co.kr', 'job.incruit.com')
+EMAIL_LEADS_PATH = Path(__file__).resolve().parent.parent / 'data' / 'email_leads.json'
+
+
+def email_relay_records(rows, source) -> list[Lead]:
+    """Leads from data/email_leads.json, written by tools/mac_email_relay.py."""
+    out = []
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict):
+            continue
+        url = str(r.get('url') or '')
+        title = clean_text(str(r.get('title') or ''))[:180]
+        if not url.startswith('https://') or not title:
+            continue
+        host = (urlparse(url).hostname or '').lower()
+        company = clean_text(str(r.get('company') or '')) or '회사 원문 확인'
+        meta = {} if host.endswith(FETCHABLE_EMAIL_HOSTS) else {
+            '_trusted_adapter': 'email_alert', 'email_seen_at': r.get('last_seen'), 'email_site': r.get('site')}
+        out.append(Lead(title, url, company, source['id'], meta))
+    return out
 
 
 def candidate_title(title: str) -> bool:
@@ -630,6 +656,16 @@ def crawl_lists(config: dict,http,env=None,renderer=None,run_index=0):
             continue
         if mode in ('manual','authorized_only'):
             h['status']='manual_or_authorized_source_required'; continue
+        if mode=='email_relay':
+            path=Path(s['path']) if s.get('path') else EMAIL_LEADS_PATH
+            try:
+                rows=json.loads(path.read_text('utf-8')) if path.exists() else []
+            except (OSError,ValueError):
+                h['status']='email_leads_unreadable'; continue
+            store(email_relay_records(rows,s),h)
+            h.update(status='candidates_found' if h['discovered'] else 'no_email_leads',records_returned=len(rows),links_seen=len(rows))
+            h['last_listing_ok']=True
+            continue
         if mode=='api':
             cfg=config.get('saramin',{})
             if not cfg.get('enabled',False) or not env.get('SARAMIN_ACCESS_KEY'):

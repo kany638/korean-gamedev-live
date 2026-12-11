@@ -938,6 +938,19 @@ sources:
   - https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=1,2,3,16,18&career=1_3
   - https://www.gamejob.co.kr/Recruit/joblist?menucode=duty&duty=12&career_stat=0,2
   - https://www.gamejob.co.kr/Recruit/joblist?menucode=searchall
+- id: email_alerts
+  name: 채용 알림 메일 (Mac Mail에서 공고 링크만 전달)
+  url: https://github.com/kany638/korean-gamedev-live/blob/main/data/email_leads.json
+  mode: email_relay
+  kind: email_relay
+  domains: []
+  note: Postings from job-alert emails (Saramin company alerts, Wanted, LinkedIn, studio alerts) that the
+    owner's Mac copies into data/email_leads.json with tools/mac_email_relay.py — links, titles and companies
+    only, never email content. GameJob/JobKorea/Incruit links get the normal detail check; others are
+    published from the alert, marked as such, and count as current for three weeks after the last alert.
+  source_class: job_board
+  priority: 2
+  render_js: false
 - id: jobkorea_companies
   name: 잡코리아 기업별 진행 공고 (공식 사이트 자동 접근 불가 게임사)
   url: https://www.jobkorea.co.kr/company/1882711/Recruit

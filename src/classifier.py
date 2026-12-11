@@ -42,7 +42,7 @@ ADJACENT=re.compile(r'시스템\s*엔지니어|system\s*engineer|네트워크\s*
     r'보안|security|(?<![A-Za-z])DBA(?![A-Za-z])|데이터베이스|빌드|(?<![A-Za-z])build(?![A-Za-z])|자동화|automation|SDET|앱\s*개발|iOS|안드로이드|android|ERP|정보\s*시스템',re.I)
 DEV_PHRASE=re.compile(r'(?:클라이언트|client|서버|server|엔진|engine(?!er)|언리얼|unreal|유니티|unity|C\+\+|C#|게임\s*플레이|gameplay|게임|game)\s*(?:개발|development|프로그래밍)|개발\s*[\(\[]?\s*(?:클라이언트|서버|언리얼|유니티)|[\(\[]\s*(?:클라이언트|서버|프로그래밍|프로그래머)\s*[\)\]]|AI\s*(?:응용\s*)?개발',re.I)
 ADJACENT_STRONG=re.compile(r'데이터|(?<![A-Za-z])data(?![A-Za-z])|웹|(?<![A-Za-z])web(?![A-Za-z])|프론트|front|백엔드|backend|플랫폼|platform|보안|security|인프라|infra|devops|(?<![A-Za-z])DBA(?![A-Za-z])|자동화|automation|(?<![A-Za-z])QA(?![A-Za-z])|앱\s*개발|iOS|안드로이드|android',re.I)
-GENERAL_BOARDS={'incruit','jobkorea','saramin','wanted','jumpit','indeed','linkedin','rocketpunch'}
+GENERAL_BOARDS={'incruit','jobkorea','saramin','wanted','jumpit','indeed','linkedin','rocketpunch','email_alerts'}
 GAME_CONTEXT=re.compile(r'게임\s*(?:개발|프로그래|클라이언트|서버|엔진|회사|스튜디오|퍼블리|타이틀|프로젝트|콘텐츠|컨텐츠)|언리얼|unreal\s*engine|유니티|unity\s*(?:engine|엔진)|game\s*(?:development|studio|engine|programm)|MMORPG|RPG',re.I)
 FILTER_CHIPS=re.compile(r'(?:신입|경력[ \t]*무관|경력)(?:(?:[ \t]*[·ㆍ/,|][ \t]*|[ \t]+)(?:신입|경력[ \t]*무관|경력)){2,}')
 
@@ -449,6 +449,10 @@ def analyze(lead:Lead,html:str|None,asof:date):
     listed=lead.metadata.get('_trusted_adapter')=='official_list_api'
     if listed:
         html='<main><h1>'+html_lib.escape(lead.title)+'</h1><p>공식 채용 목록 · '+html_lib.escape(lead.company)+'</p><p>상세 자격요건은 원문 공고에서 확인</p></main>'
+    email_alert=lead.metadata.get('_trusted_adapter')=='email_alert'
+    if email_alert:
+        html=('<main><h1>'+html_lib.escape(lead.title)+'</h1><p>채용 알림 메일 · '+html_lib.escape(lead.company)+
+              '</p><p>메일에 담긴 제목·회사·링크만 확인. 경력·마감일·자격요건은 원문 공고에서 확인</p></main>')
     structured=None
     title=lead.title
     company=lead.company
@@ -562,9 +566,10 @@ def analyze(lead:Lead,html:str|None,asof:date):
     if tier=='review': score=min(score,60)
     elif tier=='stretch': score=min(score,80)
     # General API metadata may omit the actual detailed required qualifications.
-    verification='official_public_api' if (gh is not None or lv is not None) else 'official_list_metadata' if listed else 'authorized_api_metadata' if api else 'direct_page_parsed'
+    verification='official_public_api' if (gh is not None or lv is not None) else 'official_list_metadata' if listed else 'email_alert_metadata' if email_alert else 'authorized_api_metadata' if api else 'direct_page_parsed'
     note=('API 요약 필드만 확인. 상세 지원조건/포트폴리오/졸업자 제한은 원문 검토.' if api else
           '공식 채용 목록의 제목·경력구분·직무·마감일만 확인. 상세 자격요건은 원문 검토.' if listed else
+          '채용 알림 메일의 제목·회사·링크만 확인(이 사이트는 자동 확인 불가). 경력·마감일·자격요건은 원문 공고에서 확인.' if email_alert else
           '자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.')
     job=dict(title=normalize(title)[:180],company=normalize(company)[:90],url=lead.url,
         source=lead.source,location=normalize(location) or '근무지 확인 필요',

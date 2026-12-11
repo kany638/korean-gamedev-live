@@ -113,3 +113,19 @@ for a detail check, most of them copies of the same JobKorea posting.
 | A GameJob company-page row taken as the company name ("DevOps 엔지니어 채용공고 스크랩 …"); "시스템 엔지니어" infrastructure roles in the entry feed | GameJob company pages put the posting in the row's first cell; "시스템/네트워크 엔지니어" was not an adjacent-role word | Posting-like row text is not used as a company (the posting page's company box is used); system/network engineers are adjacent roles (secondary feed); `CLASSIFIER_VERSION` 11 |
 | A scan where JobKorea/GameJob were unreachable from GitHub verified only 40 of 180 postings | Every request to the unreachable host waited out its timeout, using up the run's time budget | A host is skipped for the rest of the run after three network failures in a row; open postings are re-checked every 6 h instead of 3 h (less load on the job boards; new postings are still checked at once) |
 | A stored record kept a list row's text as its company after the row parsing was fixed | Postings re-checked from storage reuse their stored company, and the page's company box was only read when the company was blank | Company text that is clearly posting text ("채용공고", "스크랩", "학력무관" …) counts as missing and is read from the posting page; the one record corrected (㈜위메이드, from its page) |
+
+## Email-alert route (2026-12-11)
+
+Jobs that appear only on sites the scanner cannot open (Nexon, NC, Saramin, Wanted, LinkedIn …) can still
+reach the calendar through job-alert emails the owner subscribes to.
+
+- `tools/mac_email_relay.py` runs hourly on the owner's Mac (with the backup scan trigger). It reads Apple
+  Mail only for a fixed list of job-site senders and only alert subjects; application, résumé, offer,
+  interview, result and account emails are skipped before any message body is read. From each alert it keeps
+  posting links of known job sites (rebuilt from the posting id; tracking links are never opened and their
+  parameters are dropped), titles and companies, and pushes them to `data/email_leads.json`. No names,
+  addresses, subjects or email text are stored.
+- The scanner's `email_alerts` source reads that file. GameJob/JobKorea/Incruit links get the normal detail
+  check. Others are published from the alert (`verification: email_alert_metadata`) if the title and
+  company pass the usual rules (programming role, game company); they count as current for three weeks after
+  the last alert that mentioned them and leave the calendar after 30 days.

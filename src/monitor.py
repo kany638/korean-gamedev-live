@@ -97,6 +97,8 @@ def choose_queue(leads,state,now,cap,skip_sources=frozenset(),recheck_hours=3):
             # to read the employer from its page.
             if not (j.get('company')=='회사 원문 확인' and j.get('source')=='gamejob' and not j.get('company_backfill_tried')):
                 continue
+        # Email-alert postings are only refreshed by a new alert email.
+        if j.get('verification')=='email_alert_metadata': continue
         # Complete official lists are re-read every run; their script-only pages are not.
         if j.get('source') in skip_sources: continue
         revisit.setdefault(url,Lead(j['title'],url,j['company'],j['source'],
@@ -312,7 +314,7 @@ def scan(config,state,now,http=None,env=None,renderer=None):
                 lead=Lead(lead.title,lead.url,lead.company,lead.source,{'_trusted_adapter':'greenhouse_public_api',
                     'board_token':lead.metadata['board_token'],'record':record})
                 html=None
-            elif lead.metadata.get('_trusted_adapter') in ('saramin_api','lever_public_api','official_list_api'):
+            elif lead.metadata.get('_trusted_adapter') in ('saramin_api','lever_public_api','official_list_api','email_alert'):
                 html=None
             else:
                 html=http.get(lead.url)
@@ -361,6 +363,9 @@ def scan(config,state,now,http=None,env=None,renderer=None):
                 created+=1
                 job.update(first_seen=now.isoformat(),revision=0,updated_at=now.isoformat())
             job.update(last_seen=now.isoformat(),last_verified=now.isoformat(),last_attempt=now.isoformat(),last_error=None)
+            if lead.metadata.get('_trusted_adapter')=='email_alert' and lead.metadata.get('email_seen_at'):
+                # Only the alert email vouches for this posting: its age is the record's age.
+                job['last_verified']=lead.metadata['email_seen_at']
             state['jobs'][lead.url]=job
         except Exception as exc:
             errors+=1
@@ -423,7 +428,10 @@ def published_jobs(state,now,cfg):
             if hours(j.get('closed_at'),now)<=24*int(cfg.get('cancelled_retention_days',30)): out.append(j)
             continue
         if j.get('deadline') and j['deadline']<(now.date()-timedelta(days=14)).isoformat(): continue
-        j['stale']=hours(j.get('last_verified'),now)>float(cfg.get('stale_after_hours',48))
+        # Email-alert postings cannot be re-checked; they count as current for
+        # three weeks after the last email that mentioned them.
+        limit=24*21 if j.get('verification')=='email_alert_metadata' else float(cfg.get('stale_after_hours',48))
+        j['stale']=hours(j.get('last_verified'),now)>limit
         if j['stale'] and hours(j.get('last_verified'),now)>24*30: continue
         out.append(j)
     return out

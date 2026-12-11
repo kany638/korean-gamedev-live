@@ -176,3 +176,10 @@ def test_a_copy_the_scanner_rechecks_is_the_event_link():
               last_verified=(NOW - timedelta(hours=5)).isoformat())
     (event,) = merge_duplicates([cap, jk], NOW)
     assert event['url'] == jk['url'] and event['merged_urls'] == [cap['url']]
+
+
+def test_install_page_click_shows_how_to_drag_instead_of_running():
+    page = bp.build()
+    assert '<p id="drag-hint" hidden>' in page and "e.preventDefault();" in page
+    code = urllib.parse.unquote(html.unescape(re.search(r'id="bookmarklet" href="([^"]+)"', page).group(1))[len('javascript:'):])
+    assert "location.hostname === 'kany638.github.io'" in code

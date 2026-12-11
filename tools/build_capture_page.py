@@ -46,6 +46,7 @@ def build() -> str:
 <h2>1. 설치 (한 번만)</h2>
 <p>아래 버튼을 브라우저 <strong>북마크 바로 끌어다 놓으세요</strong>. (Safari: 보기 → 즐겨찾기 막대 보기 / Chrome: Cmd+Shift+B)</p>
 <p><a class="button" id="bookmarklet" href="{href}">캘린더로 보내기</a></p>
+<p id="drag-hint" hidden><strong>여기서 누르는 버튼이 아닙니다.</strong> 이 버튼을 마우스로 잡아 브라우저 상단의 북마크 바로 끌어다 놓으세요. 그다음 채용 사이트의 공고 목록에서 북마크 바의 캘린더로 보내기를 누르면 됩니다.</p>
 <h2>2. 사용 (일주일에 한 번 정도)</h2>
 <ol>
 <li>이 브라우저에서 GitHub에 로그인되어 있는지 확인합니다(이슈를 내 계정으로 제출합니다).</li>
@@ -59,7 +60,15 @@ def build() -> str:
 <p>보고 있는 페이지에 보이는 공고의 링크, 제목, 카드에 적힌 짧은 정보(회사, 신입/경력, 접수 기간)만 보냅니다. 이슈는 공개 저장소에 올라가므로 공개된 공고 정보만 담깁니다. 로그인 정보나 쿠키, 사이트 내부 API는 사용하지 않으며, Submit을 누르기 전에는 아무것도 전송되지 않습니다.
 카드에 마감일이 있으면 그날까지 표시됩니다. 마감일이 없는 공고는 보낸 날로부터 10일이 지나면 "재확인" 표시가 붙고 30일이 지나면 사라지므로, 일주일에 한 번쯤 다시 보내 주세요.</p>
 </section>
-</main></body>
+</main>
+<script>
+// The button is for dragging to the bookmarks bar; a click here only shows how.
+document.getElementById('bookmarklet').addEventListener('click', function (e) {{
+  e.preventDefault();
+  document.getElementById('drag-hint').hidden = false;
+}});
+</script>
+</body>
 </html>
 '''
 

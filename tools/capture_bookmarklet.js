@@ -29,6 +29,12 @@
     'border-radius:10px;padding:14px 16px;font:14px/1.5 -apple-system,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);max-width:320px';
   panel.textContent = '공고 목록을 끝까지 불러오는 중…';
   document.body.appendChild(panel);
+  if (location.hostname === 'kany638.github.io') {
+    // Clicked on the install page or the dashboard, not on a careers site.
+    panel.textContent = '여기는 설치 페이지입니다. 넥슨·NC·네오플·그라비티의 채용 공고 목록을 연 뒤, 북마크 바의 캘린더로 보내기를 눌러 주세요.';
+    setTimeout(() => panel.remove(), 8000);
+    return;
+  }
   // Lists that load more cards on scroll: scroll until two rounds add nothing.
   const cards = () => document.querySelectorAll('a[href], a.applyDetailBtn[data-index]').length;
   for (let i = 0, n = cards(), still = 0; i < 25 && still < 2; i++) {

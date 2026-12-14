@@ -10,7 +10,8 @@
    logs in, calls a site's API, or reads anything but the visible page. On a single
    posting's page it sends that posting. Large lists go in parts (button 1/2, 2/2). */
 (async () => {
-  const REPO = 'kany638/korean-gamedev-live', LABEL = 'calendar-capture', MAX_URL = 7000, ID = 'calendar-capture-panel';
+  // VERSION is shown in the panel, so an old copy of the bookmark is easy to spot.
+  const REPO = 'kany638/korean-gamedev-live', LABEL = 'calendar-capture', MAX_URL = 7000, ID = 'calendar-capture-panel', VERSION = 3;
   const ROLE = /프로그래머|프로그래밍|programming|개발|엔지니어|engineer|developer|programmer|클라이언트|client|서버|server|(?<![A-Za-z])TA(?![A-Za-z])|테크니컬|technical|언리얼|unreal|유니티|unity|엔진|engine|(?<![A-Za-z])AI(?![A-Za-z])|인턴|intern|신입|공채|채용연계|R&D/i;
   const POSTING = /\/recruit\/(?:notice\/|view\/|detail\/)?\d+|\/apply\/view\/\d+|jobopening\/(?:view|detail)|[?&](?:no|seq|idx|uid|id|jobid|recruitno|annoid|anno_id|noticeid|rno)=\d{2,}|\/(?:jobs?|positions?|careers?|o)\/[\w-]*\d{3,}/i;
   const KEEP = /^(?:no|seq|idx|uid|id|jobid|job_id|recruitno|recruit_no|annoid|anno_id|noticeid|notice_id|rno|companyid|corpcode|gi_no|rec_idx)$/i;
@@ -59,13 +60,14 @@
     const m = cards();
     still = m > n ? 0 : atEnd ? still + 1 : still;
     n = m;
-    panel.textContent = '공고 목록을 끝까지 불러오는 중… (링크 ' + m + '개)';
+    panel.textContent = '공고 목록을 끝까지 불러오는 중… (링크 ' + m + '개) · v' + VERSION;
   }
   window.scrollTo(0, 0);
-  const out = [], seen = new Set();
+  const out = [], seen = new Set(), listed = new Set();
   const add = (url, title, el) => {
     title = clean(title);
     if (!url || seen.has(url) || title.length < 3 || title.length > 160) return;
+    listed.add(url);
     const box = el.closest('li,tr,article,[class*=item],[class*=card]') || el;
     const text = clean(clean(box.innerText).replace(title, ' ')).slice(0, 120);
     if (!ROLE.test(title + ' ' + text)) return;
@@ -123,7 +125,8 @@
   }
   let next = 0;
   const show = () => {
-    panel.innerHTML = close + '<b>캘린더로 보내기</b><br>개발 직군 공고 ' + out.length + '개를 찾았습니다.<br>' +
+    panel.innerHTML = close + '<b>캘린더로 보내기</b> <small>v' + VERSION + '</small><br>목록에서 공고 ' + listed.size +
+      '개를 읽었고, 그중 개발 직군 ' + out.length + '개를 찾았습니다.<br>' +
       (next < urls.length
         ? '<button type="button" id="' + ID + '-go" style="margin-top:8px;padding:6px 12px;border-radius:6px;border:1px solid #2a6;background:#2a6;color:#fff;cursor:pointer">GitHub 이슈 열기' +
           (urls.length > 1 ? ' (' + (next + 1) + '/' + urls.length + ')' : '') + '</button><br><small>열린 페이지에서 Submit new issue를 누르세요.</small>'

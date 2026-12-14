@@ -235,3 +235,10 @@ def test_bookmarklet_scrolls_gradually_and_bounces_at_the_end():
     code = bp.bookmarklet_code((ROOT / 'tools' / 'capture_bookmarklet.js').read_text('utf-8'))
     assert 'atEnd ? -3 * window.innerHeight : Math.round(window.innerHeight * 0.6)' in code
     assert 'still < 3' in code and 'window.scrollTo(0, document.body.scrollHeight)' not in code
+
+
+def test_panel_shows_the_bookmark_version_and_how_many_jobs_it_read():
+    # An old copy of the bookmark kept in a browser looks the same; the version
+    # and the number of jobs read (Nexon shows 120) make it easy to spot.
+    code = bp.bookmarklet_code((ROOT / 'tools' / 'capture_bookmarklet.js').read_text('utf-8'))
+    assert 'VERSION = 3' in code and "'<small>v' + VERSION" in code and "'개를 읽었고, 그중 개발 직군 '" in code

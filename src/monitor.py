@@ -120,7 +120,10 @@ def choose_queue(leads,state,now,cap,skip_sources=frozenset(),recheck_hours=3):
             {'_trusted_adapter':'greenhouse_recheck','board_token':j['public_api_board'],'id':j['public_api_job_id']} if j.get('public_api_board') and j.get('public_api_job_id') else {'_discovery_kind':'dated_program_page'} if j.get('source_class')=='official_program' and j.get('type')=='program' else {}))
     # Open postings are re-checked once they were last tried recheck_hours ago
     # (3 h: GitHub's six daily slots land roughly 3-4 h apart).
-    old=[x for x in revisit.values() if hours(known[x.url].get('last_attempt'),now)>=recheck_hours]
+    # A posting captured again since it was last checked is due at once, so a
+    # new capture restarts its freshness clock in this run.
+    old=[x for x in revisit.values() if hours(known[x.url].get('last_attempt'),now)>=recheck_hours
+         or _later(x.metadata.get('capture_seen_at'),known[x.url].get('last_verified'))]
     old.sort(key=lambda x:(0 if known[x.url].get('deadline') and known[x.url]['deadline'] <= (now.date()+timedelta(days=7)).isoformat() else 1,
                            known[x.url].get('last_verified','')))
     # Interleave sources so one large board cannot monopolize all new slots.

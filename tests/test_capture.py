@@ -242,3 +242,20 @@ def test_panel_shows_the_bookmark_version_and_how_many_jobs_it_read():
     # and the number of jobs read (Nexon shows 120) make it easy to spot.
     code = bp.bookmarklet_code((ROOT / 'tools' / 'capture_bookmarklet.js').read_text('utf-8'))
     assert 'VERSION = 3' in code and "<small>v' + VERSION" in code and "'개를 읽었고, 그중 개발 직군 '" in code
+
+
+def test_a_new_capture_refreshes_a_posting_already_on_the_calendar(tmp_path):
+    # Re-sending a list restarts the ten-day clock of the postings in it in the
+    # very next scan, not at their next scheduled re-check.
+    path = tmp_path / 'capture_leads.json'
+    first = (NOW - timedelta(days=3)).isoformat()
+    path.write_text(json.dumps([dict(url=u, title=t, text=x, last_seen=first) for u, t, x in NC_CARDS[:1]], ensure_ascii=False))
+    class H:
+        requests_made = 0
+        def get(self, u): raise AssertionError(u)
+    cfg = {'sources': [{**SRC, 'path': str(path)}], 'max_details_per_scan': 10, 'recheck_after_hours': 6}
+    state, _ = scan(cfg, {'jobs': {}, 'rejected': {}}, NOW - timedelta(hours=1), H(), env={})
+    assert state['jobs'][NC_CARDS[0][0]]['last_verified'] == first
+    path.write_text(json.dumps([dict(url=u, title=t, text=x, last_seen=NOW.isoformat()) for u, t, x in NC_CARDS[:1]], ensure_ascii=False))
+    state, _ = scan(cfg, state, NOW, H(), env={})
+    assert state['jobs'][NC_CARDS[0][0]]['last_verified'] == NOW.isoformat()

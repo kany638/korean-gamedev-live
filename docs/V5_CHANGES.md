@@ -185,3 +185,4 @@ Nexon, Neople and Gravity serve bot checks and NC's list is script-only, so the 
   review date somewhere in the coming week: every scan moves them to that day, spanning that day and the
   next so they stay on the current date if the next scan runs late. SEQUENCE rises with each move so
   subscribed calendars update. One alarm, 09:00 KST the morning after a posting is first found; none after.
+- A posting captured again since its last check is re-read in the next scan, so re-sending a list restarts its ten-day clock at once.

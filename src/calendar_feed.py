@@ -27,19 +27,18 @@ def fold(line: str) -> str:
 
 
 def review_day(job: dict, now: datetime, review_after_days: int = 2) -> tuple[date, int]:
-    """Date for a posting without a real deadline, and how many weeks it was moved.
+    """Date for a posting without a real deadline, and how many days it was moved.
 
-    The first review falls review_after_days after discovery. An open posting
-    with no deadline (e.g. 채용시 마감) would otherwise stay on that past date
-    forever, invisible when scrolling forward from today, so it moves to its
-    next weekly review date on or after today. Closed postings stay put."""
+    An open posting with no deadline (채용 완료 시, 상시채용) is shown on the
+    scan's own date (KST): every scan moves it to that day, so it is always on
+    today's date, never left on a past one. Closed postings stay on their first
+    review date (first seen + review_after_days)."""
     from zoneinfo import ZoneInfo
-    day = date.fromisoformat(job['first_seen'][:10]) + timedelta(days=review_after_days)
+    first = date.fromisoformat(job['first_seen'][:10])
+    if job.get('status') == 'closed':
+        return first + timedelta(days=review_after_days), 0
     today = now.astimezone(ZoneInfo('Asia/Seoul')).date()
-    if job.get('status') == 'closed' or day >= today:
-        return day, 0
-    weeks = -(-(today - day).days // 7)
-    return day + timedelta(weeks=weeks), weeks
+    return today, max(0, (today - first).days)
 
 
 def event(job: dict, now: datetime, review_after_days: int = 2) -> list[str]:
@@ -59,8 +58,8 @@ def event(job: dict, now: datetime, review_after_days: int = 2) -> list[str]:
     summary = f'{name} · {tag} · {title}'
     lines = [
         '실제 공고/API의 마감일' if deadline else
-        '마감일 없는 공고 · 매주 검토 알림: 실제 마감일 아님 / 공고 등록일 아님' if rolled else
-        '첫 발견 후 검토 알림: 실제 마감일 아님 / 공고 등록일 아님',
+        '마감일 없는 공고(채용 완료 시·상시채용 등) · 수집할 때마다 오늘 날짜로 옮겨 표시: 실제 마감일 아님 / 공고 등록일 아님'
+        if job.get('status') != 'closed' else '첫 발견 후 검토일: 실제 마감일 아님 / 공고 등록일 아님',
         f'회사: {job["company"]}', f'직무: {job["title"]}',
         f'경력: {job.get("experience", "확인 필요")}',
         f'경력 근거: {job.get("experience_evidence", "최소 경력 명시 없음")}',
@@ -89,19 +88,22 @@ def event(job: dict, now: datetime, review_after_days: int = 2) -> list[str]:
         items += [f'DTSTART:{dt.strftime("%Y%m%dT%H%M%SZ")}',
                   f'DTEND:{(dt+timedelta(minutes=1)).strftime("%Y%m%dT%H%M%SZ")}']
     else:
+        # An open posting without a deadline spans today and tomorrow, so it is
+        # still on the current date if the next scan runs late (GitHub sometimes
+        # skips scheduled runs for most of a day); each scan moves it forward.
+        span = 2 if not deadline and job.get('status') != 'closed' else 1
         items += [f'DTSTART;VALUE=DATE:{event_day.strftime("%Y%m%d")}',
-                  f'DTEND;VALUE=DATE:{(event_day+timedelta(days=1)).strftime("%Y%m%d")}']
+                  f'DTEND;VALUE=DATE:{(event_day+timedelta(days=span)).strftime("%Y%m%d")}']
     items += [f'SUMMARY:{escape_text(summary)}', f'DESCRIPTION:{escape_text(chr(10).join(lines))}',
               f'URL:{job["url"]}', 'TRANSP:TRANSPARENT',
               'STATUS:CANCELLED' if job.get('status')=='closed' else 'STATUS:CONFIRMED']
-    # Weekly re-dated reminders carry no alarm: dozens of open-ended postings
-    # would otherwise ring every week.
-    if job.get('status') != 'closed' and not rolled:
-        # All-day alarms at 09:00 KST the previous day; no midnight alert surprise.
-        # UTC offset is fixed for Asia/Seoul, but use ZoneInfo explicitly.
+    # Alarms at 09:00 KST: two days and one day before a deadline; for a posting
+    # without one, once, the morning after it was first found (never again,
+    # though it moves to each new day).
+    if job.get('status') != 'closed':
         from zoneinfo import ZoneInfo
-        for days in ([2,1] if deadline else [1]):
-            alarm_day=event_day-timedelta(days=days)
+        first = date.fromisoformat(job['first_seen'][:10])
+        for alarm_day in ([event_day-timedelta(days=2), event_day-timedelta(days=1)] if deadline else [first+timedelta(days=1)]):
             alarm=datetime.combine(alarm_day, datetime.min.time()).replace(hour=9,tzinfo=ZoneInfo('Asia/Seoul'))
             if alarm > now:
                 items += ['BEGIN:VALARM','ACTION:DISPLAY',f'DESCRIPTION:{escape_text(summary)}',

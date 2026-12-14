@@ -133,7 +133,8 @@ def test_review_event_is_not_fake_deadline():
     ics=make_ics(published_jobs(state,NOW,CFG),NOW)
     unfolded=ics.replace('\r\n ','')
     assert '실제 마감일 아님' in unfolded
-    assert 'DTSTART;VALUE=DATE:20261010' in ics
+    # Shown on the scan's date (and the next day), not on a made-up review date.
+    assert 'DTSTART;VALUE=DATE:20261008' in ics and 'DTEND;VALUE=DATE:20261010' in ics
 
 
 def test_ics_utf8_folding_and_escaping():

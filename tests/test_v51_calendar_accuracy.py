@@ -108,22 +108,31 @@ def _job(url, title='[신입] 모바일 RTS 서버 프로그래머', company='�
                 source='gamejob', notice='')
 
 
-def test_open_undated_posting_moves_to_an_upcoming_weekly_date():
+def test_open_undated_posting_is_on_todays_date():
+    # 2026-12-14: postings without a deadline (채용 완료 시) are shown on the
+    # scan's date and the next day, so they are always on the current date.
     j = _job('u')
-    day, weeks = review_day(j, NOW)
-    assert TODAY <= day < date(2026, 12, 16) and weeks >= 1
-    assert day.weekday() == date(2026, 10, 14).weekday()
+    day, moved = review_day(j, NOW)
+    assert day == TODAY and moved == (TODAY - date(2026, 10, 12)).days
     ics = make_ics([j], NOW).replace('\r\n ', '')
-    assert f'DTSTART;VALUE=DATE:{day:%Y%m%d}' in ics
-    assert '매주 검토 알림' in ics and 'BEGIN:VALARM' not in ics
+    assert f'DTSTART;VALUE=DATE:{TODAY:%Y%m%d}' in ics and 'DTEND;VALUE=DATE:20261211' in ics
+    assert '오늘 날짜로 옮겨 표시' in ics and 'BEGIN:VALARM' not in ics
+    # The next day's scan moves it again, with a higher SEQUENCE so calendars update.
+    later = make_ics([j], NOW.replace(day=10))
+    assert 'DTSTART;VALUE=DATE:20261210' in later
+    seq = lambda text: int(text.split('SEQUENCE:')[1].split('\r\n')[0])
+    assert seq(later) == seq(make_ics([j], NOW)) + 1
 
 
-def test_closed_and_recent_postings_keep_their_dates():
+def test_closed_postings_keep_their_dates_and_new_ones_alert_once():
     closed = _job('c', status='closed')
     assert review_day(closed, NOW) == (date(2026, 10, 14), 0)
+    assert 'DTEND;VALUE=DATE:20261015' in make_ics([closed], NOW)
     fresh = _job('f', first_seen='2026-12-09T12:00:00+09:00')
-    assert review_day(fresh, NOW) == (date(2026, 12, 11), 0)
-    assert 'BEGIN:VALARM' in make_ics([fresh], NOW)
+    assert review_day(fresh, NOW) == (TODAY, 0)
+    ics = make_ics([fresh], NOW)
+    # One alarm, 09:00 KST the next morning (00:00 UTC).
+    assert ics.count('BEGIN:VALARM') == 1 and 'TRIGGER;VALUE=DATE-TIME:20261210T000000Z' in ics
 
 
 def test_dated_posting_is_unchanged():

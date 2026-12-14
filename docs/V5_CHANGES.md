@@ -181,3 +181,7 @@ Nexon, Neople and Gravity serve bot checks and NC's list is script-only, so the 
   the bottom. The button now scrolls down in steps and, at the bottom, goes back up three screens and down
   again until three rounds add nothing. Tested on careers.nexon.com: all 120 loaded in about 20 seconds,
   38 development-related cards kept, 23 of them in scope (5 not yet on the calendar from any job board).
+- Postings without a deadline (채용 완료 시, 상시채용) are now shown on the scan's own date instead of a weekly
+  review date somewhere in the coming week: every scan moves them to that day, spanning that day and the
+  next so they stay on the current date if the next scan runs late. SEQUENCE rises with each move so
+  subscribed calendars update. One alarm, 09:00 KST the morning after a posting is first found; none after.

@@ -85,13 +85,23 @@ def title_out_of_scope(title,source='',company='',typ=''):
 UNCHECKABLE=('email_alert_metadata','owner_capture_metadata')
 
 
+def _later(a,b):
+    """True when timestamp a is after timestamp b (False if a is missing)."""
+    if not a: return False
+    if not b: return True
+    try: return datetime.fromisoformat(str(a))>datetime.fromisoformat(str(b))
+    except (TypeError,ValueError): return False
+
+
 def choose_queue(leads,state,now,cap,skip_sources=frozenset(),recheck_hours=3):
     known=state['jobs']; cache=state.setdefault('rejected',{})
     new=[]; revisit={}
     for lead in leads:
         if lead.url not in known:
             r=cache.get(lead.url,{})
-            if hours(r.get('last_attempt'),now)>=retry_after_hours(r.get('reason')):
+            # A new capture of a posting is a new look at it (no page is fetched).
+            recaptured=_later(lead.metadata.get('capture_seen_at'),r.get('last_attempt'))
+            if recaptured or hours(r.get('last_attempt'),now)>=retry_after_hours(r.get('reason')):
                 new.append(lead)
         else: revisit[lead.url]=lead
     # Crucial: direct re-checking is not dependent on still appearing on page 1.

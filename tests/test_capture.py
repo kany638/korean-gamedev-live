@@ -183,3 +183,46 @@ def test_install_page_click_shows_how_to_drag_instead_of_running():
     assert '<p id="drag-hint" hidden>' in page and "e.preventDefault();" in page
     code = urllib.parse.unquote(html.unescape(re.search(r'id="bookmarklet" href="([^"]+)"', page).group(1))[len('javascript:'):])
     assert "location.hostname === 'kany638.github.io'" in code
+
+
+# Real cards from the owner's first Nexon and Gravity captures (2026-12-11).
+NEXON_BADGE_CARD = ['https://careers.nexon.com/recruit/10716', 'D-10',
+                    '네오플2026.12.01 ~ 2026.12.21 [던전앤파이터] 서버 프로그래머 (근무지: 제주본사) 관심 공고']
+GRAVITY_CARD = ['https://www.gravity.co.kr/ko/recruit/jobopening/view/834b0398-a75d-4a0a-8fcb-de8637e102ae',
+                '[그라비티/본사] 플랫폼 서비스 클라이언트 개발자 채용', '시스템 경력 정규 서울근무 2027.01.08 마감']
+
+
+def test_a_badge_taken_for_the_title_is_replaced_by_the_cards_title():
+    (lead,) = capture_records([dict(url=NEXON_BADGE_CARD[0], title=NEXON_BADGE_CARD[1], text=NEXON_BADGE_CARD[2],
+                                    last_seen=NOW.isoformat())], SRC)
+    assert lead.title == '[던전앤파이터] 서버 프로그래머 (근무지: 제주본사)' and lead.company == '네오플'
+    job, reason = analyze(lead, None, NOW.date())
+    assert reason == 'matched' and job['deadline'] == '2026-12-21'
+    from src.collector import card_title
+    assert card_title('D-3 [넥슨] 클라이언트 프로그래머', '', '넥슨') == '[넥슨] 클라이언트 프로그래머'
+    assert card_title('[넥슨] 서버 프로그래머', 'anything', '넥슨') == '[넥슨] 서버 프로그래머'
+
+
+def test_a_single_date_followed_by_magam_is_the_deadline():
+    (lead,) = capture_records([dict(url=GRAVITY_CARD[0], title=GRAVITY_CARD[1], text=GRAVITY_CARD[2], last_seen=NOW.isoformat())], SRC)
+    assert lead.company == '그라비티' and lead.metadata['capture_deadline'] == '2027-01-08'
+    job, reason = analyze(lead, None, NOW.date())
+    assert reason == 'matched' and job['deadline'] == '2027-01-08'
+
+
+def test_a_new_capture_re_evaluates_a_posting_rejected_earlier(tmp_path):
+    path = tmp_path / 'capture_leads.json'
+    path.write_text(json.dumps([dict(url=NEXON_BADGE_CARD[0], title=NEXON_BADGE_CARD[1], text=NEXON_BADGE_CARD[2],
+                                     last_seen=NOW.isoformat())], ensure_ascii=False))
+    state = {'jobs': {}, 'rejected': {NEXON_BADGE_CARD[0]: {'last_attempt': (NOW - timedelta(hours=2)).isoformat(),
+                                                           'reason': 'role_unclear_or_not_programming'}}}
+    class H:
+        requests_made = 0
+        def get(self, u): raise AssertionError(u)
+    out, _ = scan({'sources': [{**SRC, 'path': str(path)}], 'max_details_per_scan': 10}, state, NOW, H(), env={})
+    assert out['jobs'][NEXON_BADGE_CARD[0]]['status'] == 'open'
+
+
+def test_bookmarklet_skips_badges_when_picking_a_title():
+    code = (ROOT / 'tools' / 'capture_bookmarklet.js').read_text('utf-8')
+    assert 'const BADGE = ' in code and "titleOf(a, ['[class*=tit],[class*=subject]'" in code

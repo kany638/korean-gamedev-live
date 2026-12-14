@@ -172,3 +172,8 @@ Nexon, Neople and Gravity serve bot checks and NC's list is script-only, so the 
   calendar with its tier and deadline, or the reason it was left out) and closes it.
 - The browser renderer keeps 8 of its now 32 pages per run for re-checking postings whose pages need a
   browser: listing pages used to take all 24, so KOG's postings went a day without being re-verified.
+- Captures, after the owner's first Nexon and Gravity captures: Nexon cards show a "D-10" badge that was
+  taken for the title, so three Neople jobs (제주 서버/클라이언트 프로그래머, AI 엔지니어) were dropped. The
+  bookmarklet now skips badges when picking a title, and the scanner recovers the title from the card text
+  for captures already sent. Gravity's "2027.01.08 마감" is read as the deadline. A posting captured again
+  after it was left out is evaluated again.

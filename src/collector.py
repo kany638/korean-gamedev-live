@@ -194,6 +194,25 @@ CARD_COMPANY = re.compile(r'^\s*(\S+(?:\s+AI)?)\s+(?:경력|신입|인턴|단기
 CAPTURE_QUERY_KEEP = re.compile(r'^(?:no|seq|idx|uid|id|jobid|job_id|recruitno|recruit_no|annoid|anno_id|noticeid|notice_id|rno|'
                                 r'companyid|corpcode|gi_no|rec_idx)$', re.I)
 CARD_RANGE_END = re.compile(r'~\s*(20\d\d)[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})')
+# Gravity: "… 2027.01.08 마감".
+CARD_DATE_END = re.compile(r'(20\d\d)[./-]\s*(\d{1,2})[./-]\s*(\d{1,2})(?:\s*\([^)]*\))?\s*(?:까지|마감)')
+# Badges a card shows next to its title. Early captures of Nexon's list took
+# "D-10" as the title; the title is then recovered from the card text.
+CARD_BADGE = re.compile(r'^(?:D\s*-\s*\d+|D-?day|오늘\s*마감|상시(?:채용)?|마감|채용\s*완료\s*시|NEW|HOT|관심\s*공고|'
+                        r'20\d\d[./-]\s*\d{1,2}[./-]\s*\d{1,2}.*)$', re.I)
+CARD_NOISE = re.compile(r'20\d\d[./-]\s*\d{1,2}[./-]\s*\d{1,2}(?:\s*\([^)]*\))?(?:\s*~\s*(?:20\d\d[./-]\s*\d{1,2}[./-]\s*\d{1,2}'
+                        r'(?:\s*\([^)]*\))?)?)?|(?<![A-Za-z])D\s*-\s*\d+(?!\d)|관심\s*공고|채용\s*완료\s*시|상시\s*채용')
+
+
+def card_title(title: str, text: str, company: str) -> str:
+    """The posting title, recovered from the card text when a badge was taken for it."""
+    title = re.sub(r'^(?:D\s*-\s*\d+|NEW|HOT)\s+(?=\S)', '', title, flags=re.I)
+    if not CARD_BADGE.match(title):
+        return title
+    rest = clean_text(CARD_NOISE.sub(' ', text))
+    if company and rest.startswith(company):
+        rest = rest[len(company):].strip()
+    return rest[:180] if len(rest) >= 4 else title
 
 
 def capture_url(url: str) -> str:
@@ -235,11 +254,12 @@ def capture_records(rows, source) -> list[Lead]:
             continue
         host = urlparse(url).hostname or ''
         company = capture_company(host, text, str(r.get('site') or ''))
+        title = card_title(title, text, company)
         if host.endswith(FETCHABLE_EMAIL_HOSTS):
             # A board the scanner can open: the normal detail check decides.
             out.append(Lead(title, url, company, source['id']))
             continue
-        end = CARD_RANGE_END.search(text)
+        end = CARD_RANGE_END.search(text) or CARD_DATE_END.search(text)
         studio = capture_site(host) is not None and not re.search(r'(?<![A-Za-z])AI$', company)
         out.append(Lead(title, url, company, source['id'], {
             '_trusted_adapter': 'owner_capture', 'capture_seen_at': r.get('last_seen'), 'capture_text': text,

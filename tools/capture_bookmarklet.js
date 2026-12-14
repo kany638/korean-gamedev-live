@@ -15,6 +15,17 @@
   const POSTING = /\/recruit\/(?:notice\/|view\/|detail\/)?\d+|\/apply\/view\/\d+|jobopening\/(?:view|detail)|[?&](?:no|seq|idx|uid|id|jobid|recruitno|annoid|anno_id|noticeid|rno)=\d{2,}|\/(?:jobs?|positions?|careers?|o)\/[\w-]*\d{3,}/i;
   const KEEP = /^(?:no|seq|idx|uid|id|jobid|job_id|recruitno|recruit_no|annoid|anno_id|noticeid|notice_id|rno|companyid|corpcode|gi_no|rec_idx)$/i;
   const clean = s => (s || '').replace(/\s+/g, ' ').trim();
+  // Card badges next to a title ("D-10", dates, 상시, 관심 공고) are not the title.
+  const BADGE = /^(?:D\s*-\s*\d+|D-?day|오늘\s*마감|상시(?:채용)?|마감|채용\s*완료\s*시|NEW|HOT|관심\s*공고|\d{4}[.\-/]\s*\d{1,2}[.\-/]\s*\d{1,2}.*)$/i;
+  const titleOf = (root, groups) => {
+    for (const sel of groups) {
+      for (const el of root.querySelectorAll(sel)) {
+        const t = clean(el.innerText);
+        if (t.length >= 4 && t.length <= 160 && !BADGE.test(t)) return t;
+      }
+    }
+    return '';
+  };
   const tidy = href => {
     const u = new URL(href, location.href);
     u.hash = '';
@@ -64,15 +75,14 @@
     let u;
     try { u = new URL(tidy(a.getAttribute('href'))); } catch (e) { return; }
     if (!/^https?:$/.test(u.protocol) || !POSTING.test(u.pathname + u.search)) return;
-    const t = a.querySelector('h1,h2,h3,h4,strong,[class*=tit],[class*=subject],[class*=name]');
-    add(u.href, t ? t.innerText : a.innerText, a);
+    add(u.href, titleOf(a, ['[class*=tit],[class*=subject]', 'h1,h2,h3,h4,h5', 'strong,b,[class*=name]']) || a.innerText, a);
   });
   if (!out.length && POSTING.test(location.pathname + location.search)) {
     // A single posting's own page.
-    const h = document.querySelector('h1,h2,[class*=tit],[class*=subject]');
+    const h = titleOf(document, ['h1', '[class*=tit],[class*=subject]', 'h2']);
     const body = clean(document.body.innerText);
     const i = body.search(/경력|신입|마감|접수|기간/);
-    out.push([tidy(location.href), clean(h ? h.innerText : document.title).slice(0, 160), i < 0 ? '' : body.slice(i, i + 120)]);
+    out.push([tidy(location.href), (h || clean(document.title)).slice(0, 160), i < 0 ? '' : body.slice(i, i + 120)]);
   }
   const close = '<button type="button" style="float:right;border:0;background:none;font-size:18px;cursor:pointer" aria-label="닫기">×</button>';
   if (!out.length) {

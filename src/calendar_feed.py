@@ -51,7 +51,8 @@ def event(job: dict, now: datetime, review_after_days: int = 2) -> list[str]:
     uid = hashlib.sha256(job['url'].encode('utf-8')).hexdigest()[:24] + '@gamedev-live.example'
     title = job['title'][:38]
     name = job['company'][:16]
-    tag = '마감' if deadline else '검토'
+    # 상시: a posting without a deadline (채용 완료 시, 상시채용), shown on today's date.
+    tag = '마감' if deadline else '상시'
     if job.get('status') == 'closed': tag = '마감됨'
     elif job.get('stale'): tag = '재확인'
     elif job.get('tier') == 'stretch': tag = '도전·' + tag

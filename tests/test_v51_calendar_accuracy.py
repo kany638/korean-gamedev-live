@@ -199,3 +199,15 @@ def test_different_jobs_are_not_merged():
             _job('c', title='[프로젝트DL] 서버 프로그래머 (근무지 서울지사)', company='네오플'),
             _job('d', title='[프로젝트DL] 서버 프로그래머 (근무지 서울지사)', company='컴투스')]
     assert len(merge_duplicates(jobs, NOW)) == 4
+
+
+def test_dated_and_rolling_postings_go_to_separate_calendars(tmp_path):
+    from src.monitor import publish
+    dated = _job('https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=1', dl='2026-12-21')
+    rolling = _job('https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=2', title='[넥슨] 서버 프로그래머', company='넥슨')
+    state = {'jobs': {j['url']: j for j in (dated, rolling)}, 'rejected': {}}
+    publish({'sources': []}, state, {'sources': []}, NOW, tmp_path)
+    read = lambda name: (tmp_path / 'site' / name).read_text('utf-8')
+    assert 'GI_No=1' in read('deadline.ics') and 'GI_No=2' not in read('deadline.ics')
+    assert 'GI_No=2' in read('rolling.ics') and 'GI_No=1' not in read('rolling.ics')
+    assert '상시 채용' in read('rolling.ics') and '넥슨 · 상시 · ' in read('rolling.ics')

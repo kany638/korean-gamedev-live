@@ -41,6 +41,8 @@ def test_full_simulated_scan_creates_persistent_state_and_calendar(tmp_path):
     counts=validate(tmp_path)
     assert counts['calendar.ics']==1
     assert counts['entry.ics']==1
+    # The dated/상시 split holds the same events as the combined calendar.
+    assert counts['deadline.ics']+counts['rolling.ics']==counts['calendar.ics']
     assert health['verified_detail_records']==1 and health['new_matches']==1
     assert read_json(tmp_path/'data/state.json',{})['jobs'][URL]['min_years'] is None
 

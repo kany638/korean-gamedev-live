@@ -186,3 +186,10 @@ Nexon, Neople and Gravity serve bot checks and NC's list is script-only, so the 
   next so they stay on the current date if the next scan runs late. SEQUENCE rises with each move so
   subscribed calendars update. One alarm, 09:00 KST the morning after a posting is first found; none after.
 - A posting captured again since its last check is re-read in the next scan, so re-sending a list restarts its ten-day clock at once.
+
+## V5.4 — 상시 채용 calendar (2026-12-14)
+
+- Two more feeds hold the same events split by deadline: `deadline.ics` ("실시간 게임개발 · 마감일 있는 공고")
+  and `rolling.ics` ("실시간 게임개발 · 상시 채용", postings without a deadline, shown on today's date).
+  Subscribed side by side they show in two colors; validate_output checks the two add up to calendar.ics.
+- Events without a deadline are tagged "상시" instead of "검토".

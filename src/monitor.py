@@ -560,7 +560,11 @@ def publish(config,state,health,now,output:Path):
            'entry.ics':('실시간 · 신입/경력무관',[j for j in jobs if j['tier']=='primary']),
            'stretch.ics':('실시간 · 1~3년 도전',[j for j in jobs if j['tier']=='stretch']),
            'review.ics':('실시간 · 자격확인',[j for j in jobs if j['tier']=='review']),
-           'secondary.ics':('실시간 · 보조 분야',[j for j in jobs if j['tier']=='secondary'])}
+           'secondary.ics':('실시간 · 보조 분야',[j for j in jobs if j['tier']=='secondary']),
+           # The same events split by whether a posting states a deadline, for two
+           # calendars side by side: dated postings and 상시 채용 (no deadline).
+           'deadline.ics':('실시간 게임개발 · 마감일 있는 공고',[j for j in jobs if j.get('deadline')]),
+           'rolling.ics':('실시간 게임개발 · 상시 채용',[j for j in jobs if not j.get('deadline')])}
     for filename,(name,rows) in feeds.items():
         (site/filename).write_bytes(make_ics(rows,now,config.get('review_after_days',2),name).encode('utf-8'))
     public_fields={'title','company','url','source','deadline','deadline_at','deadline_basis','experience','experience_bucket',

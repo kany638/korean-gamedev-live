@@ -32,6 +32,9 @@ def validate(root):
     counts={p.name:validate_ics(p.read_bytes()) for p in sorted((root/'site').glob('*.ics'))}
     health=json.loads((root/'site/health.json').read_text())
     assert counts['calendar.ics']==health['calendar_events']
+    # The dated and 상시 calendars together hold exactly the combined calendar's events.
+    if 'deadline.ics' in counts or 'rolling.ics' in counts:
+        assert counts.get('deadline.ics',0)+counts.get('rolling.ics',0)==counts['calendar.ics']
     return counts
 
 if __name__=='__main__': print(json.dumps(validate(sys.argv[1] if len(sys.argv)>1 else '.'),ensure_ascii=False))

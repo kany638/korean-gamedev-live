@@ -46,14 +46,20 @@
     setTimeout(() => panel.remove(), 8000);
     return;
   }
-  // Lists that load more cards on scroll: scroll until two rounds add nothing.
+  // Lists that load more cards as you scroll (NC, Nexon: 15 at a time, when the
+  // end of the list comes into view). Scroll down a little at a time, as a person
+  // would. At the bottom, go back up a few screens and come down again, which
+  // makes a stalled loader fire (Nexon stopped at 90 of 120 without this), and
+  // stop once three such rounds have added nothing.
   const cards = () => document.querySelectorAll('a[href], a.applyDetailBtn[data-index]').length;
-  for (let i = 0, n = cards(), still = 0; i < 25 && still < 2; i++) {
-    window.scrollTo(0, document.body.scrollHeight);
-    await new Promise(r => setTimeout(r, 1000));
+  for (let i = 0, n = cards(), still = 0; i < 220 && still < 3; i++) {
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+    window.scrollBy(0, atEnd ? -3 * window.innerHeight : Math.round(window.innerHeight * 0.6));
+    await new Promise(r => setTimeout(r, 600));
     const m = cards();
-    still = m === n ? still + 1 : 0;
+    still = m > n ? 0 : atEnd ? still + 1 : still;
     n = m;
+    panel.textContent = '공고 목록을 끝까지 불러오는 중… (링크 ' + m + '개)';
   }
   window.scrollTo(0, 0);
   const out = [], seen = new Set();

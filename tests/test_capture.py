@@ -226,3 +226,12 @@ def test_a_new_capture_re_evaluates_a_posting_rejected_earlier(tmp_path):
 def test_bookmarklet_skips_badges_when_picking_a_title():
     code = (ROOT / 'tools' / 'capture_bookmarklet.js').read_text('utf-8')
     assert 'const BADGE = ' in code and "titleOf(a, ['[class*=tit],[class*=subject]'" in code
+
+
+def test_bookmarklet_scrolls_gradually_and_bounces_at_the_end():
+    # Nexon loads 15 cards at a time and stalled at 90 of 120 when the button only
+    # jumped to the bottom; scrolling down in steps and stepping back up three
+    # screens at the end loaded all 120 (tested on careers.nexon.com, 2026-12-14).
+    code = bp.bookmarklet_code((ROOT / 'tools' / 'capture_bookmarklet.js').read_text('utf-8'))
+    assert 'atEnd ? -3 * window.innerHeight : Math.round(window.innerHeight * 0.6)' in code
+    assert 'still < 3' in code and 'window.scrollTo(0, document.body.scrollHeight)' not in code

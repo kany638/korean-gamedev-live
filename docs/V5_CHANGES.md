@@ -177,3 +177,7 @@ Nexon, Neople and Gravity serve bot checks and NC's list is script-only, so the 
   bookmarklet now skips badges when picking a title, and the scanner recovers the title from the card text
   for captures already sent. Gravity's "2027.01.08 마감" is read as the deadline. A posting captured again
   after it was left out is evaluated again.
+- Nexon's list (120 jobs) loads 15 at a time as you scroll and stalled at 90 when the button only jumped to
+  the bottom. The button now scrolls down in steps and, at the bottom, goes back up three screens and down
+  again until three rounds add nothing. Tested on careers.nexon.com: all 120 loaded in about 20 seconds,
+  38 development-related cards kept, 23 of them in scope (5 not yet on the calendar from any job board).

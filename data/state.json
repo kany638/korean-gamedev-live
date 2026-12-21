@@ -3928,15 +3928,15 @@
       "first_seen": "2026-11-16T21:40:53.461475+09:00",
       "fit": "인접 기술 분야 · 데이터/웹/플랫폼/보안/QA자동화 등",
       "graduate_eligibility": "재학생 전용 제한 미발견 · 학위/비자 등은 원문 확인",
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "last_error": null,
-      "last_seen": "2026-12-21T10:26:50.931336+09:00",
-      "last_verified": "2026-12-21T10:26:50.931336+09:00",
+      "last_seen": "2026-12-21T11:00:43.925798+09:00",
+      "last_verified": "2026-12-21T11:00:43.925798+09:00",
       "location": "서울 > 강남구",
       "max_years": null,
       "min_years": 2,
       "notice": "자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.",
-      "revision": 41,
+      "revision": 42,
       "score": 50,
       "source": "gamejob",
       "source_class": "job_board",
@@ -3945,7 +3945,7 @@
       "title": "[AI Platform Div] Data Engineer",
       "type": "job",
       "until_filled": true,
-      "updated_at": "2026-12-21T10:26:50.931336+09:00",
+      "updated_at": "2026-12-21T11:00:43.925798+09:00",
       "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=281837",
       "verification": "direct_page_parsed"
     },
@@ -5833,15 +5833,15 @@
       "first_seen": "2026-10-13T12:31:56.797339+09:00",
       "fit": "인접 기술 분야 · 데이터/웹/플랫폼/보안/QA자동화 등",
       "graduate_eligibility": "재학생 전용 제한 미발견 · 학위/비자 등은 원문 확인",
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "last_error": null,
-      "last_seen": "2026-12-21T10:26:50.931336+09:00",
-      "last_verified": "2026-12-21T10:26:50.931336+09:00",
+      "last_seen": "2026-12-21T11:00:43.925798+09:00",
+      "last_verified": "2026-12-21T11:00:43.925798+09:00",
       "location": "경기 > 성남시 분당구",
       "max_years": null,
       "min_years": 3,
       "notice": "자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.",
-      "revision": 42,
+      "revision": 43,
       "score": 50,
       "source": "gamejob",
       "source_class": "job_board",
@@ -5850,7 +5850,7 @@
       "title": "[LOST ARK] 게임 데이터엔지니어 담당 (플랫폼개발) 모집",
       "type": "job",
       "until_filled": true,
-      "updated_at": "2026-12-21T10:26:50.931336+09:00",
+      "updated_at": "2026-12-21T11:00:43.925798+09:00",
       "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285794",
       "verification": "direct_page_parsed"
     },
@@ -6877,15 +6877,15 @@
       "first_seen": "2026-11-11T11:45:20.306404+09:00",
       "fit": "인접 기술 분야 · 데이터/웹/플랫폼/보안/QA자동화 등",
       "graduate_eligibility": "재학생 전용 제한 미발견 · 학위/비자 등은 원문 확인",
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "last_error": null,
-      "last_seen": "2026-12-21T10:26:50.931336+09:00",
-      "last_verified": "2026-12-21T10:26:50.931336+09:00",
+      "last_seen": "2026-12-21T11:00:43.925798+09:00",
+      "last_verified": "2026-12-21T11:00:43.925798+09:00",
       "location": "서울 > 성동구",
       "max_years": null,
       "min_years": null,
       "notice": "자동 규칙 분류. 학위/비자/졸업연도 등 최종 자격은 원문 검토.",
-      "revision": 41,
+      "revision": 42,
       "score": 50,
       "source": "gamejob",
       "source_class": "job_board",
@@ -6894,7 +6894,7 @@
       "title": "[기어세컨드] 데이터 엔지니어 DE",
       "type": "job",
       "until_filled": true,
-      "updated_at": "2026-12-21T10:26:50.931336+09:00",
+      "updated_at": "2026-12-21T11:00:43.925798+09:00",
       "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286830",
       "verification": "direct_page_parsed"
     },
@@ -11625,9 +11625,15 @@
       "verification": "direct_page_parsed"
     }
   },
-  "last_scanned": "2026-12-21T10:26:50.931336+09:00",
-  "last_verified_scan": "2026-12-21T10:26:50.931336+09:00",
+  "last_scanned": "2026-12-21T11:00:43.925798+09:00",
+  "last_verified_scan": "2026-12-21T11:00:43.925798+09:00",
   "pending": {
+    "https://careers.nexon.com/recruit/10221": {
+      "company": "넥토리얼",
+      "discovered_at": "2026-12-21T11:00:43.925798+09:00",
+      "source": "nextorial",
+      "title": "넥토리얼 플레이 리스트 How We Work 지원하기"
+    },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284211": {
       "company": "회사 원문 확인",
       "discovered_at": "2026-12-20T16:04:20.000411+09:00",
@@ -11639,6 +11645,12 @@
       "discovered_at": "2026-12-20T16:04:20.000411+09:00",
       "source": "gamejob_companies",
       "title": "[그라비티네오싸이언] 신규 MMORPG 전 분야 추가 모집(클라, 서버)"
+    },
+    "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285962": {
+      "company": "NX3GAMES",
+      "discovered_at": "2026-12-21T11:00:43.925798+09:00",
+      "source": "gamejob",
+      "title": "[로드나인] 서버 프로그래머"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287437": {
       "company": "㈜바운더리",
@@ -11658,11 +11670,29 @@
       "source": "jobkorea",
       "title": "500여명의 직원의 게임개발사"
     },
+    "https://www.jobkorea.co.kr/Recruit/GI_Read/50258087": {
+      "company": "회사 원문 확인",
+      "discovered_at": "2026-12-21T11:00:43.925798+09:00",
+      "source": "jobkorea_companies",
+      "title": "[NHN waplat] 와플랫 서비스 백엔드 개발"
+    },
+    "https://www.jobkorea.co.kr/Recruit/GI_Read/50371678": {
+      "company": "㈜골프존",
+      "discovered_at": "2026-12-21T11:00:43.925798+09:00",
+      "source": "jobkorea",
+      "title": "[골프존] 서버 개발자 경력직 채용"
+    },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50407746": {
       "company": "회사 원문 확인",
       "discovered_at": "2026-12-20T00:53:01.028066+09:00",
       "source": "jobkorea_companies",
       "title": "서비스엔지니어링(Service reliability engineer)엔지니어 모집"
+    },
+    "https://www.jobkorea.co.kr/Recruit/GI_Read/50486128": {
+      "company": "㈜수커뮤니케이션",
+      "discovered_at": "2026-12-21T11:00:43.925798+09:00",
+      "source": "jobkorea",
+      "title": "[경력] PHP 백엔드 개발자 모집  FLEXpartners 쇼핑 광고 플랫폼"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50546814": {
       "company": "㈜필랜다트스튜디오",
@@ -11970,15 +12000,15 @@
       "reason": "reclassified_v5"
     },
     "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611200003426&src=gsw%2Aetc": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://job.incruit.com/jobdb_info/jobpost.asp?job=2611240004351&src=gsw%2Aetc": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://job.incruit.com/jobdb_info/jobpost.asp?job=2612080001800&src=gsw%2Aetc": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_not_game_development"
     },
     "https://jobs.lever.co/neowiz/26609f88-d91e-4087-a803-43b3d15f7b31": {
@@ -12098,15 +12128,15 @@
       "reason": "reclassified_v5"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=279893": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_senior_title"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=279895": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_senior_title"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=279896": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_senior_title"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=283196": {
@@ -12126,7 +12156,7 @@
       "reason": "closed"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285206": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285314": {
@@ -12138,11 +12168,11 @@
       "reason": "reclassified_v5"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285562": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_not_game_development"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285958": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285962": {
@@ -12162,7 +12192,7 @@
       "reason": "reclassified_v5"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286287": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_training_not_job"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286291": {
@@ -12214,11 +12244,11 @@
       "reason": "closed"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287221": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_training_not_job"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287406": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287435": {
@@ -12234,7 +12264,7 @@
       "reason": "reclassified_v5"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287446": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287552": {
@@ -12242,27 +12272,27 @@
       "reason": "closed"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287587": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_training_not_job"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287591": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_training_not_job"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287592": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_training_not_job"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287649": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287650": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287689": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_not_game_development"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287693": {
@@ -12290,20 +12320,20 @@
       "reason": "title_training_not_job"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287858": {
-      "last_attempt": "2026-12-21T05:44:42.323345+09:00",
-      "reason": "host_blocked_this_run"
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
+      "reason": "experience_over_3"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287863": {
-      "last_attempt": "2026-12-21T01:06:35.365793+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287870": {
-      "last_attempt": "2026-12-21T01:06:35.365793+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287871": {
-      "last_attempt": "2026-12-21T05:44:42.323345+09:00",
-      "reason": "host_blocked_this_run"
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
+      "reason": "experience_over_3"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287872": {
       "last_attempt": "2026-12-15T05:45:00.488299+09:00",
@@ -12314,11 +12344,11 @@
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287879": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287885": {
-      "last_attempt": "2026-12-21T01:06:35.365793+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287906": {
@@ -12364,6 +12394,10 @@
     "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=288010": {
       "last_attempt": "2026-12-18T16:10:33.874969+09:00",
       "reason": "experience_over_3"
+    },
+    "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=288044": {
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
+      "reason": "title_training_not_job"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50102122": {
       "last_attempt": "2026-12-20T00:53:01.028066+09:00",
@@ -12430,7 +12464,7 @@
       "reason": "reclassified_v5"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50315854": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50330698": {
@@ -12458,11 +12492,11 @@
       "reason": "request_budget_reached"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50368484": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_training_not_job"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50369386": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50370606": {
@@ -12474,7 +12508,7 @@
       "reason": "not_game_development"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50376181": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_training_not_job"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50377750": {
@@ -12510,7 +12544,7 @@
       "reason": "reclassified_v5"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50412498": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50424501": {
@@ -12518,11 +12552,11 @@
       "reason": "reclassified_v5"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50425629": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50430787": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_training_not_job"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50430827": {
@@ -12530,7 +12564,7 @@
       "reason": "reclassified_v5"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50432165": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50435052": {
@@ -12538,11 +12572,11 @@
       "reason": "reclassified_v5"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50436347": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_senior_title"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50439191": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_experience_over_3"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50444549": {
@@ -12550,23 +12584,23 @@
       "reason": "reclassified_v5"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50451262": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50460903": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_not_game_development"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50465019": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_experience_over_3"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50465612": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_experience_over_3"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50465618": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_experience_over_3"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50484348": {
@@ -12578,11 +12612,11 @@
       "reason": "reclassified_v5"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50485784": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50485833": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50486128": {
@@ -12602,23 +12636,23 @@
       "reason": "reclassified_v5"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50531899": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50536710": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_training_not_job"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50538602": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50538974": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50542871": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50546814": {
@@ -12630,7 +12664,7 @@
       "reason": "network_error"
     },
     "https://www.jobkorea.co.kr/Recruit/GI_Read/50571310": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.kog.co.kr/recruit/notice/136": {
@@ -12710,23 +12744,23 @@
       "reason": "title_non_programming_role"
     },
     "https://www.pearlabyss.com/ko-KR/Company/Careers/detail?_jobOpeningNo=884": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.pearlabyss.com/ko-KR/Company/Careers/detail?_jobOpeningNo=885": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.pearlabyss.com/ko-KR/Company/Careers/detail?_jobOpeningNo=886": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.pearlabyss.com/ko-KR/Company/Careers/detail?_jobOpeningNo=887": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.pearlabyss.com/ko-KR/Company/Careers/detail?_jobOpeningNo=888": {
-      "last_attempt": "2026-12-21T10:26:50.931336+09:00",
+      "last_attempt": "2026-12-21T11:00:43.925798+09:00",
       "reason": "title_non_programming_role"
     },
     "https://www.welcom2us.com/": {
@@ -12734,337 +12768,337 @@
       "reason": "program_dates_unconfirmed"
     }
   },
-  "run_count": 221,
+  "run_count": 222,
   "source_history": {
     "com2us": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-11-20T13:01:32.027936+09:00",
       "status": "network_error"
     },
     "com2us_genius": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-18T23:22:56.160719+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "devcat": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "http_403"
     },
     "devsisters": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "email_alerts": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_email_leads"
     },
     "five_min_lab": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-11-30T13:11:53.480226+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "official_api_empty"
     },
     "gamejob": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
-      "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
+      "last_detail_success": "2026-12-21T11:00:43.925798+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "gamejob_companies": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
-      "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
+      "last_detail_success": "2026-12-21T11:00:43.925798+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "gravity": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "http_403"
     },
     "hound13": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "incruit": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "indeed": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "manual_or_authorized_source_required"
     },
     "jobkorea": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "jobkorea_companies": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "joycity": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "jumpit": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "manual_or_authorized_source_required"
     },
     "kakaogames": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-11-29T12:42:58.688359+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_relevant_openings"
     },
     "kog": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "krafton": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "krafton_bluehole": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-18T23:22:56.160719+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "krafton_loonshot": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-12T17:57:19.253929+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "official_api_empty"
     },
     "krafton_olivetree": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-18T23:22:56.160719+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "krafton_omnicraft": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-18T23:22:56.160719+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "krafton_pubg": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-18T23:22:56.160719+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "krafton_risingwings": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_relevant_openings"
     },
     "linkedin": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "manual_or_authorized_source_required"
     },
     "lionheart": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "madngine": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "mintrocket": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "naver": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "not_configured_api_key_required"
     },
     "nc": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "neople": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "http_403"
     },
     "neowiz": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-20T16:04:20.000411+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "neptune": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "netmarble": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "nexon": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "http_403"
     },
     "nexongames": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "robots_disallowed"
     },
     "nextorial": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-18T23:22:56.160719+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "nhn": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "npixel": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "owner_captures": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-21T05:44:42.323345+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "pearlabyss": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "playwith": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_relevant_openings"
     },
     "rocketpunch": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "manual_or_authorized_source_required"
     },
     "saramin": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
       "status": "not_configured_api_key_required"
     },
     "shiftup": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "smilegate": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-12-21T10:26:50.931336+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "candidates_found"
     },
     "smilegate_intern": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_relevant_openings"
     },
     "studio_0156d6c0c2af": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
-      "status": "no_extractable_links"
+      "status": "scheduled_rotation_skip"
     },
     "studio_0fbded68fe48": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "unsafe_url"
+      "status": "scheduled_rotation_skip"
     },
     "studio_141878b893ff": {
-      "checked_at": "2026-12-21T01:06:35.365793+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "scheduled_rotation_skip"
+      "status": "network_error"
     },
     "studio_3b9a2c482193": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_3ddea95a6d3b": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": "2026-11-18T13:14:36.347219+09:00",
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_relevant_openings"
     },
     "studio_4bb746a35c74": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_4ddcd3405c54": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_5927ab5c9e26": {
       "checked_at": "2026-12-21T05:44:42.323345+09:00",
@@ -13073,10 +13107,10 @@
       "status": "scheduled_rotation_skip"
     },
     "studio_62f7ca91484d": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_65472b8b7221": {
       "checked_at": "2026-12-21T05:44:42.323345+09:00",
@@ -13085,22 +13119,22 @@
       "status": "scheduled_rotation_skip"
     },
     "studio_66ce29635bd4": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "scheduled_rotation_skip"
+      "status": "network_error"
     },
     "studio_670e4b85a4da": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
-      "status": "no_extractable_links"
+      "status": "scheduled_rotation_skip"
     },
     "studio_6847457fcf5b": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_68f64daed563": {
       "checked_at": "2026-12-21T05:44:42.323345+09:00",
@@ -13109,88 +13143,88 @@
       "status": "scheduled_rotation_skip"
     },
     "studio_6cc601e3c005": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_77d29422b6a5": {
-      "checked_at": "2026-12-21T01:06:35.365793+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "scheduled_rotation_skip"
+      "status": "network_error"
     },
     "studio_809a31c7ffc2": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "scheduled_rotation_skip"
+      "status": "redirect_domain_not_approved"
     },
     "studio_82435798e40c": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "network_error"
+      "status": "scheduled_rotation_skip"
     },
     "studio_95d4c4b8a147": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "redirect_domain_not_approved"
+      "status": "scheduled_rotation_skip"
     },
     "studio_9d9320fe457c": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "redirect_domain_not_approved"
+      "status": "scheduled_rotation_skip"
     },
     "studio_9e1f576c1c5d": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_relevant_openings"
     },
     "studio_ac3ef1d5f8cb": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_ae0e33c874c5": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
-      "status": "no_relevant_openings"
+      "status": "scheduled_rotation_skip"
     },
     "studio_ae47536ec543": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
-      "status": "no_extractable_links"
+      "status": "scheduled_rotation_skip"
     },
     "studio_afeaf38ec2e0": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
-      "status": "no_extractable_links"
+      "status": "scheduled_rotation_skip"
     },
     "studio_b62db0b43117": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
-      "status": "no_extractable_links"
+      "status": "scheduled_rotation_skip"
     },
     "studio_b93caf95c99a": {
-      "checked_at": "2026-12-21T01:06:35.365793+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T01:06:35.365793+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_bbce097fd7a6": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "network_error"
+      "status": "scheduled_rotation_skip"
     },
     "studio_bea3507a76b4": {
       "checked_at": "2026-12-21T05:44:42.323345+09:00",
@@ -13202,73 +13236,73 @@
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "network_error"
+      "status": "scheduled_rotation_skip"
     },
     "studio_c8df525c39c8": {
-      "checked_at": "2026-12-21T01:06:35.365793+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T01:06:35.365793+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_d05673dd9156": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "network_error"
+      "status": "scheduled_rotation_skip"
     },
     "studio_da27350262da": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
-      "status": "no_extractable_links"
+      "status": "scheduled_rotation_skip"
     },
     "studio_da9b1fd3b0d9": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "http_403"
+      "status": "scheduled_rotation_skip"
     },
     "studio_e4a28cbc35d3": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "scheduled_rotation_skip"
+      "status": "network_error"
     },
     "studio_e6a791eef42c": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "unsafe_url"
+      "status": "scheduled_rotation_skip"
     },
     "studio_e943db4b249c": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": null,
-      "status": "scheduled_rotation_skip"
+      "status": "network_error"
     },
     "studio_f02a2b9c8d24": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
-      "status": "no_extractable_links"
+      "status": "scheduled_rotation_skip"
     },
     "studio_f13f1acb8aee": {
       "checked_at": "2026-12-21T10:26:50.931336+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
-      "status": "no_extractable_links"
+      "status": "scheduled_rotation_skip"
     },
     "studio_f6dff0c4e611": {
-      "checked_at": "2026-12-21T01:06:35.365793+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T01:06:35.365793+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_fa3a4df2f49d": {
-      "checked_at": "2026-12-21T05:44:42.323345+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
-      "status": "scheduled_rotation_skip"
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
+      "status": "no_extractable_links"
     },
     "studio_fa4f8647ea82": {
       "checked_at": "2026-12-21T05:44:42.323345+09:00",
@@ -13277,39 +13311,39 @@
       "status": "scheduled_rotation_skip"
     },
     "supercat": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "thumbage": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "redirect_domain_not_approved"
     },
     "wanted": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
       "last_listing_success": "2026-12-21T05:44:42.323345+09:00",
       "status": "http_403"
     },
     "webzen": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "wemade": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     },
     "xlgames": {
-      "checked_at": "2026-12-21T10:26:50.931336+09:00",
+      "checked_at": "2026-12-21T11:00:43.925798+09:00",
       "last_detail_success": null,
-      "last_listing_success": "2026-12-21T10:26:50.931336+09:00",
+      "last_listing_success": "2026-12-21T11:00:43.925798+09:00",
       "status": "no_extractable_links"
     }
   },
